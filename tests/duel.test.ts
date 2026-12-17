@@ -29,11 +29,17 @@ test('Burst cost on hit only, with 1 HP floor; wake and guard block it', () => {
     const g = play(condition === 'far' ? 265 : 140); g.player.hp = 4;
     if (condition === 'depth') g.boss.y += 54;
     if (condition === 'height') g.boss.z = 36;
-    if (condition === 'guard') g.boss.guarding = true;
+    if (condition === 'guard') {
+      // Reach a real guard window without taking damage from preceding moves.
+      g.player.hp = 1000;
+      while (!g.events.some(e => e.kind === 'windup' && e.move === 'guard') && g.ticks < 850) run(g);
+      assert.ok(g.events.some(e => e.kind === 'windup' && e.move === 'guard'));
+      run(g, 8); g.player.hp = 4;
+    }
     if (condition === 'wake') g.boss.protection = 40;
     chord(g); run(g, 48);
     assert.equal(g.player.hp, condition === 'hit' ? 1 : 4, condition);
-    assert.equal(events(g,'damage').length, condition === 'hit' ? 1 : 0, condition);
+    assert.equal(events(g,'damage').filter(e => e.actor === 'guan').length, condition === 'hit' ? 1 : 0, condition);
     if (condition === 'wake' || condition === 'guard') assert.equal(events(g,'blocked').length, 1);
   }
 });
@@ -90,8 +96,9 @@ test('only four confirmed strikes chain, knocks down on fourth, miss or block re
 });
 
 test('same-tick double KO is a draw, timer and attacks stop, then clean retries', () => {
-  const g = play(); g.player.hp = 3; g.boss.hp = 3;
-  run(g, 190); // Both authored contact poses resolve on tick 216.
+  const g = play(); g.player.hp = 3;
+  run(g, 190); // Commit to the rush before reducing the boss to a lethal fixture.
+  g.boss.hp = 3;
   press(g, 'KeyJ'); run(g, 28);
   assert.equal(g.mode, 'draw');
   const contact = events(g,'damage');

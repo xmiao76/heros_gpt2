@@ -2,7 +2,15 @@ export const TICK_MS = 1000 / 60;
 export type Facing = 1 | -1;
 type Actor = 'guan' | 'lu';
 type Mode = 'ready' | 'fight' | 'paused' | 'win' | 'loss' | 'draw';
-type Move = 'strike' | 'rush' | 'burst' | 'shoulder' | 'kick';
+type Move = 'strike' | 'rush' | 'burst' | 'shoulder' | 'kick' | 'swing' | 'guard' | 'grab' | 'spin';
+type BossMove = 'rush' | 'swing' | 'guard' | 'grab' | 'spin';
+const BOSS_MOVES: Record<BossMove, { cue: string; contact: number; duration: number; reach: number; depth: number; damage: number }> = {
+  rush: {cue:'Rolling Rush · Step out of the lane', contact:33, duration:74, reach:177, depth:24, damage:17},
+  swing: {cue:'Broad Swing · Give ground', contact:32, duration:70, reach:187, depth:31, damage:15},
+  guard: {cue:'Guard · Hold your strike', contact:15, duration:66, reach:0, depth:0, damage:0},
+  grab: {cue:'Grab · Step back', contact:29, duration:100, reach:105, depth:27, damage:21},
+  spin: {cue:'Spinning Breakaway · Clear the arc', contact:38, duration:105, reach:158, depth:43, damage:20},
+};
 type Pose = 'idle' | 'walk' | 'action' | 'hurt' | 'dash' | 'jump' | 'down' | 'recover' | 'throw' | 'guard';
 interface Motion { frames: string[]; fps: number; contactFrame: number }
 export interface Records { fastestVictory: number | null; longestCombo: number; muted: boolean }
@@ -24,6 +32,11 @@ const X_MAX = 1175;
 const Y_MIN = 435;
 const Y_MAX = 608;
 const RUSH_WARNING = 25;
+const BOSS_HP = 1050;
+const FIRST_RUSH = 182;
+const RUNS: Record<1|2|3, readonly BossMove[]> = {
+  1: ['rush','swing','guard','swing'], 2: ['grab','swing','rush','guard','swing'], 3: ['spin','rush','swing','grab','guard','swing'],
+};
 const KEY = 'huarong-road:records:v1';
 const CHORD_WINDOW = 4;
 const defaultMotion = { frames: Array<string>(15).fill(''), fps: 24, contactFrame: 8 };
@@ -48,7 +61,7 @@ function restore(storage?: StorageIO): Records {
 export class Exchange {
   mode: Mode = 'ready';
   player = fighter(537, 1, 100);
-  boss = fighter(743, -1, 120);
+  boss = fighter(743, -1, BOSS_HP);
   ticks = 0;
   combo = 0;
   bestCombo = 0;
@@ -61,7 +74,10 @@ export class Exchange {
   private readonly motions: Record<Actor, Motion> = { guan: defaultMotion, lu: defaultRush };
   private strike: Action | null = null;
   private rush: Action | null = null;
-  private waitUntil = 182;
+  private waitUntil = FIRST_RUSH;
+  private cursor = 0;
+  private lastMoves: BossMove[] = [];
+  private throwState: {start: number; x: number; released: boolean; action: Action} | null = null;
   private pending: {code: 'KeyJ' | 'KeyK'; tick: number; context: 'air' | 'dash' | 'ground'} | null = null;
   private followThrough = false;
   private chainUntil = -1;
@@ -98,8 +114,9 @@ export class Exchange {
   blur() { if (this.mode === 'fight') this.mode = 'paused'; this.clearInput(); }
 
   restart() {
-    this.player = fighter(537, 1, 100); this.boss = fighter(743, -1, 120);
-    this.mode = 'fight'; this.ticks = 0; this.waitUntil = 182; this.phase = 1;
+    this.player = fighter(537, 1, 100); this.boss = fighter(743, -1, BOSS_HP);
+    this.mode = 'fight'; this.ticks = 0; this.waitUntil = FIRST_RUSH; this.phase = 1;
+    this.cursor = 0; this.lastMoves = []; this.throwState = null;
     this.combo = 0; this.bestCombo = 0; this.chainUntil = -1; this.warning = ''; this.events = [];
     this.strike = null; this.rush = null; this.dash = 0; this.dashFacing = 1; this.vz = 0; this.airKickUsed = false;
     this.impacts = []; this.clearInput();
@@ -175,15 +192,17 @@ export class Exchange {
     this.pressed.clear();
   }
 
+  private burstProtected() { return this.strike?.move === 'burst' && this.strike.elapsed >= 5 && this.strike.elapsed <= 20; }
+
   private damage(actor: Actor, a: Action, frame: number, reach: number, amount: number, depthReach: number, knockdown = false) {
     const [source, target] = actor === 'guan' ? [this.player, this.boss] : [this.boss, this.player];
     const distance = (target.x - source.x) * a.facing;
     const depth = Math.abs(source.y - target.y);
     const extra = {frame, distance: Math.round(distance), depth: Math.round(depth), move: a.move};
     const height = Math.abs(source.z - target.z);
-    const protectedBurst = actor === 'lu' && this.strike?.move === 'burst' && this.strike.elapsed >= 5 && this.strike.elapsed <= 20;
+    const protectedBurst = actor === 'lu' && this.burstProtected();
     const contact = depth <= depthReach && height <= (a.move === 'kick' ? 86 : 35)
-      && (a.move === 'burst' ? Math.abs(distance) <= reach : distance >= -22 && distance <= reach);
+      && (a.move === 'burst' || a.move === 'spin' ? Math.abs(distance) <= reach : distance >= -22 && distance <= reach);
     if (!contact) this.record('miss', actor, extra);
     else if (target.guarding || target.down || target.protection || protectedBurst) this.record('blocked', actor, extra);
     else {
@@ -213,7 +232,11 @@ export class Exchange {
     this.impacts = [];
     if (this.player.down) { this.strike = null; this.dash = 0; this.player.z = 0; this.vz = 0; }
     else if (this.player.stun) { this.strike = null; this.dash = 0; }
-    if (this.boss.down) { this.rush = null; this.warning = ''; this.waitUntil = Math.max(this.waitUntil, this.ticks + 62); }
+    if (this.boss.down || (this.boss.stun && this.rush && !this.rush.resolved)) {
+      if (this.rush) this.record('interrupted', 'lu', {move: this.rush.move});
+      this.rush = null; this.warning = ''; this.boss.guarding = false;
+      this.waitUntil = Math.max(this.waitUntil, this.ticks + (this.boss.down ? 62 : 31));
+    }
   }
 
   private animate(actor: Actor, action: Action, who: Fighter) {
@@ -240,6 +263,7 @@ export class Exchange {
   }
   private playerStep() {
     const p = this.player;
+    if (this.throwState) { this.pressed.clear(); return; }
     this.handleInputs();
     if (p.z > 0) {
       p.z += this.vz; this.vz -= .48;
@@ -281,30 +305,96 @@ export class Exchange {
     if (this.dash) this.dash--;
   }
 
+  private updatePhase() {
+    const hp = this.boss.hp * 10;
+    if (this.phase === 1 && hp <= this.boss.maxHp * 6) { this.phase = 2; this.cursor = 0; this.record('phase-2', 'lu'); }
+    if (this.phase === 2 && hp <= this.boss.maxHp * 3) { this.phase = 3; this.cursor = 0; this.record('phase-3', 'lu'); }
+  }
+
   private bossStep() {
     const p = this.player; const b = this.boss;
+    b.guarding = false;
     if (this.rush) {
       const a = this.rush;
-      const { frame, contact, done } = this.animate('lu', a, b);
-      if (a.elapsed >= RUSH_WARNING && frame <= contact && !a.resolved) b.x = clamp(b.x + a.facing * 3.8, X_MIN, X_MAX);
-      if (frame >= contact && !a.resolved) {
-        a.resolved = true; this.damage('lu', a, frame, 177, 17, 24); this.warning = 'Lü Bu is recovering';
+      const move = a.move as BossMove;
+      const spec = BOSS_MOVES[move];
+      const elapsed = a.elapsed;
+      b.facing = a.facing;
+      let frame = Math.floor(elapsed * 28 / spec.duration);
+      let contact = spec.contact;
+      let done = elapsed >= spec.duration;
+      if (move === 'rush') {
+        const motion = this.animate('lu', a, b); frame = motion.frame; done = motion.done;
+        contact = Math.ceil(motion.contact * Math.ceil(this.motions.lu.frames.length * 60 / this.motions.lu.fps) / this.motions.lu.frames.length);
+        if (elapsed >= RUSH_WARNING && elapsed <= contact) b.x = clamp(b.x + a.facing * 3.8, X_MIN, X_MAX);
+      } else {
+        b.pose = move === 'guard' ? 'guard' : 'action'; b.frame = Math.min(28, frame); b.actionName = move;
       }
+      if (move === 'guard') b.guarding = elapsed >= contact && elapsed < 44;
+      if (elapsed >= contact && !a.resolved) {
+        a.resolved = true;
+        if (move === 'grab') {
+          const distance = (p.x - b.x) * a.facing;
+          const depth = Math.abs(p.y - b.y);
+          if (distance >= 0 && distance <= spec.reach && depth <= spec.depth && !p.z && !p.down && !p.protection && !this.burstProtected() && !this.impacts.some(i => i.target === b)) {
+            this.strike = null; this.dash = 0; this.pending = null; this.clearChain();
+            this.throwState = {start:elapsed, x:p.x, released:false, action:a}; this.record('grabbed', 'lu', {move, frame});
+          } else { this.record('miss', 'lu', {move, frame, distance, depth}); this.warning = 'Lü Bu is recovering'; }
+        } else if (move !== 'guard') {
+          this.damage('lu', a, frame, spec.reach, spec.damage, spec.depth, move === 'spin');
+          this.warning = 'Lü Bu is recovering';
+        }
+      }
+      this.advanceThrow();
       if (done) {
-        this.rush = null; b.pose = 'idle'; b.frame = 0; b.actionName = null; this.warning = '';
-        this.waitUntil = this.ticks + 140; this.record('recovered', 'lu', {move: a.move});
+        this.rush = null; b.pose = 'idle'; b.frame = 0; b.actionName = null; this.warning = ''; b.guarding = false;
+        this.waitUntil = this.ticks + (this.phase === 1 ? 67 : this.phase === 2 ? 49 : 27);
+        this.record('recovered', 'lu', {move});
       }
       a.elapsed++;
-    } else if (this.inactive(b)) { this.waitUntil = Math.max(this.waitUntil, this.ticks + 25); }
+    } else if (this.inactive(b)) { this.waitUntil = Math.max(this.waitUntil, this.ticks + 17); }
     else {
       const dx = p.x - b.x; const dy = p.y - b.y;
       if (Math.abs(dx) > 2) b.facing = dx > 0 ? 1 : -1;
-      if (this.ticks >= this.waitUntil && Math.abs(dx) < 222 && Math.abs(dy) < 34) {
-        this.rush = makeAction('rush', b.facing);
-        this.record('windup', 'lu', {move: 'rush'}); this.warning = 'Rolling Rush';
+      const cycle = RUNS[this.phase];
+      const move = cycle[this.cursor % cycle.length];
+      const gap = Math.abs(dx), lane = Math.abs(dy);
+      const valid = lane < 32 && gap < (move === 'grab' ? 85 : move === 'spin' ? 161 : move === 'rush' ? 222 : 192);
+      if (this.ticks >= this.waitUntil && valid && (move !== 'grab' || (!p.z && !p.down && !p.protection))) {
+        this.cursor++;
+        const repeated = this.lastMoves.length === 2 && this.lastMoves.every(m => m === move);
+        const next = repeated ? (move === 'swing' ? 'guard' : 'swing') : move;
+        this.lastMoves = [...this.lastMoves.slice(-1), next];
+        this.rush = makeAction(next, b.facing);
+        this.record('windup', 'lu', {move:next}); this.warning = BOSS_MOVES[next].cue;
       } else if (this.ticks >= this.waitUntil) {
-        this.move(b, Math.abs(dx) > 160 ? b.facing * 1.45 : 0, Math.abs(dy) > 14 ? Math.sign(dy) * 1.1 : 0);
+        const ideal = move === 'grab' ? 74 : move === 'spin' ? 135 : 156;
+        this.move(b, gap > ideal ? b.facing * (this.phase === 3 ? 2.3 : 1.8) : 0, lane > 12 ? Math.sign(dy) * 1.3 : 0);
       } else { b.pose = 'idle'; b.frame = 0; }
+    }
+  }
+
+  private advanceThrow() {
+    const held = this.throwState;
+    if (!held) return;
+    const p = this.player, b = this.boss;
+    const elapsed = held.action.elapsed - held.start;
+    const side = held.action.facing;
+    p.pose = 'throw'; p.frame = elapsed; p.actionName = null; p.y = b.y;
+    if (elapsed < 18) {
+      const u = elapsed / 18;
+      p.x = clamp(held.x + (b.x + side * 66 - held.x) * u, X_MIN, X_MAX);
+      p.z = 35 * u;
+      return;
+    }
+    if (!held.released) { held.released = true; this.record('released', 'lu', {move:'grab'}); }
+    const u = Math.min(1, (elapsed - 18) / 27);
+    p.x = clamp(b.x + side * (66 + 156 * u), X_MIN, X_MAX);
+    p.z = 35 * (1 - u) + 230 * u * (1 - u);
+    if (u >= 1) {
+      this.throwState = null; this.warning = 'Lü Bu is recovering';
+      this.record('throw-land', 'lu', {move:'grab'}); this.record('hit', 'lu', {move:'grab'});
+      this.impacts.push({actor:'lu',target:p,amount:BOSS_MOVES.grab.damage,knockdown:true,cost:false,action:held.action});
     }
   }
 
@@ -313,7 +403,10 @@ export class Exchange {
     this.ticks++;
     if (this.combo && this.ticks > this.chainUntil && !this.strike) this.clearChain();
     this.age(this.player, 'guan'); this.age(this.boss, 'lu');
+    this.updatePhase();
+    if (this.rush?.move === 'guard') this.boss.guarding = this.rush.elapsed >= BOSS_MOVES.guard.contact && this.rush.elapsed < 44;
     this.playerStep(); this.bossStep(); this.applyImpacts();
+    if (this.boss.hp > 0) this.updatePhase();
     if (this.player.hp === 0 || this.boss.hp === 0) {
       this.mode = this.player.hp === this.boss.hp ? 'draw' : this.boss.hp === 0 ? 'win' : 'loss';
       if (this.mode === 'win' && (this.records.fastestVictory === null || this.ticks < this.records.fastestVictory)) {

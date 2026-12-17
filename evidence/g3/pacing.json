@@ -1,0 +1,92 @@
+{
+  "method": "Scripted real controller calls, stock HP, automated; no human timing claimed.",
+  "summaries": [
+    {
+      "strategy": 0,
+      "result": "win",
+      "ticks": 5552,
+      "seconds": 92.53333333333333,
+      "health": [
+        100,
+        0
+      ],
+      "minHp": 100,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 2158
+        },
+        {
+          "phase": 3,
+          "tick": 4088
+        }
+      ],
+      "bosses": [
+        "rush",
+        "swing",
+        "guard",
+        "grab",
+        "spin"
+      ],
+      "bestCombo": 4
+    },
+    {
+      "strategy": 1,
+      "result": "win",
+      "ticks": 5543,
+      "seconds": 92.38333333333334,
+      "health": [
+        100,
+        0
+      ],
+      "minHp": 100,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 2150
+        },
+        {
+          "phase": 3,
+          "tick": 4085
+        }
+      ],
+      "bosses": [
+        "rush",
+        "swing",
+        "guard",
+        "grab",
+        "spin"
+      ],
+      "bestCombo": 4
+    },
+    {
+      "strategy": 2,
+      "result": "win",
+      "ticks": 4202,
+      "seconds": 70.03333333333333,
+      "health": [
+        100,
+        0
+      ],
+      "minHp": 100,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 1706
+        },
+        {
+          "phase": 3,
+          "tick": 2954
+        }
+      ],
+      "bosses": [
+        "rush",
+        "swing",
+        "guard",
+        "grab",
+        "spin"
+      ],
+      "bestCombo": 4
+    }
+  ]
+}
