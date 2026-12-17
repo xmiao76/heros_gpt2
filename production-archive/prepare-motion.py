@@ -17,12 +17,12 @@ OUT = ROOT.parent / 'public' / 'art'
 OUT.mkdir(parents=True, exist_ok=True)
 
 # frame numbers are one-based in the numbered 12 fps reference sheets. Cut
-# redundant holds and frames in which a prop is cut by the source edge.
+# redundant holds. Lü Bu's contiguous thrust poses are kept and restored below.
 ACTIONS = {
     'guan': {'frames': [6, 8, 10, 12, 14, 16, 17, 18, 19, 28, 29, 31, 33, 36, 39],
              'idle': 1, 'contact': 8, 'fps': 24, 'ground': 595, 'body_x': 287, 'display': .54},
-    'lu': {'frames': [3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 24, 27, 31, 35, 37, 39, 41, 43, 45, 47, 48],
-           'idle': 1, 'contact': 11, 'fps': 22, 'ground': 598, 'body_x': 276, 'display': .49},
+    'lu': {'frames': [3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 27, 31, 35, 37, 39, 41, 43, 45, 47, 48],
+           'idle': 1, 'contact': 13, 'fps': 24, 'ground': 598, 'body_x': 276, 'display': .57},
 }
 
 
@@ -37,7 +37,7 @@ def prepare(actor, action):
     def raw(i):
         return Image.open(folder / f'frame-{i:04}.png').convert('RGB')
 
-    def cut(i):
+    def keyed(i):
         pixels = np.asarray(raw(i), dtype=np.float32)
         r, g, b = pixels.transpose(2, 0, 1)
         cyan = np.minimum(g, b) - r
@@ -49,7 +49,31 @@ def prepare(actor, action):
         pixels[:, :, 2] = b - spill
         pixels[alpha == 0] = 0
         rgba = np.dstack((pixels.clip(0, 255), alpha * 255)).astype(np.uint8)
-        return Image.fromarray(rgba).crop((0, 45, 720, 623)).resize((576, 462), Image.Resampling.LANCZOS)
+        return Image.fromarray(rgba)
+
+    tip = keyed(24).crop((570, 258, 720, 373)) if actor == 'lu' else None
+    # Reference-clip camera tracking drift is not world motion. Stabilize the
+    # planted front boot; the simulation supplies the forward root travel.
+    front_boot = {15: 487, 16: 471, 17: 453, 18: 429, 19: 407, 20: 387, 21: 375,
+                  22: 363, 23: 359, 24: 357, 27: 357, 31: 357, 35: 363,
+                  37: 369, 39: 375, 41: 389, 43: 391, 45: 385, 47: 403, 48: 409}
+    correction = {i: round((427 - boot) * (.9 if i <= 39 else .85)) for i, boot in front_boot.items()}
+    correction.update({15: 0, 16: -12, 17: 0, 18: 17, 19: 36, 20: 53, 21: 62, 22: 69, 23: 70, 24: 71, 45: 33, 47: 16, 48: 8})
+
+    def cut(i):
+        image = keyed(i)
+        canvas = Image.new('RGBA', (896, 720))
+        offset = 32 + (correction.get(i, 0) if actor == 'lu' else 0)
+        if actor == 'lu' and 18 <= i <= 22:
+            # Replace the clipped halberd head with the same intact head from
+            # this clip (src 24). Match the shaft center at the seam.
+            x, dy = {18: (593, 0), 19: (609, -8), 20: (602, -12), 21: (598, -11), 22: (585, -5)}[i]
+            body = image.crop((0, 0, x, 720))
+            canvas.alpha_composite(body, (offset, 0))
+            canvas.alpha_composite(tip, (offset + x, 258 + dy))
+        else:
+            canvas.alpha_composite(image, (offset, 0))
+        return canvas.crop((0, 45, 896, 623)).resize((672, 434), Image.Resampling.LANCZOS)
 
     source_sheet = Image.new('RGB', (1200, 1008), '#182422')
     draw = ImageDraw.Draw(source_sheet)
@@ -60,7 +84,7 @@ def prepare(actor, action):
     source_sheet.save(ROOT / 'reference' / f'{actor}-source.jpg', quality=90)
 
     frame_map = [('idle', action['idle'])] + [(f'action-{i:02}', src) for i, src in enumerate(action['frames'])]
-    width, height, cols = 576, 462, 5
+    width, height, cols = 672, 434, 5
     rows = (len(frame_map) + cols - 1) // cols
     packed = Image.new('RGBA', (cols * width, rows * height))
     contact = Image.new('RGB', (cols * 179, rows * 168), '#382f25')
@@ -83,8 +107,8 @@ def prepare(actor, action):
     packed.save(OUT / f'{actor}.webp', quality=90, method=6, exact=True)
     (OUT / f'{actor}.json').write_text(json.dumps({'frames': frames, 'meta': {'image': f'{actor}.webp',
         'format': 'RGBA8888', 'size': {'w': packed.width, 'h': packed.height}, 'scale': '1'}}, indent=2) + '\n')
-    return {'width': width, 'height': height, 'originX': round(action['body_x'] * .8, 2),
-            'originY': round((action['ground'] - 45) * height / 578, 2), 'displayScale': round(action['display'] / .8, 4),
+    return {'width': width, 'height': height, 'originX': round((action['body_x'] + 32) * width / 896, 2),
+            'originY': round((action['ground'] - 45) * height / 578, 2), 'displayScale': round(action['display'] * 896 / width, 4),
             'idle': 'idle', 'frames': list(frames)[1:], 'fps': action['fps'], 'contactFrame': action['contact'],
             'timing': [{'frame': key, 'sourceFrame': i, 'durationMs': 1000 / action['fps']}
                        for key, i in frame_map[1:]],

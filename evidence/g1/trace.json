@@ -49,7 +49,7 @@
         "flash": 0
       },
       "boss": {
-        "x": 720.2000000000003,
+        "x": 708.8000000000004,
         "y": 534,
         "z": 0,
         "facing": -1,
@@ -59,7 +59,7 @@
         "frame": 0,
         "flash": 0
       },
-      "ticks": 247,
+      "ticks": 257,
       "warning": "",
       "events": [
         {
@@ -86,15 +86,15 @@
           "actor": "lu"
         },
         {
-          "tick": 213,
+          "tick": 216,
           "kind": "miss",
           "actor": "lu",
-          "frame": 11,
-          "distance": 120,
+          "frame": 13,
+          "distance": 109,
           "depth": 83
         },
         {
-          "tick": 246,
+          "tick": 256,
           "kind": "recovered",
           "actor": "lu"
         }
@@ -106,13 +106,13 @@
       "mode": "fight",
       "player": {
         "x": 880.650000000004,
-        "y": 542.8500000000001,
+        "y": 545.8000000000002,
         "z": 0,
         "facing": -1,
         "hp": 100,
         "maxHp": 100,
         "pose": "walk",
-        "frame": 140,
+        "frame": 141,
         "flash": 0
       },
       "boss": {
@@ -126,7 +126,7 @@
         "frame": 0,
         "flash": 0
       },
-      "ticks": 140,
+      "ticks": 141,
       "warning": "",
       "events": []
     },
@@ -144,7 +144,7 @@
         "flash": 0
       },
       "boss": {
-        "x": 765.7999999999997,
+        "x": 777.1999999999996,
         "y": 534,
         "z": 0,
         "facing": 1,
@@ -154,42 +154,42 @@
         "frame": 0,
         "flash": 0
       },
-      "ticks": 269,
+      "ticks": 281,
       "warning": "",
       "events": [
         {
-          "tick": 141,
+          "tick": 142,
           "kind": "windup",
           "actor": "guan"
         },
         {
-          "tick": 161,
+          "tick": 162,
           "kind": "hit",
           "actor": "guan",
           "frame": 8,
           "distance": 138,
-          "depth": 9
+          "depth": 12
         },
         {
-          "tick": 179,
+          "tick": 180,
           "kind": "recovered",
           "actor": "guan"
         },
         {
-          "tick": 205,
+          "tick": 206,
           "kind": "windup",
           "actor": "lu"
         },
         {
-          "tick": 236,
+          "tick": 240,
           "kind": "miss",
           "actor": "lu",
-          "frame": 11,
-          "distance": 115,
-          "depth": 80
+          "frame": 13,
+          "distance": 103,
+          "depth": 83
         },
         {
-          "tick": 269,
+          "tick": 280,
           "kind": "recovered",
           "actor": "lu"
         }
