@@ -1,0 +1,2763 @@
+{
+  "url": "http://127.0.0.1:4173/?trace=",
+  "channel": "msedge",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "errors": [],
+  "opening": {
+    "guide": "WASD\nor\nARROWS\nMove\nDouble-tap left / right\nDash\nENTER\nStart / resume / retry\nP\nor\nESC\nPause / resume\nJ\nChain up to 4 hits\nJ\nduring dash\nShoulder rush\nK\nthen\nJ\nJump kick\nJ\n+\nK\nDragon Burst",
+    "state": {
+      "mode": "ready",
+      "player": {
+        "x": 537,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 0,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 615.28716128,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.53130901248,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.559711647600866,
+          "flipX": true
+        }
+      ],
+      "events": []
+    }
+  },
+  "entry": "/assets/index-DZLBIbZQ.js",
+  "movement": {
+    "w": -11.800000000000182,
+    "s": 11.800000000000182,
+    "a": -15.800000000000182,
+    "d": 15.800000000000182,
+    "ArrowUp": -11.800000000000182,
+    "ArrowDown": 11.800000000000182,
+    "ArrowLeft": -15.800000000000182,
+    "ArrowRight": 15.800000000000182
+  },
+  "focus": {
+    "fromFocus": {
+      "mode": "fight",
+      "player": {
+        "x": 537,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 65,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 615.28716128,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5317559551769802,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.559753807955264,
+          "flipX": true
+        }
+      ],
+      "events": []
+    },
+    "frozen": {
+      "mode": "paused",
+      "player": {
+        "x": 537,
+        "y": 551.7000000000003,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "walk",
+        "frame": 6,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 71,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan-extra-walk",
+          "frame": "walk-01",
+          "x": 615.652123952,
+          "y": 551.7780000000002,
+          "scaleX": 0.536145984,
+          "scaleY": 0.536145984,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5597334378814064,
+          "flipX": true
+        }
+      ],
+      "events": []
+    },
+    "clock": "0:01",
+    "afterResume": {
+      "mode": "fight",
+      "player": {
+        "x": 537,
+        "y": 551.7000000000003,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 82,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 615.652123952,
+          "y": 551.7780000000002,
+          "scaleX": 0.536145984,
+          "scaleY": 0.5341196116769052,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5604463153950078,
+          "flipX": true
+        }
+      ],
+      "events": []
+    }
+  },
+  "dash": {
+    "leftDash": {
+      "mode": "fight",
+      "player": {
+        "x": 512.3,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "dash",
+        "frame": 1,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 9,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan-extra-walk",
+          "frame": "walk-00",
+          "x": 493.99483871999996,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5323737599999999,
+          "flipX": true
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5601625944366627,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 8,
+          "kind": "dash",
+          "actor": "guan"
+        }
+      ]
+    },
+    "shoulder": {
+      "mode": "fight",
+      "player": {
+        "x": 679.3,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1037,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 44,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 720.58916128,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5320863403091588,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5614821156903307,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 8,
+          "kind": "dash",
+          "actor": "guan"
+        },
+        {
+          "tick": 14,
+          "kind": "windup",
+          "actor": "guan",
+          "move": "shoulder"
+        },
+        {
+          "tick": 28,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 5,
+          "distance": 134,
+          "depth": 0,
+          "move": "shoulder",
+          "atlas": "guan-extra-shoulder",
+          "cel": "shoulder-05",
+          "elapsed": 14
+        },
+        {
+          "tick": 28,
+          "kind": "damage",
+          "actor": "guan",
+          "frame": 5,
+          "distance": 134,
+          "depth": 0,
+          "move": "shoulder",
+          "atlas": "guan-extra-shoulder",
+          "cel": "shoulder-05",
+          "elapsed": 14,
+          "hp": 1037
+        },
+        {
+          "tick": 43,
+          "kind": "recovered",
+          "actor": "guan",
+          "move": "shoulder"
+        }
+      ]
+    }
+  },
+  "burst": {
+    "miss": {
+      "mode": "fight",
+      "player": {
+        "x": 537,
+        "y": 598.900000000001,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "action",
+        "frame": 14,
+        "flash": 0,
+        "actionName": "burst",
+        "actionElapsed": 28,
+        "attackFrame": {
+          "frame": "burst-14",
+          "atlas": "guan-extra-burst"
+        },
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 56,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan-extra-burst",
+          "frame": "burst-14",
+          "x": 616.625357744,
+          "y": 586.7060000000007,
+          "scaleX": 0.5462052480000001,
+          "scaleY": 0.5462052480000001,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.560330436855953,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 28,
+          "kind": "windup",
+          "actor": "guan",
+          "move": "burst"
+        },
+        {
+          "tick": 55,
+          "kind": "miss",
+          "actor": "guan",
+          "frame": 13,
+          "distance": 276,
+          "depth": 65,
+          "move": "burst",
+          "atlas": "guan-extra-burst",
+          "cel": "burst-13",
+          "elapsed": 27
+        }
+      ]
+    },
+    "burstPose": {
+      "mode": "paused",
+      "player": {
+        "x": 592.3000000000006,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 95,
+        "maxHp": 100,
+        "pose": "action",
+        "frame": 12,
+        "flash": 0,
+        "actionName": "burst",
+        "actionElapsed": 22,
+        "attackFrame": {
+          "frame": "burst-12",
+          "atlas": "guan-extra-burst"
+        },
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1034,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 14,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 13,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 42,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan-extra-burst",
+          "frame": "burst-12",
+          "x": 656.2091612800004,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5323737599999999,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5616349065582144,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 20,
+          "kind": "windup",
+          "actor": "guan",
+          "move": "burst"
+        },
+        {
+          "tick": 42,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 12,
+          "distance": 221,
+          "depth": 0,
+          "move": "burst",
+          "atlas": "guan-extra-burst",
+          "cel": "burst-12",
+          "elapsed": 22
+        },
+        {
+          "tick": 42,
+          "kind": "damage",
+          "actor": "guan",
+          "frame": 12,
+          "distance": 221,
+          "depth": 0,
+          "move": "burst",
+          "atlas": "guan-extra-burst",
+          "cel": "burst-12",
+          "elapsed": 22,
+          "hp": 1034
+        }
+      ]
+    },
+    "hit": {
+      "mode": "fight",
+      "player": {
+        "x": 592.3000000000006,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 95,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1034,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 63,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 0,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 656.2091612800004,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5319217484638838,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5598313604438865,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 20,
+          "kind": "windup",
+          "actor": "guan",
+          "move": "burst"
+        },
+        {
+          "tick": 42,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 12,
+          "distance": 221,
+          "depth": 0,
+          "move": "burst",
+          "atlas": "guan-extra-burst",
+          "cel": "burst-12",
+          "elapsed": 22
+        },
+        {
+          "tick": 42,
+          "kind": "damage",
+          "actor": "guan",
+          "frame": 12,
+          "distance": 221,
+          "depth": 0,
+          "move": "burst",
+          "atlas": "guan-extra-burst",
+          "cel": "burst-12",
+          "elapsed": 22,
+          "hp": 1034
+        },
+        {
+          "tick": 62,
+          "kind": "recovered",
+          "actor": "guan",
+          "move": "burst"
+        }
+      ]
+    }
+  },
+  "jumpKick": {
+    "stationary": {
+      "jump": {
+        "mode": "fight",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 16.93,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "jump",
+          "frame": 1,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 11,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.1908703092129,
+            "y": 529.2998275051566,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5258187870859635,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5603357108417363,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 10,
+            "kind": "jump",
+            "actor": "guan"
+          }
+        ]
+      },
+      "kick": {
+        "mode": "paused",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 72.72999999999996,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "action",
+          "frame": 3,
+          "flash": 0,
+          "actionName": "kick",
+          "actionElapsed": 5,
+          "attackFrame": {
+            "frame": "kick-03",
+            "atlas": "guan-extra-kick"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 21,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan-extra-kick",
+            "frame": "kick-03",
+            "x": 615.28716128,
+            "y": 484.85980000000006,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5323737599999999,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5613134252684906,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 10,
+            "kind": "jump",
+            "actor": "guan"
+          },
+          {
+            "tick": 16,
+            "kind": "windup",
+            "actor": "guan",
+            "move": "kick"
+          }
+        ]
+      },
+      "landed": {
+        "mode": "fight",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 48,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.532292837227985,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5611185708862438,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 10,
+            "kind": "jump",
+            "actor": "guan"
+          },
+          {
+            "tick": 16,
+            "kind": "windup",
+            "actor": "guan",
+            "move": "kick"
+          },
+          {
+            "tick": 33,
+            "kind": "miss",
+            "actor": "guan",
+            "frame": 10,
+            "distance": 276,
+            "depth": 0,
+            "move": "kick",
+            "atlas": "guan-extra-kick",
+            "cel": "kick-10",
+            "elapsed": 17
+          },
+          {
+            "tick": 40,
+            "kind": "recovered",
+            "actor": "guan",
+            "move": "kick"
+          },
+          {
+            "tick": 47,
+            "kind": "landing",
+            "actor": "guan"
+          }
+        ]
+      }
+    },
+    "moving": {
+      "jump": {
+        "mode": "fight",
+        "player": {
+          "x": 513.2999999999997,
+          "y": 534,
+          "z": 16.93,
+          "facing": -1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "jump",
+          "frame": 8,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 11,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 494.83112969078695,
+            "y": 529.2998275051566,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5258187870859635,
+            "flipX": true
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5603357108417363,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 10,
+            "kind": "jump",
+            "actor": "guan"
+          }
+        ]
+      },
+      "kick": {
+        "mode": "paused",
+        "player": {
+          "x": 479.4999999999998,
+          "y": 534,
+          "z": 72.72999999999996,
+          "facing": -1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "action",
+          "frame": 3,
+          "flash": 0,
+          "actionName": "kick",
+          "actionElapsed": 5,
+          "attackFrame": {
+            "frame": "kick-03",
+            "atlas": "guan-extra-kick"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 21,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan-extra-kick",
+            "frame": "kick-03",
+            "x": 469.7228387199998,
+            "y": 484.85980000000006,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5323737599999999,
+            "flipX": true
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5613134252684906,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 10,
+            "kind": "jump",
+            "actor": "guan"
+          },
+          {
+            "tick": 16,
+            "kind": "windup",
+            "actor": "guan",
+            "move": "kick"
+          }
+        ]
+      },
+      "reset": {
+        "mode": "fight",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 5,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5308458840062695,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5598855891551177,
+            "flipX": true
+          }
+        ],
+        "events": []
+      }
+    }
+  },
+  "persistence": {
+    "strike": {
+      "mode": "fight",
+      "player": {
+        "x": 608.1000000000008,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "action",
+        "frame": 7,
+        "flash": 0,
+        "actionName": "strike",
+        "actionElapsed": 18,
+        "attackFrame": {
+          "frame": "action-07",
+          "atlas": "guan"
+        },
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1040,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 14,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 13,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 46,
+      "phase": 1,
+      "combo": 1,
+      "bestCombo": 1,
+      "muted": false,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 1,
+        "muted": false
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "action-07",
+          "x": 667.9011612800006,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.5323737599999999,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.5613081298202286,
+          "flipX": true
+        }
+      ],
+      "events": [
+        {
+          "tick": 28,
+          "kind": "windup",
+          "actor": "guan",
+          "move": "strike"
+        },
+        {
+          "tick": 46,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 7,
+          "distance": 205,
+          "depth": 0,
+          "move": "strike",
+          "atlas": "guan",
+          "cel": "action-07",
+          "elapsed": 18
+        },
+        {
+          "tick": 46,
+          "kind": "damage",
+          "actor": "guan",
+          "frame": 7,
+          "distance": 205,
+          "depth": 0,
+          "move": "strike",
+          "atlas": "guan",
+          "cel": "action-07",
+          "elapsed": 18,
+          "hp": 1040
+        }
+      ]
+    },
+    "persisted": {
+      "mode": "ready",
+      "player": {
+        "x": 537,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "boss": {
+        "x": 813,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 1050,
+        "maxHp": 1050,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0,
+        "actionName": null,
+        "actionElapsed": null,
+        "attackFrame": null,
+        "throwPhase": null,
+        "stun": 0,
+        "down": 0,
+        "protection": 0,
+        "guarding": false
+      },
+      "ticks": 0,
+      "phase": 1,
+      "combo": 0,
+      "bestCombo": 0,
+      "muted": true,
+      "records": {
+        "fastestVictory": null,
+        "longestCombo": 1,
+        "muted": true
+      },
+      "warning": "",
+      "rendered": [
+        {
+          "atlas": "guan",
+          "frame": "idle",
+          "x": 615.28716128,
+          "y": 538.68,
+          "scaleX": 0.5323737599999999,
+          "scaleY": 0.53130901248,
+          "flipX": false
+        },
+        {
+          "atlas": "lu",
+          "frame": "idle",
+          "x": 709.0152416,
+          "y": 538.68,
+          "scaleX": 0.5619500799999999,
+          "scaleY": 0.559711647600866,
+          "flipX": true
+        }
+      ],
+      "events": []
+    }
+  },
+  "losses": [
+    {
+      "finished": {
+        "mode": "loss",
+        "player": {
+          "x": 604.1500000000008,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 0,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 14,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 13,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 729.400000000001,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "action",
+          "frame": 11,
+          "flash": 0,
+          "actionName": "rush",
+          "actionElapsed": 28,
+          "attackFrame": {
+            "frame": "action-11",
+            "atlas": "lu"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 1304,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 664.9781612800006,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.532267888850178,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "action-11",
+            "x": 647.1512416000007,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5619500799999999,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 182,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 210,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 194,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 210,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 194,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 83
+          },
+          {
+            "tick": 255,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 322,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 352,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 175,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 352,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 175,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 68
+          },
+          {
+            "tick": 392,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 459,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 525,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 592,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 622,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 175,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 622,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 175,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 53
+          },
+          {
+            "tick": 662,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 729,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 757,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 159,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 757,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 159,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 36
+          },
+          {
+            "tick": 802,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 869,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 897,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 13,
+            "distance": 140,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-13",
+            "elapsed": 28
+          },
+          {
+            "tick": 897,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 13,
+            "distance": 140,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-13",
+            "elapsed": 28,
+            "hp": 21
+          },
+          {
+            "tick": 939,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1006,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 1072,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 1139,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1167,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 13,
+            "distance": 140,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-13",
+            "elapsed": 28
+          },
+          {
+            "tick": 1167,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 13,
+            "distance": 140,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-13",
+            "elapsed": 28,
+            "hp": 6
+          },
+          {
+            "tick": 1209,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1276,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 1304,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 125,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 1304,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 125,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 0
+          }
+        ]
+      },
+      "retried": {
+        "mode": "fight",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 5,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5308458840062695,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5598855891551177,
+            "flipX": true
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "finished": {
+        "mode": "loss",
+        "player": {
+          "x": 600.2000000000007,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 0,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 14,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 13,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 729.400000000001,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "action",
+          "frame": 11,
+          "flash": 0,
+          "actionName": "rush",
+          "actionElapsed": 28,
+          "attackFrame": {
+            "frame": "action-11",
+            "atlas": "lu"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 1304,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 662.0551612800006,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.532267888850178,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "action-11",
+            "x": 647.1512416000007,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5619500799999999,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 182,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 210,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 198,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 210,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 198,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 83
+          },
+          {
+            "tick": 255,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 322,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 352,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 179,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 352,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 179,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 68
+          },
+          {
+            "tick": 392,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 459,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 525,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 592,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 622,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 179,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 622,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 179,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 53
+          },
+          {
+            "tick": 662,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 729,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 757,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 163,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 757,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 163,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 36
+          },
+          {
+            "tick": 802,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 869,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 899,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 144,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 899,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 144,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 21
+          },
+          {
+            "tick": 939,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1006,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 1072,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "guard"
+          },
+          {
+            "tick": 1139,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1169,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 144,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30
+          },
+          {
+            "tick": 1169,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 14,
+            "distance": 144,
+            "depth": 0,
+            "move": "swing",
+            "atlas": "lu-extra-swing",
+            "cel": "swing-14",
+            "elapsed": 30,
+            "hp": 6
+          },
+          {
+            "tick": 1209,
+            "kind": "recovered",
+            "actor": "lu",
+            "move": "swing"
+          },
+          {
+            "tick": 1276,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "rush"
+          },
+          {
+            "tick": 1304,
+            "kind": "hit",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 129,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28
+          },
+          {
+            "tick": 1304,
+            "kind": "damage",
+            "actor": "lu",
+            "frame": 11,
+            "distance": 129,
+            "depth": 0,
+            "move": "rush",
+            "atlas": "lu",
+            "cel": "action-11",
+            "elapsed": 28,
+            "hp": 0
+          }
+        ]
+      },
+      "retried": {
+        "mode": "fight",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 5,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5308458840062695,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5598855891551177,
+            "flipX": true
+          }
+        ],
+        "events": []
+      }
+    }
+  ],
+  "storageFailure": {
+    "getter": {
+      "inMemory": {
+        "mode": "fight",
+        "player": {
+          "x": 604.1500000000008,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "action",
+          "frame": 7,
+          "flash": 0,
+          "actionName": "strike",
+          "actionElapsed": 18,
+          "attackFrame": {
+            "frame": "action-07",
+            "atlas": "guan"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1040,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 14,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 13,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 40,
+        "phase": 1,
+        "combo": 1,
+        "bestCombo": 1,
+        "muted": true,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": true
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "action-07",
+            "x": 664.9781612800006,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5323737599999999,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5617615653514781,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 22,
+            "kind": "windup",
+            "actor": "guan",
+            "move": "strike"
+          },
+          {
+            "tick": 40,
+            "kind": "hit",
+            "actor": "guan",
+            "frame": 7,
+            "distance": 209,
+            "depth": 0,
+            "move": "strike",
+            "atlas": "guan",
+            "cel": "action-07",
+            "elapsed": 18
+          },
+          {
+            "tick": 40,
+            "kind": "damage",
+            "actor": "guan",
+            "frame": 7,
+            "distance": 209,
+            "depth": 0,
+            "move": "strike",
+            "atlas": "guan",
+            "cel": "action-07",
+            "elapsed": 18,
+            "hp": 1040
+          }
+        ]
+      },
+      "reloaded": {
+        "mode": "ready",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 0,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.53130901248,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.559711647600866,
+            "flipX": true
+          }
+        ],
+        "events": []
+      }
+    },
+    "methods": {
+      "inMemory": {
+        "mode": "fight",
+        "player": {
+          "x": 604.1500000000008,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "action",
+          "frame": 7,
+          "flash": 0,
+          "actionName": "strike",
+          "actionElapsed": 18,
+          "attackFrame": {
+            "frame": "action-07",
+            "atlas": "guan"
+          },
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1040,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 14,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 13,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 40,
+        "phase": 1,
+        "combo": 1,
+        "bestCombo": 1,
+        "muted": true,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 1,
+          "muted": true
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "action-07",
+            "x": 664.9781612800006,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.5323737599999999,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.5617615653514781,
+            "flipX": true
+          }
+        ],
+        "events": [
+          {
+            "tick": 22,
+            "kind": "windup",
+            "actor": "guan",
+            "move": "strike"
+          },
+          {
+            "tick": 40,
+            "kind": "hit",
+            "actor": "guan",
+            "frame": 7,
+            "distance": 209,
+            "depth": 0,
+            "move": "strike",
+            "atlas": "guan",
+            "cel": "action-07",
+            "elapsed": 18
+          },
+          {
+            "tick": 40,
+            "kind": "damage",
+            "actor": "guan",
+            "frame": 7,
+            "distance": 209,
+            "depth": 0,
+            "move": "strike",
+            "atlas": "guan",
+            "cel": "action-07",
+            "elapsed": 18,
+            "hp": 1040
+          }
+        ]
+      },
+      "reloaded": {
+        "mode": "ready",
+        "player": {
+          "x": 537,
+          "y": 534,
+          "z": 0,
+          "facing": 1,
+          "hp": 100,
+          "maxHp": 100,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "boss": {
+          "x": 813,
+          "y": 534,
+          "z": 0,
+          "facing": -1,
+          "hp": 1050,
+          "maxHp": 1050,
+          "pose": "idle",
+          "frame": 0,
+          "flash": 0,
+          "actionName": null,
+          "actionElapsed": null,
+          "attackFrame": null,
+          "throwPhase": null,
+          "stun": 0,
+          "down": 0,
+          "protection": 0,
+          "guarding": false
+        },
+        "ticks": 0,
+        "phase": 1,
+        "combo": 0,
+        "bestCombo": 0,
+        "muted": false,
+        "records": {
+          "fastestVictory": null,
+          "longestCombo": 0,
+          "muted": false
+        },
+        "warning": "",
+        "rendered": [
+          {
+            "atlas": "guan",
+            "frame": "idle",
+            "x": 615.28716128,
+            "y": 538.68,
+            "scaleX": 0.5323737599999999,
+            "scaleY": 0.53130901248,
+            "flipX": false
+          },
+          {
+            "atlas": "lu",
+            "frame": "idle",
+            "x": 709.0152416,
+            "y": 538.68,
+            "scaleX": 0.5619500799999999,
+            "scaleY": 0.559711647600866,
+            "flipX": true
+          }
+        ],
+        "events": []
+      }
+    }
+  }
+}

@@ -3,6 +3,8 @@ import Phaser from 'phaser';
 import { Exchange, TICK_MS } from './exchange';
 import { FixedClock } from './clock';
 import { DuelAudio } from './audio';
+import { samplePose } from './poses';
+import { depthScale } from './contacts';
 import './style.css';
 
 const WIDTH = 1280;
@@ -10,6 +12,11 @@ const HEIGHT = 720;
 const TRACE = new URLSearchParams(window.location.search).has('trace');
 const ART = `${import.meta.env.BASE_URL}art/`;
 const FIGHTERS = ['guan', 'lu'] as const;
+// One fixed framing transform for the whole duel. Leave space beyond the
+// fighters' walkable boundary for an outward-facing polearm at either edge.
+const VIEW_SCALE = 0.74;
+const viewX = (x: number) => WIDTH / 2 + (x - WIDTH / 2) * VIEW_SCALE;
+const viewY = (y: number) => 552 + (y - 552) * VIEW_SCALE;
 const HANDLED_KEYS = new Set([
   'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyJ', 'KeyK',
@@ -36,8 +43,6 @@ type ExtraMotion = {
   atlases: Record<string, {image: string; json: string}>;
   actors: Partial<Record<FighterName, {actions: Record<string, ExtraTrack>}>>;
 };
-const CONTACT_TICKS: Record<string, number> = {shoulder: 16, kick: 13, burst: 23, swing: 33, spin: 39, grab: 30};
-const DURATIONS: Record<string, number> = {shoulder: 29, kick: 24, burst: 42, swing: 71, spin: 106, grab: 101};
 type Figure = {
   sprite: Phaser.GameObjects.Image;
   shadow: Phaser.GameObjects.Image;
@@ -138,7 +143,7 @@ class Interface {
   }
 }
 
-function exposeTrace(duel: Exchange) {
+function exposeTrace(duel: Exchange, figures: () => ReadonlyArray<Figure>) {
   if (!TRACE) return;
   const snapshot = () => Object.freeze({
     mode: duel.mode,
@@ -151,6 +156,7 @@ function exposeTrace(duel: Exchange) {
     muted: duel.muted,
     records: Object.freeze({ ...duel.records }),
     warning: duel.warning,
+    rendered: Object.freeze(figures().map(({sprite}) => Object.freeze({atlas:sprite.texture.key, frame:sprite.frame.name, x:sprite.x, y:sprite.y, scaleX:sprite.scaleX, scaleY:sprite.scaleY, flipX:sprite.flipX}))),
     events: Object.freeze(duel.events.map((event) => Object.freeze({ ...event }))),
   });
   Object.defineProperty(window, '__duel', { value: snapshot, writable: false });
@@ -167,6 +173,7 @@ class Clearing extends Phaser.Scene {
   private bossFigure?: Figure;
   private skipDelta = true;
   private assetFailed = false;
+  private resultAge = 0;
 
   constructor() {
     super('clearing');
@@ -210,7 +217,7 @@ class Clearing extends Phaser.Scene {
     this.place(this.playerFigure, this.duel.player);
     this.place(this.bossFigure, this.duel.boss);
     this.hud.render(this.duel);
-    exposeTrace(this.duel);
+    exposeTrace(this.duel, () => [this.playerFigure!, this.bossFigure!]);
   }
 
   private validMotion(name: FighterName, motion: Motion) {
@@ -303,112 +310,103 @@ class Clearing extends Phaser.Scene {
     });
   }
 
-  private trackFrame(track: ExtraTrack, actor: Fighter, action: string) {
+  private trackFrame(track: ExtraTrack, actor: Fighter) {
     const duration = track.timing.reduce((sum, item) => sum + item.durationMs, 0);
     if (!duration) return undefined;
-    const contact = track.events.find(event => event.kind === 'contact');
-    const side = actor === this.duel.player ? 'guan' : 'lu';
-    let elapsed = actor.frame;
-    if (action !== 'walk') {
-      elapsed = 0;
-      for (let i = this.duel.events.length - 1; i >= 0; i--) {
-        const event = this.duel.events[i];
-        if (event.kind === 'windup' && event.move === action && event.actor === side) {
-          elapsed = this.duel.ticks - event.tick; break;
-        }
-      }
-    }
-    let time = elapsed * TICK_MS;
-    if (track.loop) time %= duration;
-    else if (contact && CONTACT_TICKS[action]) {
-      const beat = track.timing.slice(0, contact.frame).reduce((sum, item) => sum + item.durationMs, 0);
-      const tick = CONTACT_TICKS[action];
-      time = elapsed <= tick ? (elapsed / tick) * beat : beat + (elapsed - tick) / (DURATIONS[action] - tick) * (duration - beat);
-    }
+    let time = (actor.frame * TICK_MS) % duration;
     for (const item of track.timing) {
-      if (time < item.durationMs - 1e-6) return item;
+      if (time < item.durationMs) return item;
       time -= item.durationMs;
     }
     return track.timing.at(-1);
+  }
+  private reaction(figure: Figure, actor: Fighter) {
+    const name = figure.left ? 'guan' : 'lu';
+    const result = this.duel.mode === 'win' || this.duel.mode === 'loss' || this.duel.mode === 'draw';
+    if (result && this.resultAge >= 72) {
+      const fromThrow = name === 'guan' && this.duel.events.some(event => event.kind === 'throw-land' && event.tick === this.duel.ticks);
+      return samplePose({actor:name, kind:actor.hp ? 'victory' : 'fall', ageMs:this.resultAge - 72, fromThrow});
+    }
+    if (actor.pose === 'guard') {
+      const elapsed = (actor.actionElapsed ?? 0) * TICK_MS;
+      const event = this.duel.events.at(-1);
+      const blocked = event?.kind === 'blocked' && event.actor === 'guan' && this.duel.ticks - event.tick < 10;
+      return samplePose({actor:name,kind:blocked?'block':'guard',ageMs:blocked?(this.duel.ticks-event.tick)*TICK_MS:elapsed,durationMs:blocked?167:1100});
+    }
+    if (actor.pose === 'down') {
+      const ageMs = (41 - actor.down) * TICK_MS;
+      const fromThrow = name === 'guan' && this.duel.events.some(event => event.kind === 'throw-land' && event.tick >= this.duel.ticks - 41);
+      return samplePose({actor:name, kind:ageMs < 205 ? 'fall' : 'down', ageMs, fromThrow});
+    }
+    if (actor.pose === 'recover') return samplePose({actor:name,kind:'recover',ageMs:(24-actor.protection)*TICK_MS,durationMs:150});
+    if (actor.pose === 'hurt') {
+      const source = name === 'guan' ? 'lu' : 'guan';
+      const damage = this.duel.events.slice(-16).reverse().find(event => event.kind === 'damage' && event.actor === source);
+      const heavy = damage?.move === 'spin' || damage?.move === 'rush';
+      return samplePose({actor:name,kind:heavy?'stagger':'hit',impact:heavy?'heavy':damage?.move==='kick'?'high':'mid',ageMs:(13-actor.stun)*TICK_MS,durationMs:217});
+    }
+    if (actor.pose === 'throw') return samplePose({actor:name,kind:'thrown',ageMs:actor.frame*TICK_MS, durationMs:750});
+    if (name === 'lu' && actor.actionName === 'grab' && this.duel.player.pose === 'throw') {
+      return samplePose({actor:name,kind:'throw',ageMs:this.duel.player.frame*TICK_MS,durationMs:750});
+    }
+    return undefined;
   }
 
   private place(figure: Figure, actor: Fighter) {
     const { sprite, motion, shadow } = figure;
     const { pose, facing } = actor;
-    const distance = 1 + (actor.y - 536) * 0.00040;
-    const scale = motion.displayScale * distance;
-    const airborne = Phaser.Math.Clamp(actor.z / 110, 0, 1);
-    let visualFacing = facing;
+    const distance = depthScale(actor.y);
+    const scale = motion.displayScale * distance * VIEW_SCALE;
+    const z = actor.z * (1 - Math.min(1, this.resultAge / 190));
+    const airborne = Phaser.Math.Clamp(z / 110, 0, 1);
+    // The thrown fighter curls back toward the holder while his head leads
+    // the trajectory. Give the two silhouettes separate draw planes at a tie.
+    const visualFacing = pose === 'throw' ? (this.duel.boss.facing === 1 ? -1 : 1) : facing;
+    const foreground = pose === 'throw' ? 44 : actor.actionName === 'shoulder' ? 24 : (figure.left ? 0 : 0.01);
     let tilt = 0;
     let height = 1;
     let width = 1;
     let lift = 0;
-    let topple = 0;
+    let shiftX = 0;
+    let shadowX = 0;
+    let shadowY = 0;
+    let shadowScale = 1;
     let frame = motion.idle;
     let texture: string = figure.left ? 'guan' : 'lu';
-    const action = pose === 'walk' || pose === 'dash' ? 'walk' : actor.actionName;
-    const track = action ? this.extra?.actors[figure.left ? 'guan' : 'lu']?.actions[action] : undefined;
-    const extra = track && action ? this.trackFrame(track, actor, action) : undefined;
+    const walking = pose === 'walk' || pose === 'dash';
+    const track = walking ? this.extra?.actors[figure.left ? 'guan' : 'lu']?.actions.walk : undefined;
+    const extra = actor.attackFrame ?? (track ? this.trackFrame(track, actor) : undefined);
 
-    // Authored atlases drive whole-body motion. The simulation owns world position and timing.
-    if (actor.hp === 0 || pose === 'down' || pose === 'recover') {
-      const fall = actor.hp === 0 ? 1 : pose === 'down'
-        ? Phaser.Math.Clamp((42 - actor.frame) / 9, 0, 1)
-        : Phaser.Math.Clamp((actor.frame - 15) / 9, 0, 1);
-      topple = fall * fall * (3 - 2 * fall);
-      tilt = -facing * 1.34 * topple;
-      height -= 0.12 * topple;
-      lift = 35 * distance * topple;
-    } else if (pose === 'action') {
-      const index = Phaser.Math.Clamp(actor.frame, 0, motion.frames.length - 1);
-      frame = motion.frames[index];
-      const progress = index / Math.max(1, motion.frames.length - 1);
-      const effort = Math.sin(Math.PI * progress);
-      switch (actor.actionName) {
-        case 'shoulder': // Tuck the guandao and drive the leading shoulder.
-          frame = motion.frames[Math.floor(4 * effort)] ?? motion.idle;
-          tilt = facing * 0.30 * effort;
-          height -= 0.12 * effort;
-          break;
-        case 'kick': // Lean away from the lead leg during the airborne follow-up.
-          tilt = -facing * 0.23 * effort;
-          height -= 0.10 * effort;
-          width += 0.06 * effort;
-          break;
-        case 'burst': { // Turn through the silhouette rather than playing another straight thrust.
-          const turn = Math.cos(2 * Math.PI * progress);
-          if (turn < 0) visualFacing = facing === 1 ? -1 : 1;
-          width = 0.56 + 0.44 * Math.abs(turn);
-          tilt = facing * Math.sin(2 * Math.PI * progress) * 0.17;
-          height -= 0.11 * effort;
-          break;
-        }
+    const reaction = this.reaction(figure, actor);
+    if (reaction) {
+      texture = reaction.atlas ?? texture; frame = reaction.frame ?? frame;
+      tilt = reaction.angle * visualFacing * Math.PI / 180;
+      width = reaction.scaleX; height = reaction.scaleY;
+      shiftX = reaction.offsetX * visualFacing * distance;
+      lift = -reaction.offsetY * distance;
+      if (pose === 'throw') {
+        // Align the shoulder with the reaching hand, then follow the pull in.
+        // Blend registration out shortly after release; the flight keeps its physics root.
+        const grip = Phaser.Math.Clamp(actor.frame / 18, 0, 1);
+        const launch = Phaser.Math.Clamp((actor.frame - 18) / 12, 0, 1);
+        shiftX -= this.duel.boss.facing * (10 + 35 * grip) * (1 - launch) * distance;
+        lift += 13 * (1 - launch) * distance;
       }
-    } else if (pose === 'walk') {
-      const pace = actor.frame * 0.36;
-      tilt = facing * (0.016 + 0.011 * Math.sin(pace));
-      height -= 0.007 * (1 + Math.cos(pace));
+      shadowX = reaction.shadowOffsetX * visualFacing * distance;
+      shadowY = reaction.shadowOffsetY * distance;
+      shadowScale = reaction.shadowScale;
+    } else if (extra && this.textures.exists(extra.atlas) && this.textures.get(extra.atlas).has(extra.frame)) {
+      frame = extra.frame; texture = extra.atlas;
     } else if (pose === 'idle') {
       const phaseStance = figure.left ? 0 : this.duel.phase - 1;
       height -= 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7))) + phaseStance * 0.026;
       tilt = facing * phaseStance * 0.023;
-    } else if (pose === 'dash') {
-      tilt = facing * 0.23;
-      height -= 0.085;
     } else if (pose === 'jump') {
       tilt = facing * (0.055 + 0.04 * airborne);
       height -= 0.08 * airborne;
-    } else if (pose === 'hurt') {
-      tilt = -facing * (0.038 + 0.004 * actor.frame);
-    } else if (pose === 'guard') {
-      tilt = -facing * 0.065;
-      height -= 0.08;
-    } else if (pose === 'throw') {
-      tilt = -facing * (0.26 + 0.48 * airborne);
     }
-
-    if (extra && actor.hp > 0 && this.textures.exists(extra.atlas) && this.textures.get(extra.atlas).has(extra.frame)) {
-      frame = extra.frame; texture = extra.atlas; visualFacing = facing; tilt = 0; width = height = 1;
+    if (!this.textures.exists(texture) || !this.textures.get(texture).has(frame)) {
+      texture = figure.left ? 'guan' : 'lu'; frame = motion.idle;
     }
     if (sprite.texture.key !== texture) sprite.setTexture(texture, frame);
     else if (sprite.frame.name !== frame) sprite.setFrame(frame);
@@ -420,12 +418,12 @@ class Clearing extends Phaser.Scene {
       .setFlipX(visualFacing === -1)
       .setScale(scale * width, scale * height)
       .setRotation(tilt)
-      .setPosition(actor.x + center * Math.cos(tilt), actor.y - actor.z - lift + center * Math.sin(tilt))
-      .setDepth(10 + actor.y + (figure.left ? 0 : 0.01));
+      .setPosition(viewX(actor.x + shiftX) + center * Math.cos(tilt), viewY(actor.y - z - lift) + center * Math.sin(tilt))
+      .setDepth(10 + actor.y + foreground);
 
     shadow
-      .setPosition(actor.x + 3 + airborne * 8 - facing * topple * 70 * distance, actor.y + 3 - topple * 12)
-      .setScale(distance * (0.92 + airborne * 0.12 + topple * 0.66), distance * (0.83 + airborne * 0.15))
+      .setPosition(viewX(actor.x + 3 + airborne * 8 + shadowX), viewY(actor.y + 3 + shadowY))
+      .setScale(distance * VIEW_SCALE * (0.92 + airborne * 0.12) * shadowScale, distance * VIEW_SCALE * (0.83 + airborne * 0.15))
       .setAlpha(1 - airborne * 0.46);
   }
 
@@ -436,6 +434,9 @@ class Clearing extends Phaser.Scene {
     } else if (this.duel.mode === 'fight') {
       this.simulationClock.advance(delta, this.simulationTick);
     }
+    if (this.duel.mode === 'win' || this.duel.mode === 'loss' || this.duel.mode === 'draw') {
+      this.resultAge = Math.min(this.resultAge + Math.min(80, delta), 1800);
+    } else if (this.duel.mode !== 'paused') this.resultAge = 0;
     this.place(this.playerFigure, this.duel.player);
     this.place(this.bossFigure, this.duel.boss);
     this.hud.render(this.duel);

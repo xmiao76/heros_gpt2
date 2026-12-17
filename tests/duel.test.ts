@@ -26,9 +26,9 @@ test('chord wins over both alternatives even if separated by a few ticks', () =>
 
 test('Burst cost on hit only, with 1 HP floor; wake and guard block it', () => {
   for (const condition of ['hit','far','depth','height','guard','wake']) {
-    const g = play(condition === 'far' ? 265 : 140); g.player.hp = 4;
+    const g = play(condition === 'far' ? 310 : 140); g.player.hp = 4;
     if (condition === 'depth') g.boss.y += 54;
-    if (condition === 'height') g.boss.z = 36;
+    if (condition === 'height') g.boss.z = 260; // Elevated hurt volumes are clear of the blade.
     if (condition === 'guard') {
       // Reach a real guard window without taking damage from preceding moves.
       g.player.hp = 1000;
@@ -52,7 +52,7 @@ test('dash leads to shoulder; stationary and moving jump produce one kick', () =
   assert.equal(events(g,'windup')[0].move, 'shoulder');
   assert.equal(events(g,'damage').length, 1);
   for (const moving of [false, true]) {
-    const j = play(127); const x = j.player.x;
+    const j = play(moving ? 185 : 127); const x = j.player.x; // Leave room for the extended boot after moving in.
     if (moving) j.key('ArrowRight', true);
     press(j, 'KeyK'); run(j, 8);
     assert.ok(j.player.z > 20);
@@ -97,7 +97,8 @@ test('only four confirmed strikes chain, knocks down on fourth, miss or block re
 
 test('same-tick double KO is a draw, timer and attacks stop, then clean retries', () => {
   const g = play(); g.player.hp = 3;
-  run(g, 190); // Commit to the rush before reducing the boss to a lethal fixture.
+  run(g, 187); // Windup 182; strike cel 07 and rush cel 11 enter reach together.
+  assert.equal(events(g, 'windup')[0].move, 'rush');
   g.boss.hp = 3;
   press(g, 'KeyJ'); run(g, 28);
   assert.equal(g.mode, 'draw');

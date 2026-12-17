@@ -1,16 +1,21 @@
+import { attackDuration, findsContact, lastActiveTick, sampleAttack } from './contacts.ts';
+import type { AtlasFrame, AttackMove, ContactPose, Facing } from './contacts.ts';
+export type { Facing } from './contacts.ts';
+
 export const TICK_MS = 1000 / 60;
-export type Facing = 1 | -1;
 type Actor = 'guan' | 'lu';
 type Mode = 'ready' | 'fight' | 'paused' | 'win' | 'loss' | 'draw';
-type Move = 'strike' | 'rush' | 'burst' | 'shoulder' | 'kick' | 'swing' | 'guard' | 'grab' | 'spin';
+type Move = AttackMove | 'guard';
 type BossMove = 'rush' | 'swing' | 'guard' | 'grab' | 'spin';
-const BOSS_MOVES: Record<BossMove, { cue: string; contact: number; duration: number; reach: number; depth: number; damage: number }> = {
-  rush: {cue:'Rolling Rush · Step out of the lane', contact:33, duration:74, reach:177, depth:24, damage:17},
-  swing: {cue:'Broad Swing · Give ground', contact:32, duration:70, reach:187, depth:31, damage:15},
-  guard: {cue:'Guard · Hold your strike', contact:15, duration:66, reach:0, depth:0, damage:0},
-  grab: {cue:'Grab · Step back', contact:29, duration:100, reach:105, depth:27, damage:21},
-  spin: {cue:'Spinning Breakaway · Clear the arc', contact:38, duration:105, reach:158, depth:43, damage:20},
+const BOSS_MOVES: Record<BossMove, { cue: string; damage: number }> = {
+  rush: {cue:'Rolling Rush · Step out of the lane', damage:17},
+  swing: {cue:'Broad Swing · Give ground', damage:15},
+  guard: {cue:'Guard · Hold your strike', damage:0},
+  grab: {cue:'Grab · Step back', damage:21},
+  spin: {cue:'Spinning Breakaway · Clear the arc', damage:20},
 };
+const GUARD_START = 15;
+const GUARD_DURATION = 66;
 type Pose = 'idle' | 'walk' | 'action' | 'hurt' | 'dash' | 'jump' | 'down' | 'recover' | 'throw' | 'guard';
 interface Motion { frames: string[]; fps: number; contactFrame: number }
 export interface Records { fastestVictory: number | null; longestCombo: number; muted: boolean }
@@ -18,11 +23,15 @@ interface StorageIO { getItem(key: string): string | null; setItem(key: string, 
 interface Fighter {
   x: number; y: number; z: number; facing: Facing; hp: number; maxHp: number;
   pose: Pose; frame: number; flash: number; actionName: Move | null;
+  attackFrame: AtlasFrame | null; actionElapsed: number | null; throwPhase: 'held' | 'launch' | null;
   stun: number; down: number; protection: number; guarding: boolean;
 }
-export interface DuelEvent { tick: number; kind: string; actor?: Actor; frame?: number; distance?: number; depth?: number; move?: Move; hp?: number }
+export interface DuelEvent {
+  tick: number; kind: string; actor?: Actor; frame?: number; distance?: number; depth?: number;
+  move?: Move; hp?: number; atlas?: string; cel?: string; elapsed?: number;
+}
 interface Action { elapsed: number; facing: Facing; resolved: boolean; move: Move; chain: number; confirmed: boolean }
-interface Impact { actor: Actor; target: Fighter; amount: number; knockdown: boolean; cost: boolean; action: Action }
+interface Impact { actor: Actor; target: Fighter; amount: number; knockdown: boolean; cost: boolean; action: Action; contact: Omit<DuelEvent, 'kind'|'actor'|'tick'> }
 const keyDirections = {
   left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'],
   back: ['ArrowUp', 'KeyW'], front: ['ArrowDown', 'KeyS'],
@@ -39,10 +48,11 @@ const RUNS: Record<1|2|3, readonly BossMove[]> = {
 };
 const KEY = 'huarong-road:records:v1';
 const CHORD_WINDOW = 4;
-const defaultMotion = { frames: Array<string>(15).fill(''), fps: 24, contactFrame: 8 };
-const defaultRush = { frames: Array<string>(29).fill(''), fps: 24, contactFrame: 13 };
+const START_GUAN = 537;
+const START_LU = 813;
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
-const fighter = (x: number, facing: Facing, hp: number): Fighter => ({ x, y: 534, z: 0, facing, hp, maxHp: hp, pose: 'idle', frame: 0, flash: 0, actionName: null, stun: 0, down: 0, protection: 0, guarding: false });
+const fighter = (x: number, facing: Facing, hp: number): Fighter => ({ x, y: 534, z: 0, facing, hp, maxHp: hp, pose: 'idle', frame: 0, flash: 0, actionName: null, actionElapsed: null, attackFrame: null, throwPhase: null, stun: 0, down: 0, protection: 0, guarding: false });
+const position = ({x,y,z,facing}: Fighter): ContactPose => ({x,y,z,facing});
 const makeAction = (move: Move, facing: Facing, chain = 0): Action => ({elapsed: 0, facing, move, chain, resolved: false, confirmed: false});
 const positiveInt = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) > 0;
 
@@ -60,8 +70,8 @@ function restore(storage?: StorageIO): Records {
 
 export class Exchange {
   mode: Mode = 'ready';
-  player = fighter(537, 1, 100);
-  boss = fighter(743, -1, BOSS_HP);
+  player = fighter(START_GUAN, 1, 100);
+  boss = fighter(START_LU, -1, BOSS_HP);
   ticks = 0;
   combo = 0;
   bestCombo = 0;
@@ -71,7 +81,7 @@ export class Exchange {
   events: DuelEvent[] = [];
   private readonly held = new Set<string>();
   private readonly pressed = new Set<string>();
-  private readonly motions: Record<Actor, Motion> = { guan: defaultMotion, lu: defaultRush };
+
   private strike: Action | null = null;
   private rush: Action | null = null;
   private waitUntil = FIRST_RUSH;
@@ -92,7 +102,9 @@ export class Exchange {
   constructor(storage?: StorageIO) { this.storage = storage; this.records = restore(storage); }
   get muted() { return this.records.muted; }
   private save() { try { this.storage?.setItem(KEY, JSON.stringify(this.records)); } catch { /* Works with disabled storage. */ } }
-  setMotion(actor: Actor, motion: Motion) { this.motions[actor] = motion; }
+  // Compatibility for older evidence drivers. The final atlas cels and geometry
+  // must stay paired, so external metadata cannot override the attack tracks.
+  setMotion(_actor: Actor, _motion: Motion) {}
 
   key(code: string, down: boolean) {
     if (!down) { this.held.delete(code); return; }
@@ -114,7 +126,7 @@ export class Exchange {
   blur() { if (this.mode === 'fight') this.mode = 'paused'; this.clearInput(); }
 
   restart() {
-    this.player = fighter(537, 1, 100); this.boss = fighter(743, -1, BOSS_HP);
+    this.player = fighter(START_GUAN, 1, 100); this.boss = fighter(START_LU, -1, BOSS_HP);
     this.mode = 'fight'; this.ticks = 0; this.waitUntil = FIRST_RUSH; this.phase = 1;
     this.cursor = 0; this.lastMoves = []; this.throwState = null;
     this.combo = 0; this.bestCombo = 0; this.chainUntil = -1; this.warning = ''; this.events = [];
@@ -192,25 +204,49 @@ export class Exchange {
     this.pressed.clear();
   }
 
-  private burstProtected() { return this.strike?.move === 'burst' && this.strike.elapsed >= 5 && this.strike.elapsed <= 20; }
+  private burstProtected() {
+    return this.player.actionName === 'burst' && this.player.actionElapsed !== null
+      && this.player.actionElapsed >= 5 && this.player.actionElapsed <= 20;
+  }
 
-  private damage(actor: Actor, a: Action, frame: number, reach: number, amount: number, depthReach: number, knockdown = false) {
-    const [source, target] = actor === 'guan' ? [this.player, this.boss] : [this.boss, this.player];
-    const distance = (target.x - source.x) * a.facing;
-    const depth = Math.abs(source.y - target.y);
-    const extra = {frame, distance: Math.round(distance), depth: Math.round(depth), move: a.move};
-    const height = Math.abs(source.z - target.z);
-    const protectedBurst = actor === 'lu' && this.burstProtected();
-    const contact = depth <= depthReach && height <= (a.move === 'kick' ? 86 : 35)
-      && (a.move === 'burst' || a.move === 'spin' ? Math.abs(distance) <= reach : distance >= -22 && distance <= reach);
+  private contactEvent(source: Fighter, target: Fighter, a: Action) {
+    return {frame:source.frame, distance:Math.round((target.x - source.x) * a.facing),
+      depth:Math.round(Math.abs(source.y - target.y)), move:a.move,
+      atlas:source.attackFrame?.atlas, cel:source.attackFrame?.frame, elapsed:source.actionElapsed ?? undefined};
+  }
+
+  private resolveAttack(actor: Actor, a: Action | null, beforePlayer: ContactPose, beforeBoss: ContactPose) {
+    const guan = actor === 'guan';
+    const [source, target] = guan ? [this.player, this.boss] : [this.boss, this.player];
+    const elapsed = source.actionElapsed;
+    if (!a || a.resolved || a.move === 'guard' || elapsed === null || source.actionName !== a.move) return;
+    const move = a.move;
+    const inContact = findsContact(move, elapsed, source, target,
+      guan ? beforePlayer : beforeBoss, guan ? beforeBoss : beforePlayer);
+    const protectedTarget = !!(target.down || target.protection || (!guan && this.burstProtected()));
+    const catchable = !target.z && !protectedTarget && !this.impacts.some(i => i.target === source);
+    const contact = inContact && (move !== 'grab' || catchable);
+    if (!contact && elapsed < lastActiveTick(move)) return;
+    a.resolved = true;
+    const extra = this.contactEvent(source, target, a);
     if (!contact) this.record('miss', actor, extra);
-    else if (target.guarding || target.down || target.protection || protectedBurst) this.record('blocked', actor, extra);
+    else if (move === 'grab') {
+      this.strike = null; this.dash = 0; this.pending = null; this.clearChain();
+      this.throwState = {start:elapsed, x:target.x, released:false, action:a};
+      this.record('grabbed', actor, extra);
+      return;
+    } else if (target.guarding || protectedTarget) this.record('blocked', actor, extra);
     else {
       this.record('hit', actor, extra);
-      this.impacts.push({actor, target, amount, knockdown, cost: a.move === 'burst', action: a});
+      const amount = guan ? move === 'burst' ? 16 : move === 'shoulder' ? 13 : move === 'kick' ? 12 : 8 + a.chain * 2
+        : BOSS_MOVES[move as BossMove].damage;
+      this.impacts.push({actor, target, amount, knockdown:move === 'spin' || (move === 'strike' && a.chain === 4),
+        cost:move === 'burst', action:a, contact:extra});
+      if (!guan) this.warning = 'Lü Bu is recovering';
       return;
     }
-    if (actor === 'guan') this.clearChain();
+    if (guan) this.clearChain();
+    else this.warning = 'Lü Bu is recovering';
   }
 
   private applyImpacts() {
@@ -227,7 +263,7 @@ export class Exchange {
           if (this.bestCombo > this.records.longestCombo) { this.records.longestCombo = this.bestCombo; this.save(); }
         }
       } else this.clearChain();
-      this.record('damage', actor, {move: action.move, hp: target.hp});
+      this.record('damage', actor, {...impact.contact, hp: target.hp});
     }
     this.impacts = [];
     if (this.player.down) { this.strike = null; this.dash = 0; this.player.z = 0; this.vz = 0; }
@@ -239,13 +275,13 @@ export class Exchange {
     }
   }
 
-  private animate(actor: Actor, action: Action, who: Fighter) {
-    const motion = this.motions[actor];
-    const duration = action.move === 'burst' ? 42 : action.move === 'kick' ? 24 : action.move === 'shoulder' ? 29 : Math.ceil(motion.frames.length * 60 / motion.fps);
-    const frame = Math.floor(action.elapsed * motion.frames.length / duration);
-    who.pose = 'action'; who.frame = Math.min(frame, motion.frames.length - 1);
-    who.facing = action.facing; who.actionName = action.move;
-    return { frame, contact: motion.contactFrame, done: action.elapsed >= duration };
+  private animate(action: Action, who: Fighter) {
+    const {move, elapsed, facing} = action;
+    const cel = move === 'guard' ? undefined : sampleAttack(move, elapsed);
+    who.pose = move === 'guard' ? 'guard' : 'action';
+    who.frame = cel?.index ?? elapsed;
+    who.facing = facing; who.actionName = move; who.actionElapsed = elapsed;
+    who.attackFrame = cel ? {frame:cel.frame, atlas:cel.atlas} : null;
   }
 
   private age(who: Fighter, actor: Actor) {
@@ -253,7 +289,7 @@ export class Exchange {
     if (who.stun > 0) who.stun--;
     if (who.protection > 0) who.protection--;
     if (who.down > 0 && --who.down === 0) { who.protection = 24; this.record('wake', actor); }
-    who.actionName = null;
+    who.actionName = null; who.actionElapsed = null; who.attackFrame = null; who.throwPhase = null;
   }
   private inactive(who: Fighter) {
     if (who.down) { who.pose = 'down'; who.frame = who.down; return true; }
@@ -282,18 +318,18 @@ export class Exchange {
       const a = this.strike;
       if (a.move === 'shoulder' && a.elapsed < 14) p.x = clamp(p.x + a.facing * 6, X_MIN, X_MAX);
       if (a.move === 'kick') { p.x = clamp(p.x + dx * 3, X_MIN, X_MAX); p.y = clamp(p.y + dy * 2, Y_MIN, Y_MAX); }
-      const {frame, contact, done} = this.animate('guan', a, p);
-      if (frame >= contact && !a.resolved) {
-        a.resolved = true;
-        const spec = a.move === 'burst' ? [194, 16, 51] : a.move === 'shoulder' ? [126, 13, 27] : a.move === 'kick' ? [170, 12, 29] : [181, 8 + a.chain * 2, 24];
-        this.damage('guan', a, frame, spec[0], spec[1], spec[2], a.move === 'strike' && a.chain === 4);
-      }
-      if (done) {
-        this.strike = null; p.pose = 'idle'; p.frame = 0; p.actionName = null; this.record('recovered', 'guan', {move: a.move});
-        if (this.followThrough && a.confirmed && a.chain < 4) this.startStrike('strike', a.chain + 1);
+      if (a.move !== 'guard' && a.elapsed >= attackDuration(a.move)) {
+        this.strike = null; p.pose = 'idle'; p.frame = 0; this.record('recovered', 'guan', {move: a.move});
+        if (this.followThrough && a.confirmed && a.chain < 4) {
+          this.startStrike('strike', a.chain + 1);
+          this.animate(this.strike!, p);
+          this.strike!.elapsed++;
+        }
         this.followThrough = false;
+      } else {
+        this.animate(a, p);
+        a.elapsed++;
       }
-      a.elapsed++;
     } else if (this.dash) {
       this.move(p, this.dashFacing * 8.4, dy * 2.1);
       p.facing = this.dashFacing; p.pose = 'dash'; p.frame = 20 - this.dash;
@@ -317,41 +353,18 @@ export class Exchange {
     if (this.rush) {
       const a = this.rush;
       const move = a.move as BossMove;
-      const spec = BOSS_MOVES[move];
       const elapsed = a.elapsed;
-      b.facing = a.facing;
-      let frame = Math.floor(elapsed * 28 / spec.duration);
-      let contact = spec.contact;
-      let done = elapsed >= spec.duration;
-      if (move === 'rush') {
-        const motion = this.animate('lu', a, b); frame = motion.frame; done = motion.done;
-        contact = Math.ceil(motion.contact * Math.ceil(this.motions.lu.frames.length * 60 / this.motions.lu.fps) / this.motions.lu.frames.length);
-        if (elapsed >= RUSH_WARNING && elapsed <= contact) b.x = clamp(b.x + a.facing * 3.8, X_MIN, X_MAX);
-      } else {
-        b.pose = move === 'guard' ? 'guard' : 'action'; b.frame = Math.min(28, frame); b.actionName = move;
-      }
-      if (move === 'guard') b.guarding = elapsed >= contact && elapsed < 44;
-      if (elapsed >= contact && !a.resolved) {
-        a.resolved = true;
-        if (move === 'grab') {
-          const distance = (p.x - b.x) * a.facing;
-          const depth = Math.abs(p.y - b.y);
-          if (distance >= 0 && distance <= spec.reach && depth <= spec.depth && !p.z && !p.down && !p.protection && !this.burstProtected() && !this.impacts.some(i => i.target === b)) {
-            this.strike = null; this.dash = 0; this.pending = null; this.clearChain();
-            this.throwState = {start:elapsed, x:p.x, released:false, action:a}; this.record('grabbed', 'lu', {move, frame});
-          } else { this.record('miss', 'lu', {move, frame, distance, depth}); this.warning = 'Lü Bu is recovering'; }
-        } else if (move !== 'guard') {
-          this.damage('lu', a, frame, spec.reach, spec.damage, spec.depth, move === 'spin');
-          this.warning = 'Lü Bu is recovering';
-        }
-      }
-      this.advanceThrow();
-      if (done) {
-        this.rush = null; b.pose = 'idle'; b.frame = 0; b.actionName = null; this.warning = ''; b.guarding = false;
+      const duration = move === 'guard' ? GUARD_DURATION : attackDuration(move);
+      if (elapsed >= duration) {
+        this.rush = null; b.pose = 'idle'; b.frame = 0; this.warning = ''; b.guarding = false;
         this.waitUntil = this.ticks + (this.phase === 1 ? 67 : this.phase === 2 ? 49 : 27);
         this.record('recovered', 'lu', {move});
+      } else {
+        if (move === 'rush' && elapsed >= RUSH_WARNING && elapsed <= 33) b.x = clamp(b.x + a.facing * 3.8, X_MIN, X_MAX);
+        this.animate(a, b);
+        if (move === 'guard') b.guarding = elapsed >= GUARD_START && elapsed < 44;
+        a.elapsed++;
       }
-      a.elapsed++;
     } else if (this.inactive(b)) { this.waitUntil = Math.max(this.waitUntil, this.ticks + 17); }
     else {
       const dx = p.x - b.x; const dy = p.y - b.y;
@@ -366,6 +379,7 @@ export class Exchange {
         const next = repeated ? (move === 'swing' ? 'guard' : 'swing') : move;
         this.lastMoves = [...this.lastMoves.slice(-1), next];
         this.rush = makeAction(next, b.facing);
+        this.animate(this.rush, b); this.rush.elapsed++;
         this.record('windup', 'lu', {move:next}); this.warning = BOSS_MOVES[next].cue;
       } else if (this.ticks >= this.waitUntil) {
         const ideal = move === 'grab' ? 74 : move === 'spin' ? 135 : 156;
@@ -378,23 +392,28 @@ export class Exchange {
     const held = this.throwState;
     if (!held) return;
     const p = this.player, b = this.boss;
-    const elapsed = held.action.elapsed - held.start;
+    const elapsed = (b.actionElapsed ?? held.start) - held.start;
     const side = held.action.facing;
-    p.pose = 'throw'; p.frame = elapsed; p.actionName = null; p.y = b.y;
+    p.pose = 'throw'; p.frame = elapsed; p.actionName = null; p.actionElapsed = null; p.attackFrame = null;
+    p.throwPhase = elapsed < 18 ? 'held' : 'launch'; p.y = b.y;
+    // Keep the recoil facing through landing, down and wake; changing the
+    // sprite's side at landing would teleport the curled silhouette.
+    p.facing = side === 1 ? -1 : 1;
     if (elapsed < 18) {
       const u = elapsed / 18;
       p.x = clamp(held.x + (b.x + side * 66 - held.x) * u, X_MIN, X_MAX);
       p.z = 35 * u;
       return;
     }
-    if (!held.released) { held.released = true; this.record('released', 'lu', {move:'grab'}); }
+    if (!held.released) { held.released = true; this.record('released', 'lu', this.contactEvent(b, p, held.action)); }
     const u = Math.min(1, (elapsed - 18) / 27);
     p.x = clamp(b.x + side * (66 + 156 * u), X_MIN, X_MAX);
     p.z = 35 * (1 - u) + 230 * u * (1 - u);
     if (u >= 1) {
       this.throwState = null; this.warning = 'Lü Bu is recovering';
-      this.record('throw-land', 'lu', {move:'grab'}); this.record('hit', 'lu', {move:'grab'});
-      this.impacts.push({actor:'lu',target:p,amount:BOSS_MOVES.grab.damage,knockdown:true,cost:false,action:held.action});
+      const contact = this.contactEvent(b, p, held.action);
+      this.record('throw-land', 'lu', contact); this.record('hit', 'lu', contact);
+      this.impacts.push({actor:'lu',target:p,amount:BOSS_MOVES.grab.damage,knockdown:true,cost:false,action:held.action,contact});
     }
   }
 
@@ -404,8 +423,13 @@ export class Exchange {
     if (this.combo && this.ticks > this.chainUntil && !this.strike) this.clearChain();
     this.age(this.player, 'guan'); this.age(this.boss, 'lu');
     this.updatePhase();
-    if (this.rush?.move === 'guard') this.boss.guarding = this.rush.elapsed >= BOSS_MOVES.guard.contact && this.rush.elapsed < 44;
-    this.playerStep(); this.bossStep(); this.applyImpacts();
+    const beforePlayer = position(this.player), beforeBoss = position(this.boss);
+    this.playerStep(); this.bossStep();
+    // Both actors first publish their new roots/cels; resolve using the same pair
+    // of world snapshots before applying damage and interruptions to either one.
+    this.resolveAttack('guan', this.strike, beforePlayer, beforeBoss);
+    this.resolveAttack('lu', this.rush, beforePlayer, beforeBoss);
+    this.advanceThrow(); this.applyImpacts();
     if (this.boss.hp > 0) this.updatePhase();
     if (this.player.hp === 0 || this.boss.hp === 0) {
       this.mode = this.player.hp === this.boss.hp ? 'draw' : this.boss.hp === 0 ? 'win' : 'loss';

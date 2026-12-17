@@ -200,9 +200,11 @@ try {
   await page.locator('#result').waitFor({ state: 'visible' });
   const result = evidence.resultText = await page.locator('#result').innerText();
   assert.match(result, /victory.*elapsed.*best combo.*enter\s+to retry/is);
+  await sleep(capture ? 1700 : 200);
   await snap('victory');
-  await sleep(capture ? 2000 : 200);
-  assert.deepEqual(await read(), finished, 'Result should freeze combat');
+  const { rendered: _settled, ...settledCombat } = await read();
+  const { rendered: _initial, ...finishedCombat } = finished;
+  assert.deepEqual(settledCombat, finishedCombat, 'Result should freeze combat, not presentation');
 
   await send('press', 'Enter', finished.ticks);
   await page.locator('#result').waitFor({ state: 'hidden' });

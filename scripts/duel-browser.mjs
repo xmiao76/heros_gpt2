@@ -221,7 +221,8 @@ try {
   evidence.dash = { leftDash, shoulder };
   await pauseRestart(opening);
 
-  step = 'J+K overlap: J first, opening-distance miss';
+  step = 'J+K overlap: J first, different-depth miss';
+  await travel('s', 'y', 1, 62);
   await chord('j', 'k');
   await event('miss', 'burst');
   const miss = await read();
@@ -333,10 +334,12 @@ try {
     assert.equal(finished.player.hp, 0);
     assert.equal(finished.boss.hp, finished.boss.maxHp);
     if (i === 0) {
+      await new Promise(resolve => setTimeout(resolve, 1250));
       await snap('defeat');
-      await new Promise(resolve => setTimeout(resolve, 250));
     }
-    assert.deepEqual(await read(), finished, 'Combat advanced after defeat');
+    const { rendered: _current, ...frozenCombat } = await read();
+    const { rendered: _initial, ...finishedCombat } = finished;
+    assert.deepEqual(frozenCombat, finishedCombat, 'Combat advanced after defeat');
     evidence.losses.push({ finished, retried: await cleanFrom('Enter', withRecords) });
   }
   await context.close();

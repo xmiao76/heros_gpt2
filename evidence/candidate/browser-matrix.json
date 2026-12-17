@@ -1,0 +1,62 @@
+[
+  {
+    "channel": "chrome",
+    "width": 1280,
+    "height": 720,
+    "cases": [
+      {
+        "name": "exchange",
+        "exit": 0
+      },
+      {
+        "name": "duel",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "channel": "chrome",
+    "width": 1920,
+    "height": 1080,
+    "cases": [
+      {
+        "name": "exchange",
+        "exit": 0
+      },
+      {
+        "name": "duel",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "channel": "msedge",
+    "width": 1280,
+    "height": 720,
+    "cases": [
+      {
+        "name": "exchange",
+        "exit": 0
+      },
+      {
+        "name": "duel",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "channel": "msedge",
+    "width": 1920,
+    "height": 1080,
+    "cases": [
+      {
+        "name": "exchange",
+        "exit": 0
+      },
+      {
+        "name": "duel",
+        "exit": 0
+      }
+    ]
+  }
+]

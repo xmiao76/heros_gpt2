@@ -1,0 +1,136 @@
+{
+  "id": "09b4d58e7ae8b986266e4fe7fd448c634648f527fdf509b9034fc55ba70e5034",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "art/clearing.webp",
+      "bytes": 393908,
+      "sha256": "bc43fd0dfad8dd768f157ef7d45c839ad3f0b1679c1c392e905d5dec28a8bd3c"
+    },
+    {
+      "path": "art/guan-extra-burst.json",
+      "bytes": 7360,
+      "sha256": "bf7d94da4e0ed68067d2a0bccd25a9f435b65870baa0cc141e15d8c9b6a7384c"
+    },
+    {
+      "path": "art/guan-extra-burst.webp",
+      "bytes": 419670,
+      "sha256": "e55a7d74a86d891f973b653f5fd9c9d04d81725ed423787d0cccff1e4dd4639a"
+    },
+    {
+      "path": "art/guan-extra-kick.json",
+      "bytes": 5905,
+      "sha256": "bba41d249069a1113e4ba0de28252716864cb4bfdc71c28359d84e3698bf4742"
+    },
+    {
+      "path": "art/guan-extra-kick.webp",
+      "bytes": 375052,
+      "sha256": "61444806c900907aceb2b9ba213f351824610e6937112281d1e4da4884897c66"
+    },
+    {
+      "path": "art/guan-extra-shoulder.json",
+      "bytes": 5247,
+      "sha256": "db423369d1493975d4b62772ae8658189303e50a0d05809e2d017b39ff669973"
+    },
+    {
+      "path": "art/guan-extra-shoulder.webp",
+      "bytes": 366976,
+      "sha256": "2bec8ed5030499635e452e59b276d28f795b732f022821e5a562af397550c62d"
+    },
+    {
+      "path": "art/guan-extra-walk.json",
+      "bytes": 5546,
+      "sha256": "731d0d3aa3adc24dc5f144496bd5539f3672c8683696b5cdc3e7fae429b1b7c7"
+    },
+    {
+      "path": "art/guan-extra-walk.webp",
+      "bytes": 357806,
+      "sha256": "29a121c4dfc2ebdcbc689b3a8efa9f56858a126995739b6d30b02cc7de7e3e05"
+    },
+    {
+      "path": "art/guan.json",
+      "bytes": 5921,
+      "sha256": "d04521854afa8e227d363a9e2712e02ca63b616217c71eb3b4ffdad8f43a3cfc"
+    },
+    {
+      "path": "art/guan.webp",
+      "bytes": 438210,
+      "sha256": "74a3933881bc4bdc8ef3f05d111564f814a252cc2c9f92ea62d4c1bb82a3f755"
+    },
+    {
+      "path": "art/lu-extra-grab.json",
+      "bytes": 6978,
+      "sha256": "4974d2e94c5390e0636d38cc5c70e965a448837f37200e43e6f79b208b1012d7"
+    },
+    {
+      "path": "art/lu-extra-grab.webp",
+      "bytes": 662930,
+      "sha256": "8b45b0244d86daa9c835a6080fd2dfff69f3778bca1bb9da4912872a59d97777"
+    },
+    {
+      "path": "art/lu-extra-spin.json",
+      "bytes": 9853,
+      "sha256": "fcd8c6ffa2fa214519699128a6c9773c15db30c2056a057c39fa85596f8411b0"
+    },
+    {
+      "path": "art/lu-extra-spin.webp",
+      "bytes": 647962,
+      "sha256": "8263f63ce3323a9491a06ccee9a6c7fefcd804840caf5167c933df7a039673fa"
+    },
+    {
+      "path": "art/lu-extra-swing.json",
+      "bytes": 8080,
+      "sha256": "e12b2d63b064af7e69fab0cb2abde0e0e228a8bb3eebebac34c84df6e2c33b1f"
+    },
+    {
+      "path": "art/lu-extra-swing.webp",
+      "bytes": 638662,
+      "sha256": "b36e224aa95d855176e387337f9f72034c93d7ba256615b10eff070f627da5fc"
+    },
+    {
+      "path": "art/lu-extra-walk.json",
+      "bytes": 5903,
+      "sha256": "bfc3abcbd56a1e682b3e18c17b559407e2929eaa629f846e06dcf04ea3d4bf21"
+    },
+    {
+      "path": "art/lu-extra-walk.webp",
+      "bytes": 489022,
+      "sha256": "62d4954bd174feb6d2489fa994ed8572f2b26599c1b8c9b343c1da2e261acc0d"
+    },
+    {
+      "path": "art/lu.json",
+      "bytes": 10978,
+      "sha256": "5a08d155423b4a7c3acc7dce8bcf3d50c832b2fcf5ac714806ea7ace82bbb38a"
+    },
+    {
+      "path": "art/lu.webp",
+      "bytes": 882442,
+      "sha256": "98cff1af08adddd5077edb8d0b6adecf24bf0ca256f0dfcff67b2a85d6eb6972"
+    },
+    {
+      "path": "art/motion-extra.json",
+      "bytes": 46206,
+      "sha256": "7c2978192cccbdee6ccfd5eaf2faf01f7bd35534f6311fff59015f2142153e8b"
+    },
+    {
+      "path": "art/motion.json",
+      "bytes": 6822,
+      "sha256": "42e2a72c0d5b45674d2d17807fb3b452ff07b847d20e9c1d2f12624dbada028a"
+    },
+    {
+      "path": "assets/index-B4hk91_p.css",
+      "bytes": 7859,
+      "sha256": "c5a0a3010ad0ae36da6ed2bd6b3d7fe664d08d4a1d78ced71815a7de8abb6c02"
+    },
+    {
+      "path": "assets/index-DZLBIbZQ.js",
+      "bytes": 1250157,
+      "sha256": "87103be4f4baa95953a13e3064a90f0292b7e133024478626cc0305048de98c2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6961,
+      "sha256": "98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109"
+    }
+  ]
+}

@@ -177,7 +177,7 @@ for (const facing of [1, -1]) {
     assert.equal(g.player.pose, 'dash'); tap('KeyJ'); run(36);
   });
   for (const moving of [false, true]) {
-    playerAction(facing, moving ? 'moving-jump-kick' : 'stationary-jump-kick', 127, 'kick', ({g, key, tap, run}) => {
+    playerAction(facing, moving ? 'moving-jump-kick' : 'stationary-jump-kick', moving ? 185 : 127, 'kick', ({g, key, tap, run}) => {
       const x = g.player.x, direction = directionKey(facing);
       if (moving) key(direction, true);
       tap('KeyK'); run(8);
@@ -188,7 +188,7 @@ for (const facing of [1, -1]) {
     });
   }
   for (const hit of [true, false]) {
-    playerAction(facing, `dragon-burst-${hit ? 'hit' : 'miss'}`, hit ? 140 : 265, 'burst', ({g, tap, run}) => {
+    playerAction(facing, `dragon-burst-${hit ? 'hit' : 'miss'}`, hit ? 140 : 310, 'burst', ({g, tap, run}) => {
       tap('KeyJ'); run(2); tap('KeyK'); run(47);
       assert.equal(g.player.hp, hit ? 95 : 100);
     }, hit ? 'hit' : 'miss');
@@ -215,7 +215,7 @@ for (const trial of trials.filter(item => item.facing === 1 && !item.id.startsWi
 
 const evidence = {
   scope: 'Pure 60 Hz Exchange simulation; does not verify visual contact, displayed atlas frame, or render timing. Compare against final mapped poses and real gameplay independently.',
-  sampleConvention: 'Post-tick state. Each event has its original simulation frame if present. Sample frame indices are model state, NOT final sprite indices. Guard transitions have state samples, not a damage event. Positions are rounded for reporting; apply fixtures and controller edges at atTick, before the next simulation tick.',
+  sampleConvention: 'Post-tick state. Atlas and cel on attack events identify the sampled gameplay art; reactions and throw presentation may use different frames. Guard transitions have state samples, not a damage event. Positions are rounded for reporting; apply fixtures and controller edges at atTick, before the next simulation tick.',
   facingConvention: 'facing is the named trial actor’s horizontal direction: +1 right, -1 left. In stock-exchange Lü Bu faces opposite Guan Yu.',
   tickMs: TICK_MS,
   inputsSha256: Object.fromEntries(['src/exchange.ts', 'public/art/motion.json', 'scripts/contact-evidence.mjs'].map(path =>

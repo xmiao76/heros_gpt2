@@ -1,0 +1,3921 @@
+{
+  "method": "Unmodified stock production build in Chromium, scripted trusted Playwright keyboard edges from normal reset health and position. No writable game hook, injected combat logic, or synthetic fixture. Pure Exchange scouts the input route only. The paused Playwright virtual clock advances the browser scheduler to exact rendered combat ticks; this is not a normal-speed playthrough.",
+  "snapshot": "Post-tick values from immutable ?trace; each screenshot is taken while the clock is held on its trace tick. A source simulation comparison validates fighter state and exact event equality. Facing is the named capture actor’s horizontal direction.",
+  "eventWindow": "Includes same-tick events and the immediately preceding windup of the action, when available. Tick ms is simulation time, not wall time.",
+  "url": "http://127.0.0.1:4173/?trace=",
+  "channel": "chrome",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "tickMs": 16.666666666666668,
+  "build": {
+    "entry": "/assets/index-DZLBIbZQ.js",
+    "sha256": "87103be4f4baa95953a13e3064a90f0292b7e133024478626cc0305048de98c2",
+    "baseMotionSha256": "42e2a72c0d5b45674d2d17807fb3b452ff07b847d20e9c1d2f12624dbada028a",
+    "extraMotionSha256": "7c2978192cccbdee6ccfd5eaf2faf01f7bd35534f6311fff59015f2142153e8b"
+  },
+  "routes": [
+    {
+      "id": "lu-grab-right",
+      "inputs": [
+        {
+          "tick": 0,
+          "code": "Enter",
+          "down": true
+        },
+        {
+          "tick": 0,
+          "code": "Enter",
+          "down": false
+        },
+        {
+          "tick": 0,
+          "code": "KeyS",
+          "down": true
+        },
+        {
+          "tick": 19,
+          "code": "KeyD",
+          "down": true
+        },
+        {
+          "tick": 27,
+          "code": "KeyS",
+          "down": false
+        },
+        {
+          "tick": 123,
+          "code": "KeyW",
+          "down": true
+        },
+        {
+          "tick": 131,
+          "code": "KeyD",
+          "down": false
+        },
+        {
+          "tick": 150,
+          "code": "KeyW",
+          "down": false
+        },
+        {
+          "tick": 151,
+          "code": "KeyA",
+          "down": true
+        },
+        {
+          "tick": 163,
+          "code": "KeyA",
+          "down": false
+        },
+        {
+          "tick": 163,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 163,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 187,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 187,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 194,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 194,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 201,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 201,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 208,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 208,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 215,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 215,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 225,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 225,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 232,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 232,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 239,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 239,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 246,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 246,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 253,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 253,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 260,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 260,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 267,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 267,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 274,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 274,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 281,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 281,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 288,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 288,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 365,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 365,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 388,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 388,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 395,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 395,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 402,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 402,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 409,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 409,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 416,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 416,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 427,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 427,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 434,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 434,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 441,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 441,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 448,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 448,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 455,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 455,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 465,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 465,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 472,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 472,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 479,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 479,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 486,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 486,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 493,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 493,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 500,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 500,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 567,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 567,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 590,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 590,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 597,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 597,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 604,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 604,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 611,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 611,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 618,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 618,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 629,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 629,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 636,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 636,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 643,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 643,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 650,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 650,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 657,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 657,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 667,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 667,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 674,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 674,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 681,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 681,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 688,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 688,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 695,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 695,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 769,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 769,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 792,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 792,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 799,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 799,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 806,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 806,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 813,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 813,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 820,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 820,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 827,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 827,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 834,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 834,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 841,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 841,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 848,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 848,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 855,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 855,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 869,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 869,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 876,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 876,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 883,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 883,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 890,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 890,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 897,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 897,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 971,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 971,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 994,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 994,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1001,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1001,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1008,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1008,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1015,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1015,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1022,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1022,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1033,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1033,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1040,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1040,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1047,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1047,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1054,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1054,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1061,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1061,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1068,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1068,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1075,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1075,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1082,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1082,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1089,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1089,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1096,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1096,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1173,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1173,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1196,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1196,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1203,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1203,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1210,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1210,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1217,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1217,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1224,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1224,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1235,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1235,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1242,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1242,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1249,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1249,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1256,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1256,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1263,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1263,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1273,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1273,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1280,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1280,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1287,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1287,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1294,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1294,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1301,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1301,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1308,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1308,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1375,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1375,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1398,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1398,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1405,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1405,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1412,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1412,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1419,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1419,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1426,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1426,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1437,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1437,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1444,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1444,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1451,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1451,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1458,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1458,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1465,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1465,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1475,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1475,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1482,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1482,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1489,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1489,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1496,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1496,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1503,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1503,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1577,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1577,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1600,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1600,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1607,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1607,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1614,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1614,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1621,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1621,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1628,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1628,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1635,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1635,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1642,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1642,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1649,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1649,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1656,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1656,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1663,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1663,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1677,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1677,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1684,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1684,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1691,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1691,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1698,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1698,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1705,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1705,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1779,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1779,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1802,
+          "code": "KeyA",
+          "down": true
+        },
+        {
+          "tick": 1830,
+          "code": "KeyA",
+          "down": false
+        }
+      ],
+      "shots": [
+        {
+          "name": "lu-grab-right-grabbed",
+          "actor": "lu",
+          "facing": 1,
+          "tick": 1860,
+          "event": {
+            "tick": 1860,
+            "kind": "grabbed",
+            "actor": "lu",
+            "frame": 10,
+            "distance": 69,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-10",
+            "elapsed": 29
+          },
+          "state": {
+            "ticks": 1860,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 881.8891485709928,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 0,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "held",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 624,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 10,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 29,
+              "attackFrame": {
+                "frame": "grab-10",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [
+            {
+              "tick": 1860,
+              "kind": "grabbed",
+              "actor": "lu",
+              "frame": 10,
+              "distance": 69,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-10",
+              "elapsed": 29
+            }
+          ],
+          "windup": {
+            "tick": 1831,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-13",
+              "x": 761.6267114799422,
+              "y": 512.3979008362683,
+              "scaleX": 0.5323737599999999,
+              "scaleY": 0.5323737599999999,
+              "flipX": true
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-10",
+              "x": 827.0247584,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": false
+            }
+          },
+          "displayedEventCel": true,
+          "png": {
+            "name": "lu-grab-right-grabbed.png",
+            "bytes": 1316825,
+            "sha256": "19b4c8f2d188e8c6987a043932d1b14bafcf39666c7e9a1f77626a0a782e4849"
+          }
+        },
+        {
+          "name": "lu-grab-right-held-midpoint",
+          "actor": "lu",
+          "facing": 1,
+          "tick": 1869,
+          "checkpoint": "held-midpoint",
+          "event": {
+            "tick": 1860,
+            "kind": "grabbed",
+            "actor": "lu",
+            "frame": 10,
+            "distance": 69,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-10",
+            "elapsed": 29
+          },
+          "state": {
+            "ticks": 1869,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 880.4445742854964,
+              "y": 534,
+              "z": 17.5,
+              "facing": -1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 9,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "held",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 624,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 11,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 38,
+              "attackFrame": {
+                "frame": "grab-11",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [],
+          "windup": {
+            "tick": 1831,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-04",
+              "x": 753.6648004904957,
+              "y": 493.9136948412008,
+              "scaleX": 0.5270500223999999,
+              "scaleY": 0.49329358250666655,
+              "flipX": true
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-12",
+              "x": 819.1587129235791,
+              "y": 521.1320137482682,
+              "scaleX": 0.5408801638774576,
+              "scaleY": 0.5151280441721282,
+              "flipX": false
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-right-held-midpoint.png",
+            "bytes": 1318997,
+            "sha256": "7bb3d55d10b26974e70c2cda2ff32605daaf3446ccaa59f314c2626ef19ee1e9"
+          }
+        },
+        {
+          "name": "lu-grab-right-released",
+          "actor": "lu",
+          "facing": 1,
+          "tick": 1878,
+          "event": {
+            "tick": 1878,
+            "kind": "released",
+            "actor": "lu",
+            "frame": 12,
+            "distance": 66,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-12",
+            "elapsed": 47
+          },
+          "state": {
+            "ticks": 1878,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 879,
+              "y": 534,
+              "z": 35,
+              "facing": -1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 18,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "launch",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 624,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 12,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 47,
+              "attackFrame": {
+                "frame": "grab-12",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [
+            {
+              "tick": 1878,
+              "kind": "released",
+              "actor": "lu",
+              "frame": 12,
+              "distance": 66,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-12",
+              "elapsed": 47
+            }
+          ],
+          "windup": {
+            "tick": 1831,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-05",
+              "x": 743.7671028726324,
+              "y": 478.15124490160576,
+              "scaleX": 0.5217262847999999,
+              "scaleY": 0.4813889165311999,
+              "flipX": true
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-10",
+              "x": 820.7100887472405,
+              "y": 524.2354926760939,
+              "scaleX": 0.5447544075519999,
+              "scaleY": 0.5237374745599999,
+              "flipX": false
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-right-released.png",
+            "bytes": 1318485,
+            "sha256": "05f808fa61ee2d5c9b8224be715ccf7caad77cb51b6eeb1abfcf2ca01472eb4a"
+          }
+        },
+        {
+          "name": "lu-grab-right-throw-land",
+          "actor": "lu",
+          "facing": 1,
+          "tick": 1905,
+          "event": {
+            "tick": 1905,
+            "kind": "throw-land",
+            "actor": "lu",
+            "frame": 15,
+            "distance": 222,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-15",
+            "elapsed": 74
+          },
+          "state": {
+            "ticks": 1905,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 1035,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 79,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 45,
+              "flash": 14,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "launch",
+              "stun": 0,
+              "down": 41,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 624,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 15,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 74,
+              "attackFrame": {
+                "frame": "grab-15",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Lü Bu is recovering"
+          },
+          "sameTick": [
+            {
+              "tick": 1905,
+              "kind": "throw-land",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74
+            },
+            {
+              "tick": 1905,
+              "kind": "hit",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74
+            },
+            {
+              "tick": 1905,
+              "kind": "damage",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74,
+              "hp": 79
+            }
+          ],
+          "windup": {
+            "tick": 1831,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-06",
+              "x": 911.7020053103972,
+              "y": 486.43961390554625,
+              "scaleX": 0.5057550719999999,
+              "scaleY": 0.46316517119999995,
+              "flipX": true
+            },
+            "lu": {
+              "atlas": "lu",
+              "frame": "idle",
+              "x": 827.0247584,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": false
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-right-throw-land.png",
+            "bytes": 1329127,
+            "sha256": "3cf063943e2c03e8352dc18063d458abfe6ab436538662582310bfc46fbc34de"
+          }
+        },
+        {
+          "name": "lu-grab-right-grounded-down",
+          "actor": "lu",
+          "facing": 1,
+          "tick": 1906,
+          "checkpoint": "grounded-down",
+          "event": {
+            "tick": 1905,
+            "kind": "throw-land",
+            "actor": "lu",
+            "frame": 15,
+            "distance": 222,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-15",
+            "elapsed": 74
+          },
+          "state": {
+            "ticks": 1906,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 1035,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 79,
+              "maxHp": 100,
+              "pose": "down",
+              "frame": 40,
+              "flash": 13,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": null,
+              "stun": 0,
+              "down": 40,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 624,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 15,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 75,
+              "attackFrame": {
+                "frame": "grab-15",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Lü Bu is recovering"
+          },
+          "sameTick": [],
+          "windup": {
+            "tick": 1831,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-06",
+              "x": 913.2995545202889,
+              "y": 484.3343530913604,
+              "scaleX": 0.5041676208175736,
+              "scaleY": 0.45959340603954085,
+              "flipX": true
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-15",
+              "x": 827.0247584,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": false
+            }
+          },
+          "displayedEventCel": true,
+          "png": {
+            "name": "lu-grab-right-grounded-down.png",
+            "bytes": 1325091,
+            "sha256": "2762f2a517faea97598b3fccbac97fe1a2697dea6654b964d8ee887970ee7c1d"
+          }
+        }
+      ],
+      "opening": {
+        "mode": "ready",
+        "tick": 0,
+        "hp": [
+          100,
+          1050
+        ],
+        "position": [
+          [
+            537,
+            534
+          ],
+          [
+            813,
+            534
+          ]
+        ]
+      },
+      "isTrusted": {
+        "edges": 274,
+        "all": true
+      }
+    },
+    {
+      "id": "lu-grab-left",
+      "inputs": [
+        {
+          "tick": 0,
+          "code": "Enter",
+          "down": true
+        },
+        {
+          "tick": 0,
+          "code": "Enter",
+          "down": false
+        },
+        {
+          "tick": 0,
+          "code": "KeyD",
+          "down": true
+        },
+        {
+          "tick": 12,
+          "code": "KeyD",
+          "down": false
+        },
+        {
+          "tick": 12,
+          "code": "KeyD",
+          "down": true
+        },
+        {
+          "tick": 21,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 21,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 21,
+          "code": "KeyD",
+          "down": false
+        },
+        {
+          "tick": 55,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 55,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 78,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 78,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 85,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 85,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 92,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 92,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 99,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 99,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 106,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 106,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 113,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 113,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 120,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 120,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 127,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 127,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 134,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 134,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 141,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 141,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 148,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 148,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 155,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 155,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 162,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 162,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 169,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 169,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 176,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 176,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 257,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 257,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 280,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 280,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 287,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 287,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 294,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 294,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 301,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 301,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 308,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 308,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 319,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 319,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 326,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 326,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 333,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 333,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 340,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 340,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 347,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 347,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 354,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 354,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 361,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 361,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 368,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 368,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 375,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 375,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 382,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 382,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 459,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 459,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 482,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 482,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 489,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 489,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 496,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 496,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 503,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 503,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 510,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 510,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 521,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 521,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 528,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 528,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 535,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 535,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 542,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 542,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 549,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 549,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 559,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 559,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 566,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 566,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 573,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 573,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 580,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 580,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 587,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 587,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 594,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 594,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 661,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 661,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 684,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 684,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 691,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 691,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 698,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 698,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 705,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 705,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 712,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 712,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 723,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 723,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 730,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 730,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 737,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 737,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 744,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 744,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 751,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 751,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 761,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 761,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 768,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 768,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 775,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 775,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 782,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 782,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 789,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 789,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 863,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 863,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 886,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 886,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 893,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 893,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 900,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 900,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 907,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 907,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 914,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 914,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 921,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 921,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 928,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 928,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 935,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 935,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 942,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 942,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 949,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 949,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 963,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 963,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 970,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 970,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 977,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 977,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 984,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 984,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 991,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 991,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1065,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1065,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1088,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1088,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1095,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1095,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1102,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1102,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1109,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1109,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1116,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1116,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1127,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1127,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1134,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1134,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1141,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1141,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1148,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1148,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1155,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1155,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1162,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1162,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1169,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1169,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1176,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1176,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1183,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1183,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1190,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1190,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1267,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1267,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1290,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1290,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1297,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1297,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1304,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1304,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1311,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1311,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1318,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1318,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1329,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1329,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1336,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1336,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1343,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1343,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1350,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1350,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1357,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1357,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1367,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1367,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1374,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1374,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1381,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1381,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1388,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1388,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1395,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1395,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1402,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1402,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1469,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1469,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1492,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1492,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1499,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1499,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1506,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1506,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1513,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1513,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1520,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1520,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1531,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1531,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1538,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1538,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1545,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1545,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1552,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1552,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1559,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1559,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1569,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1569,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1576,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1576,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1583,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1583,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1590,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1590,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1597,
+          "code": "KeyJ",
+          "down": true
+        },
+        {
+          "tick": 1597,
+          "code": "KeyJ",
+          "down": false
+        },
+        {
+          "tick": 1606,
+          "code": "KeyA",
+          "down": true
+        },
+        {
+          "tick": 1632,
+          "code": "KeyA",
+          "down": false
+        }
+      ],
+      "shots": [
+        {
+          "name": "lu-grab-left-grabbed",
+          "actor": "lu",
+          "facing": -1,
+          "tick": 1737,
+          "event": {
+            "tick": 1737,
+            "kind": "grabbed",
+            "actor": "lu",
+            "frame": 10,
+            "distance": 59,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-10",
+            "elapsed": 29
+          },
+          "state": {
+            "ticks": 1737,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 753.9,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 0,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "held",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 621,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 10,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 29,
+              "attackFrame": {
+                "frame": "grab-10",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [
+            {
+              "tick": 1737,
+              "kind": "grabbed",
+              "actor": "lu",
+              "frame": 10,
+              "distance": 59,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-10",
+              "elapsed": 29
+            }
+          ],
+          "windup": {
+            "tick": 1708,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-13",
+              "x": 781.6572584625925,
+              "y": 512.3979008362683,
+              "scaleX": 0.5323737599999999,
+              "scaleY": 0.5323737599999999,
+              "flipX": false
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-10",
+              "x": 709.0152416,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": true
+            }
+          },
+          "displayedEventCel": true,
+          "png": {
+            "name": "lu-grab-left-grabbed.png",
+            "bytes": 1317619,
+            "sha256": "c50506c255f390a1348664a8de7a0065cb7eb32f41c8f989825211681376db38"
+          }
+        },
+        {
+          "name": "lu-grab-left-held-midpoint",
+          "actor": "lu",
+          "facing": -1,
+          "tick": 1746,
+          "checkpoint": "held-midpoint",
+          "event": {
+            "tick": 1737,
+            "kind": "grabbed",
+            "actor": "lu",
+            "frame": 10,
+            "distance": 59,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-10",
+            "elapsed": 29
+          },
+          "state": {
+            "ticks": 1746,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 750.45,
+              "y": 534,
+              "z": 17.5,
+              "facing": 1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 9,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "held",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 621,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 11,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 38,
+              "attackFrame": {
+                "frame": "grab-11",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [],
+          "windup": {
+            "tick": 1708,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-04",
+              "x": 785.9971844807716,
+              "y": 493.9136948412008,
+              "scaleX": 0.5270500223999999,
+              "scaleY": 0.49329358250666655,
+              "flipX": false
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-12",
+              "x": 716.8812870764209,
+              "y": 521.1320137482682,
+              "scaleX": 0.5408801638774576,
+              "scaleY": 0.5151280441721282,
+              "flipX": true
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-left-held-midpoint.png",
+            "bytes": 1320672,
+            "sha256": "e7fd4a8c84fe135ece85acd609172d4511b84c67a4812e9d8ceeb71ae8afb926"
+          }
+        },
+        {
+          "name": "lu-grab-left-released",
+          "actor": "lu",
+          "facing": -1,
+          "tick": 1755,
+          "event": {
+            "tick": 1755,
+            "kind": "released",
+            "actor": "lu",
+            "frame": 12,
+            "distance": 66,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-12",
+            "elapsed": 47
+          },
+          "state": {
+            "ticks": 1755,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 747,
+              "y": 534,
+              "z": 35,
+              "facing": 1,
+              "hp": 100,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 18,
+              "flash": 0,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "launch",
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 621,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 12,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 47,
+              "attackFrame": {
+                "frame": "grab-12",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Grab · Step back"
+          },
+          "sameTick": [
+            {
+              "tick": 1755,
+              "kind": "released",
+              "actor": "lu",
+              "frame": 12,
+              "distance": 66,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-12",
+              "elapsed": 47
+            }
+          ],
+          "windup": {
+            "tick": 1708,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-05",
+              "x": 792.2728971273675,
+              "y": 478.15124490160576,
+              "scaleX": 0.5217262847999999,
+              "scaleY": 0.4813889165311999,
+              "flipX": false
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-10",
+              "x": 715.3299112527594,
+              "y": 524.2354926760939,
+              "scaleX": 0.5447544075519999,
+              "scaleY": 0.5237374745599999,
+              "flipX": true
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-left-released.png",
+            "bytes": 1321468,
+            "sha256": "0989c946c4d735a177e78781990688d0ff8d93c878634669ccc6b31ac80baea0"
+          }
+        },
+        {
+          "name": "lu-grab-left-throw-land",
+          "actor": "lu",
+          "facing": -1,
+          "tick": 1782,
+          "event": {
+            "tick": 1782,
+            "kind": "throw-land",
+            "actor": "lu",
+            "frame": 15,
+            "distance": 222,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-15",
+            "elapsed": 74
+          },
+          "state": {
+            "ticks": 1782,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 591,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 79,
+              "maxHp": 100,
+              "pose": "throw",
+              "frame": 45,
+              "flash": 14,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": "launch",
+              "stun": 0,
+              "down": 41,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 621,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 15,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 74,
+              "attackFrame": {
+                "frame": "grab-15",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Lü Bu is recovering"
+          },
+          "sameTick": [
+            {
+              "tick": 1782,
+              "kind": "throw-land",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74
+            },
+            {
+              "tick": 1782,
+              "kind": "hit",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74
+            },
+            {
+              "tick": 1782,
+              "kind": "damage",
+              "actor": "lu",
+              "frame": 15,
+              "distance": 222,
+              "depth": 0,
+              "move": "grab",
+              "atlas": "lu-extra-grab",
+              "cel": "grab-15",
+              "elapsed": 74,
+              "hp": 79
+            }
+          ],
+          "windup": {
+            "tick": 1708,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-06",
+              "x": 624.3379946896027,
+              "y": 486.43961390554625,
+              "scaleX": 0.5057550719999999,
+              "scaleY": 0.46316517119999995,
+              "flipX": false
+            },
+            "lu": {
+              "atlas": "lu",
+              "frame": "idle",
+              "x": 709.0152416,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": true
+            }
+          },
+          "displayedEventCel": false,
+          "png": {
+            "name": "lu-grab-left-throw-land.png",
+            "bytes": 1326990,
+            "sha256": "e0b3d6d9dd0579f26db53a91973ca9d6f24114b0357fe99e6b3a4b5b09d010ea"
+          }
+        },
+        {
+          "name": "lu-grab-left-grounded-down",
+          "actor": "lu",
+          "facing": -1,
+          "tick": 1783,
+          "checkpoint": "grounded-down",
+          "event": {
+            "tick": 1782,
+            "kind": "throw-land",
+            "actor": "lu",
+            "frame": 15,
+            "distance": 222,
+            "depth": 0,
+            "move": "grab",
+            "atlas": "lu-extra-grab",
+            "cel": "grab-15",
+            "elapsed": 74
+          },
+          "state": {
+            "ticks": 1783,
+            "mode": "fight",
+            "phase": 2,
+            "combo": 0,
+            "player": {
+              "x": 591,
+              "y": 534,
+              "z": 0,
+              "facing": 1,
+              "hp": 79,
+              "maxHp": 100,
+              "pose": "down",
+              "frame": 40,
+              "flash": 13,
+              "actionName": null,
+              "actionElapsed": null,
+              "attackFrame": null,
+              "throwPhase": null,
+              "stun": 0,
+              "down": 40,
+              "protection": 0,
+              "guarding": false
+            },
+            "boss": {
+              "x": 813,
+              "y": 534,
+              "z": 0,
+              "facing": -1,
+              "hp": 621,
+              "maxHp": 1050,
+              "pose": "action",
+              "frame": 15,
+              "flash": 0,
+              "actionName": "grab",
+              "actionElapsed": 75,
+              "attackFrame": {
+                "frame": "grab-15",
+                "atlas": "lu-extra-grab"
+              },
+              "throwPhase": null,
+              "stun": 0,
+              "down": 0,
+              "protection": 0,
+              "guarding": false
+            },
+            "warning": "Lü Bu is recovering"
+          },
+          "sameTick": [],
+          "windup": {
+            "tick": 1708,
+            "kind": "windup",
+            "actor": "lu",
+            "move": "grab"
+          },
+          "rendered": {
+            "guan": {
+              "atlas": "guan-extra-kick",
+              "frame": "kick-06",
+              "x": 622.740445479711,
+              "y": 484.3343530913604,
+              "scaleX": 0.5041676208175736,
+              "scaleY": 0.45959340603954085,
+              "flipX": false
+            },
+            "lu": {
+              "atlas": "lu-extra-grab",
+              "frame": "grab-15",
+              "x": 709.0152416,
+              "y": 538.68,
+              "scaleX": 0.5619500799999999,
+              "scaleY": 0.5619500799999999,
+              "flipX": true
+            }
+          },
+          "displayedEventCel": true,
+          "png": {
+            "name": "lu-grab-left-grounded-down.png",
+            "bytes": 1324981,
+            "sha256": "9a58a578156e913c0088d8ad32f322fce62d92991bba2b31ac551366f4d8a454"
+          }
+        }
+      ],
+      "opening": {
+        "mode": "ready",
+        "tick": 0,
+        "hp": [
+          100,
+          1050
+        ],
+        "position": [
+          [
+            537,
+            534
+          ],
+          [
+            813,
+            534
+          ]
+        ]
+      },
+      "isTrusted": {
+        "edges": 270,
+        "all": true
+      }
+    }
+  ],
+  "errors": []
+}
