@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# The candidate build ID hashes the manifest bytes, including LF endings.
+evidence/candidate/SHA256SUMS text eol=lf
