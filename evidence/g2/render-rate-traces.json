@@ -1,0 +1,737 @@
+{
+  "30": {
+    "tick": 480,
+    "hp": [
+      100,
+      68
+    ],
+    "events": [
+      {
+        "tick": 6,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 110
+      },
+      {
+        "tick": 44,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 61,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 98
+      },
+      {
+        "tick": 99,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 109,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 84
+      },
+      {
+        "tick": 147,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 155,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 68
+      },
+      {
+        "tick": 193,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 217,
+        "kind": "wake",
+        "actor": "lu"
+      },
+      {
+        "tick": 338,
+        "kind": "windup",
+        "actor": "lu",
+        "move": "rush"
+      },
+      {
+        "tick": 372,
+        "kind": "miss",
+        "actor": "lu",
+        "frame": 13,
+        "distance": 106,
+        "depth": 33,
+        "move": "rush"
+      },
+      {
+        "tick": 412,
+        "kind": "recovered",
+        "actor": "lu",
+        "move": "rush"
+      }
+    ]
+  },
+  "60": {
+    "tick": 480,
+    "hp": [
+      100,
+      68
+    ],
+    "events": [
+      {
+        "tick": 6,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 110
+      },
+      {
+        "tick": 44,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 61,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 98
+      },
+      {
+        "tick": 99,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 109,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 84
+      },
+      {
+        "tick": 147,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 155,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 68
+      },
+      {
+        "tick": 193,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 217,
+        "kind": "wake",
+        "actor": "lu"
+      },
+      {
+        "tick": 338,
+        "kind": "windup",
+        "actor": "lu",
+        "move": "rush"
+      },
+      {
+        "tick": 372,
+        "kind": "miss",
+        "actor": "lu",
+        "frame": 13,
+        "distance": 106,
+        "depth": 33,
+        "move": "rush"
+      },
+      {
+        "tick": 412,
+        "kind": "recovered",
+        "actor": "lu",
+        "move": "rush"
+      }
+    ]
+  },
+  "144": {
+    "tick": 480,
+    "hp": [
+      100,
+      68
+    ],
+    "events": [
+      {
+        "tick": 6,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 110
+      },
+      {
+        "tick": 44,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 61,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 98
+      },
+      {
+        "tick": 99,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 109,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 84
+      },
+      {
+        "tick": 147,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 155,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 68
+      },
+      {
+        "tick": 193,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 217,
+        "kind": "wake",
+        "actor": "lu"
+      },
+      {
+        "tick": 338,
+        "kind": "windup",
+        "actor": "lu",
+        "move": "rush"
+      },
+      {
+        "tick": 372,
+        "kind": "miss",
+        "actor": "lu",
+        "frame": 13,
+        "distance": 106,
+        "depth": 33,
+        "move": "rush"
+      },
+      {
+        "tick": 412,
+        "kind": "recovered",
+        "actor": "lu",
+        "move": "rush"
+      }
+    ]
+  },
+  "59.94": {
+    "tick": 480,
+    "hp": [
+      100,
+      68
+    ],
+    "events": [
+      {
+        "tick": 6,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 110
+      },
+      {
+        "tick": 44,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 61,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 98
+      },
+      {
+        "tick": 99,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 109,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 84
+      },
+      {
+        "tick": 147,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 155,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 68
+      },
+      {
+        "tick": 193,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 217,
+        "kind": "wake",
+        "actor": "lu"
+      },
+      {
+        "tick": 338,
+        "kind": "windup",
+        "actor": "lu",
+        "move": "rush"
+      },
+      {
+        "tick": 372,
+        "kind": "miss",
+        "actor": "lu",
+        "frame": 13,
+        "distance": 106,
+        "depth": 33,
+        "move": "rush"
+      },
+      {
+        "tick": 412,
+        "kind": "recovered",
+        "actor": "lu",
+        "move": "rush"
+      }
+    ]
+  },
+  "jitter": {
+    "tick": 480,
+    "hp": [
+      100,
+      68
+    ],
+    "events": [
+      {
+        "tick": 6,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 27,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 110
+      },
+      {
+        "tick": 44,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 61,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 82,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 98
+      },
+      {
+        "tick": 99,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 109,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 130,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 84
+      },
+      {
+        "tick": 147,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 155,
+        "kind": "windup",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "hit",
+        "actor": "guan",
+        "frame": 8,
+        "distance": 140,
+        "depth": 0,
+        "move": "strike"
+      },
+      {
+        "tick": 176,
+        "kind": "damage",
+        "actor": "guan",
+        "move": "strike",
+        "hp": 68
+      },
+      {
+        "tick": 193,
+        "kind": "recovered",
+        "actor": "guan",
+        "move": "strike"
+      },
+      {
+        "tick": 217,
+        "kind": "wake",
+        "actor": "lu"
+      },
+      {
+        "tick": 338,
+        "kind": "windup",
+        "actor": "lu",
+        "move": "rush"
+      },
+      {
+        "tick": 372,
+        "kind": "miss",
+        "actor": "lu",
+        "frame": 13,
+        "distance": 106,
+        "depth": 33,
+        "move": "rush"
+      },
+      {
+        "tick": 412,
+        "kind": "recovered",
+        "actor": "lu",
+        "move": "rush"
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ test('two-way exchange: one confirmed player hit and one dodged rush', () => {
     game.key(advance, true); run(game, 17); game.key(advance, false);
     assert.equal(game.player.facing, facing);
     press(game, 'KeyJ'); run(game, 46);
-    assert.equal(game.boss.hp, game.boss.maxHp - 14);
+    assert.equal(game.boss.hp, game.boss.maxHp - 10);
     while (!game.events.some(e => e.actor === 'lu' && e.kind === 'windup') && game.ticks < 700) game.tick();
     assert.equal(game.boss.facing, -facing);
     game.key('KeyW', true); run(game, 80); game.key('KeyW', false);

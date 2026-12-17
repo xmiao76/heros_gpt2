@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import Phaser from 'phaser';
 import { Exchange, TICK_MS } from './exchange';
+import { FixedClock } from './clock';
 import './style.css';
 
 const WIDTH = 1280;
@@ -45,9 +46,16 @@ function setText(node: Element, value: string) {
   if (node.textContent !== value) node.textContent = value;
 }
 
-function clock(ticks: number) {
-  const seconds = Math.floor((ticks * TICK_MS + 1e-7) / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+function clock(ticks: number, precise = false) {
+  const hundredths = Math.floor((ticks * TICK_MS + 1e-7) / 10);
+  const seconds = Math.floor(hundredths / 100);
+  const whole = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  return precise ? `${whole}.${String(hundredths % 100).padStart(2, '0')}` : whole;
+}
+
+function optionalStorage(): Storage | undefined {
+  // Some browsers throw on the property getter itself, before any reads or writes.
+  try { return window.localStorage; } catch { return undefined; }
 }
 
 function makeMeter(id: string, readoutId: string) {
@@ -77,6 +85,9 @@ class Interface {
   private readonly combo = element('combo');
   private readonly phase = element('boss-phase');
   private readonly status = element('status');
+  private readonly announcement = element('mode-announcement');
+  private readonly fastest = element('record-fastest');
+  private readonly longest = element('record-combo');
   private readonly mute = element('sound-state');
   private readonly playerHealth = makeMeter('player-health', 'player-hp');
   private readonly bossHealth = makeMeter('boss-health', 'boss-hp');
@@ -88,7 +99,7 @@ class Interface {
   }
 
   render(duel: Exchange) {
-    const { mode, ticks, boss } = duel;
+    const { mode, ticks, boss, records } = duel;
     if (this.stage.dataset.mode !== mode) {
       this.loading.hidden = true;
       this.stage.dataset.mode = mode;
@@ -96,15 +107,23 @@ class Interface {
       this.pause.hidden = mode !== 'paused';
       this.result.hidden = mode !== 'win' && mode !== 'loss' && mode !== 'draw';
       if (!this.result.hidden) {
-        setText(this.resultTitle, mode === 'win' ? 'Victory' : mode === 'loss' ? 'Defeat' : 'Draw');
-        setText(this.resultMetrics, `${clock(ticks)} elapsed · Best combo ${duel.bestCombo}`);
+        const title = mode === 'win' ? 'Victory' : mode === 'loss' ? 'Defeat' : 'Draw';
+        const metrics = `${clock(ticks, true)} elapsed · Best combo ${duel.bestCombo}`;
+        setText(this.resultTitle, title);
+        setText(this.resultMetrics, metrics);
+        setText(this.announcement, `${title}. ${metrics}. Enter to retry.`);
+      } else {
+        setText(this.announcement, mode === 'ready' ? 'Press Enter to fight.' : mode === 'paused'
+          ? 'Duel paused. Enter, P or Escape to resume. R to restart.' : '');
       }
     }
     this.playerHealth(duel.player);
     this.bossHealth(boss);
     setText(this.elapsed, clock(ticks));
     setText(this.combo, String(duel.combo));
-    setText(this.phase, boss.hp * 10 <= boss.maxHp * 3 ? 'III' : boss.hp * 10 <= boss.maxHp * 6 ? 'II' : 'I');
+    setText(this.phase, ['I', 'II', 'III'][duel.phase - 1]);
+    setText(this.fastest, records.fastestVictory === null ? '—' : clock(records.fastestVictory, true));
+    setText(this.longest, String(records.longestCombo));
     setText(this.mute, duel.muted ? 'Sound muted' : 'Sound on');
     setText(this.status, mode === 'fight' ? duel.warning : '');
   }
@@ -117,6 +136,11 @@ function exposeTrace(duel: Exchange) {
     player: Object.freeze({ ...duel.player }),
     boss: Object.freeze({ ...duel.boss }),
     ticks: duel.ticks,
+    phase: duel.phase,
+    combo: duel.combo,
+    bestCombo: duel.bestCombo,
+    muted: duel.muted,
+    records: Object.freeze({ ...duel.records }),
     warning: duel.warning,
     events: Object.freeze(duel.events.map((event) => Object.freeze({ ...event }))),
   });
@@ -124,11 +148,12 @@ function exposeTrace(duel: Exchange) {
 }
 
 class Clearing extends Phaser.Scene {
-  private readonly duel = new Exchange();
+  private readonly duel = new Exchange(optionalStorage());
   private readonly hud = new Interface();
+  private readonly simulationClock = new FixedClock();
+  private readonly simulationTick = () => this.duel.tick();
   private playerFigure?: Figure;
   private bossFigure?: Figure;
-  private accumulator = 0;
   private skipDelta = true;
   private assetFailed = false;
 
@@ -214,29 +239,43 @@ class Clearing extends Phaser.Scene {
   }
 
   private bindKeys() {
-    const handleKey = (event: KeyboardEvent, down: boolean) => {
-      if (!HANDLED_KEYS.has(event.code)) return;
-      event.preventDefault();
-      if (!down || !event.repeat) this.duel.key(event.code, down);
-    };
-    const keyDown = (event: KeyboardEvent) => handleKey(event, true);
-    const keyUp = (event: KeyboardEvent) => handleKey(event, false);
+    const stage = element('stage');
     const resetTiming = () => {
-      this.accumulator = 0;
+      this.simulationClock.reset();
       this.skipDelta = true;
+    };
+    const keyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey
+        || document.hidden || document.activeElement !== stage || !HANDLED_KEYS.has(event.code)) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      const previous = this.duel.mode;
+      this.duel.key(event.code, true);
+      if (this.duel.mode !== previous) resetTiming();
+      this.hud.render(this.duel);
+    };
+    const keyUp = (event: KeyboardEvent) => {
+      // Release a tracked key even if the modifier or focus changed since keydown.
+      if (HANDLED_KEYS.has(event.code)) this.duel.key(event.code, false);
     };
     const blur = () => {
       resetTiming();
       this.duel.blur();
       this.hud.render(this.duel);
     };
+    const focusStage = () => stage.focus({ preventScroll: true });
     const visibility = () => document.hidden ? blur() : resetTiming();
+    stage.addEventListener('pointerdown', focusStage);
+    stage.addEventListener('blur', blur);
     window.addEventListener('keydown', keyDown);
     window.addEventListener('keyup', keyUp);
     window.addEventListener('blur', blur);
     window.addEventListener('focus', resetTiming);
     document.addEventListener('visibilitychange', visibility);
+    if (document.activeElement === document.body || document.activeElement === document.documentElement) focusStage();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      stage.removeEventListener('pointerdown', focusStage);
+      stage.removeEventListener('blur', blur);
       window.removeEventListener('keydown', keyDown);
       window.removeEventListener('keyup', keyUp);
       window.removeEventListener('blur', blur);
@@ -247,34 +286,89 @@ class Clearing extends Phaser.Scene {
 
   private place(figure: Figure, actor: Fighter) {
     const { sprite, motion, shadow } = figure;
-    const facing = actor.facing;
-    const frame = actor.pose === 'action'
-      ? motion.frames[Phaser.Math.Clamp(actor.frame, 0, motion.frames.length - 1)]
-      : motion.idle;
-    if (sprite.frame.name !== frame) sprite.setFrame(frame);
+    const { pose, facing } = actor;
     const distance = 1 + (actor.y - 536) * 0.00040;
     const scale = motion.displayScale * distance;
-    const walking = actor.pose === 'walk';
-    const hurt = actor.pose === 'hurt';
-    const walkCycle = actor.frame * 0.36;
-    const tilt = walking ? facing * (0.016 + 0.011 * Math.sin(walkCycle)) : hurt ? -facing * 0.038 : 0;
-    const stance = walking ? 1 - 0.007 * (1 + Math.cos(walkCycle)) : actor.pose === 'idle'
-      ? 1 - 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7))) : 1;
+    const airborne = Phaser.Math.Clamp(actor.z / 110, 0, 1);
+    let visualFacing = facing;
+    let tilt = 0;
+    let height = 1;
+    let width = 1;
+    let lift = 0;
+    let topple = 0;
+    let frame = motion.idle;
+
+    // G2 fallbacks are presentation only; the simulation supplies position, pose and contact.
+    // G4 will replace these transforms with authored clips. G1 strike and rush retain their atlas timing.
+    if (actor.hp === 0 || pose === 'down' || pose === 'recover') {
+      const fall = actor.hp === 0 ? 1 : pose === 'down'
+        ? Phaser.Math.Clamp((42 - actor.frame) / 9, 0, 1)
+        : Phaser.Math.Clamp((actor.frame - 15) / 9, 0, 1);
+      topple = fall * fall * (3 - 2 * fall);
+      tilt = -facing * 1.34 * topple;
+      height -= 0.12 * topple;
+      lift = 35 * distance * topple;
+    } else if (pose === 'action') {
+      const index = Phaser.Math.Clamp(actor.frame, 0, motion.frames.length - 1);
+      frame = motion.frames[index];
+      const progress = index / Math.max(1, motion.frames.length - 1);
+      const effort = Math.sin(Math.PI * progress);
+      switch (actor.actionName) {
+        case 'shoulder': // Tuck the guandao and drive the leading shoulder.
+          frame = motion.frames[Math.floor(4 * effort)] ?? motion.idle;
+          tilt = facing * 0.30 * effort;
+          height -= 0.12 * effort;
+          break;
+        case 'kick': // Lean away from the lead leg during the airborne follow-up.
+          tilt = -facing * 0.23 * effort;
+          height -= 0.10 * effort;
+          width += 0.06 * effort;
+          break;
+        case 'burst': { // Turn through the silhouette rather than playing another straight thrust.
+          const turn = Math.cos(2 * Math.PI * progress);
+          if (turn < 0) visualFacing = facing === 1 ? -1 : 1;
+          width = 0.56 + 0.44 * Math.abs(turn);
+          tilt = facing * Math.sin(2 * Math.PI * progress) * 0.17;
+          height -= 0.11 * effort;
+          break;
+        }
+      }
+    } else if (pose === 'walk') {
+      const pace = actor.frame * 0.36;
+      tilt = facing * (0.016 + 0.011 * Math.sin(pace));
+      height -= 0.007 * (1 + Math.cos(pace));
+    } else if (pose === 'idle') {
+      height -= 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7)));
+    } else if (pose === 'dash') {
+      tilt = facing * 0.23;
+      height -= 0.085;
+    } else if (pose === 'jump') {
+      tilt = facing * (0.055 + 0.04 * airborne);
+      height -= 0.08 * airborne;
+    } else if (pose === 'hurt') {
+      tilt = -facing * (0.038 + 0.004 * actor.frame);
+    } else if (pose === 'guard') {
+      tilt = -facing * 0.065;
+      height -= 0.08;
+    } else if (pose === 'throw') {
+      tilt = -facing * (0.26 + 0.48 * airborne);
+    }
+
+    if (sprite.frame.name !== frame) sprite.setFrame(frame);
     // Flip around the texture center, then translate it so the authored foot/body pivot stays fixed.
     // This gives identical anchors with packed/trimmed atlas frames and with either renderer.
-    const center = (0.5 - motion.originX / motion.width) * sprite.width * facing * scale;
+    const center = (0.5 - motion.originX / motion.width) * sprite.width * visualFacing * scale * width;
     sprite
       .setOrigin(0.5, motion.originY / motion.height)
-      .setFlipX(facing === -1)
-      .setScale(scale, scale * stance)
+      .setFlipX(visualFacing === -1)
+      .setScale(scale * width, scale * height)
       .setRotation(tilt)
-      .setPosition(actor.x + center * Math.cos(tilt), actor.y - actor.z + center * Math.sin(tilt))
+      .setPosition(actor.x + center * Math.cos(tilt), actor.y - actor.z - lift + center * Math.sin(tilt))
       .setDepth(10 + actor.y + (figure.left ? 0 : 0.01));
 
-    const airborne = Phaser.Math.Clamp(actor.z / 110, 0, 1);
     shadow
-      .setPosition(actor.x + 3 + airborne * 8, actor.y + 3)
-      .setScale(distance * (0.92 + airborne * 0.12), distance * (0.83 + airborne * 0.15))
+      .setPosition(actor.x + 3 + airborne * 8 - facing * topple * 70 * distance, actor.y + 3 - topple * 12)
+      .setScale(distance * (0.92 + airborne * 0.12 + topple * 0.66), distance * (0.83 + airborne * 0.15))
       .setAlpha(1 - airborne * 0.46);
   }
 
@@ -282,12 +376,8 @@ class Clearing extends Phaser.Scene {
     if (!this.playerFigure || !this.bossFigure || document.hidden) return;
     if (this.skipDelta) {
       this.skipDelta = false;
-    } else {
-      this.accumulator += delta;
-      while (this.accumulator >= TICK_MS) {
-        this.duel.tick();
-        this.accumulator -= TICK_MS;
-      }
+    } else if (this.duel.mode === 'fight') {
+      this.simulationClock.advance(delta, this.simulationTick);
     }
     this.place(this.playerFigure, this.duel.player);
     this.place(this.bossFigure, this.duel.boss);

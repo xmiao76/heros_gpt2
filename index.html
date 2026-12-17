@@ -9,7 +9,9 @@
     <title>Duel on Huarong Road</title>
   </head>
   <body>
-    <main id="stage" aria-label="Duel on Huarong Road" data-mode="loading">
+    <main id="stage" aria-label="Duel on Huarong Road" aria-describedby="keyboard-help" tabindex="0" data-mode="loading">
+      <p class="sr-only" id="keyboard-help">Play with the keyboard. Use Enter to start, resume or retry. The control guide is below the clearing.</p>
+      <p class="sr-only" id="mode-announcement" role="status"></p>
       <div id="arena" aria-hidden="true"></div>
       <div class="interface">
         <div class="scene-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -21,7 +23,7 @@
                 <p class="eyebrow"><span class="plate-mark" aria-hidden="true"></span> The Green Dragon</p>
                 <h2 id="guan-name">Guan Yu</h2>
               </div>
-              <output class="health-reading" id="player-hp" aria-label="Guan Yu health percentage"><span>100</span><span class="percent-sign">%</span></output>
+              <output class="health-reading" id="player-hp" aria-label="Guan Yu health percentage" aria-live="off"><span>100</span><span class="percent-sign">%</span></output>
             </div>
             <div class="health-track" id="player-health" role="meter" aria-label="Guan Yu health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
               <div class="health-fill"></div>
@@ -33,14 +35,18 @@
             <p class="eyebrow masthead-kicker"><span></span>Duel on<span></span></p>
             <h1 aria-label="Duel on Huarong Road">Huarong Road</h1>
             <div class="telemetry">
-              <div><span>TIME</span><output id="elapsed" aria-label="Elapsed time">0:00</output></div>
-              <div><span>COMBO</span><output id="combo" aria-label="Current combo">0</output></div>
+              <div><span>TIME</span><output id="elapsed" aria-label="Elapsed time" aria-live="off">0:00</output></div>
+              <div><span>COMBO</span><output id="combo" aria-label="Current combo" aria-live="off">0</output></div>
+            </div>
+            <div class="records" aria-label="Local duel records" role="group">
+              <div><span>FASTEST WIN</span><output id="record-fastest" aria-label="Fastest victory" aria-live="off">—</output></div>
+              <div><span>LONGEST COMBO</span><output id="record-combo" aria-label="Longest combo" aria-live="off">0</output></div>
             </div>
           </div>
 
           <section class="combatant combatant--lu" aria-labelledby="lu-name">
             <div class="fighter-heading">
-              <output class="health-reading" id="boss-hp" aria-label="Lü Bu health percentage"><span>100</span><span class="percent-sign">%</span></output>
+              <output class="health-reading" id="boss-hp" aria-label="Lü Bu health percentage" aria-live="off"><span>100</span><span class="percent-sign">%</span></output>
               <div class="nameplate">
                 <p class="eyebrow">The Flying General <span class="plate-mark" aria-hidden="true"></span></p>
                 <h2 id="lu-name">Lü Bu</h2>
@@ -79,12 +85,17 @@
 
         <footer class="bottom-rail">
           <p class="location eyebrow"><span class="location-mark" aria-hidden="true"></span> Huarong Pass <span class="rail-divider"></span> Woodland road</p>
-          <ul class="controls" aria-label="Controls">
-            <li><kbd>WASD</kbd> <span class="secondary-keys">/ Arrows</span> <span>Move</span></li>
-            <li><kbd>J</kbd> <span>Strike</span></li>
-            <li><kbd>Esc</kbd> <span>Pause</span></li>
+          <ul class="controls" aria-label="Control guide">
+            <li><kbd>WASD</kbd> <span class="secondary-keys">or</span> <kbd>Arrows</kbd> <span>Move</span></li>
+            <li><span class="input-phrase">Double-tap left / right</span> <span>Dash</span></li>
+            <li><kbd>Enter</kbd> <span>Start / resume / retry</span></li>
+            <li><kbd>P</kbd> <span class="secondary-keys">or</span> <kbd>Esc</kbd> <span>Pause / resume</span></li>
+            <li><kbd>J</kbd> <span>Chain up to 4 hits</span></li>
+            <li><kbd>J</kbd> <span class="secondary-keys">during dash</span> <span>Shoulder rush</span></li>
+            <li><kbd>K</kbd> <span class="secondary-keys">then</span> <kbd>J</kbd> <span>Jump kick</span></li>
+            <li><kbd>J</kbd><span class="secondary-keys">+</span><kbd>K</kbd> <span>Dragon Burst</span></li>
           </ul>
-          <p class="sound"><kbd>M</kbd> <span id="sound-state">Sound on</span></p>
+          <p class="sound"><kbd>M</kbd> <span id="sound-state" role="status">Sound on</span></p>
         </footer>
       </div>
       <noscript>This game needs JavaScript to run.</noscript>

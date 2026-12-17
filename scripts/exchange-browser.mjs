@@ -8,6 +8,7 @@ const root = resolve(process.env.DUEL_ARTIFACTS || 'artifacts/g1');
 const channel = process.env.DUEL_CHANNEL || 'chrome';
 const width = Number(process.env.DUEL_WIDTH || 1280);
 const height = Number(process.env.DUEL_HEIGHT || 720);
+const capture = process.env.DUEL_CAPTURE !== '0';
 await mkdir(root, {recursive: true});
 const browser = await chromium.launch({channel, headless: true});
 const errors = [];
@@ -23,7 +24,7 @@ async function held(page, key, predicate) {
 try {
   for (const direction of ['right', 'left']) {
     const context = await browser.newContext({viewport: {width,height}, deviceScaleFactor: 1,
-      recordVideo: {dir: root, size: {width,height}}});
+      ...(capture && {recordVideo: {dir: root, size: {width,height}}})});
     const page = await context.newPage();
     const video = page.video();
     page.on('pageerror', err => errors.push(String(err)));
@@ -59,7 +60,7 @@ try {
     assert.equal(prior.player.facing, direction === 'right' ? 1 : -1);
     await press(page, 'j');
     await wait(page, () => window.__duel().events.some(e => e.actor === 'guan' && e.kind === 'hit'));
-    await page.screenshot({path: `${root}/${direction}-hit.png`});
+    if (width <= 1280) await page.screenshot({path: `${root}/${direction}-hit.png`});
     await wait(page, () => window.__duel().events.some(e => e.actor === 'lu' && e.kind === 'windup'));
     await held(page, 'ArrowUp', () => window.__duel().player.y < 452);
     await wait(page, () => window.__duel().events.some(e => e.actor === 'lu' && e.kind === 'miss'));
@@ -72,7 +73,7 @@ try {
     assert.equal(after.events.filter(e => e.kind === 'hit' || e.kind === 'miss').length, 2, 'exactly one resolution per action');
     trace[direction] = {prior, after};
     await context.close();
-    await copyFile(await video.path(), `${root}/${direction}-continuous.webm`);
+    if (video) await copyFile(await video.path(), `${root}/${direction}-continuous.webm`);
   }
   assert.deepEqual(errors, []);
   await writeFile(`${root}/trace.json`, JSON.stringify({url, channel, viewport: {width,height}, errors, ...trace}, null, 2));
