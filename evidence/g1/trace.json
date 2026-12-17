@@ -1,0 +1,199 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "channel": "chrome",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "errors": [],
+  "right": {
+    "prior": {
+      "mode": "fight",
+      "player": {
+        "x": 600.2000000000007,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "walk",
+        "frame": 16,
+        "flash": 0
+      },
+      "boss": {
+        "x": 743,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 120,
+        "maxHp": 120,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "ticks": 16,
+      "warning": "",
+      "events": []
+    },
+    "after": {
+      "mode": "fight",
+      "player": {
+        "x": 600.2000000000007,
+        "y": 451.3999999999999,
+        "z": 0,
+        "facing": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "boss": {
+        "x": 720.2000000000003,
+        "y": 534,
+        "z": 0,
+        "facing": -1,
+        "hp": 106,
+        "maxHp": 120,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "ticks": 247,
+      "warning": "",
+      "events": [
+        {
+          "tick": 17,
+          "kind": "windup",
+          "actor": "guan"
+        },
+        {
+          "tick": 37,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 8,
+          "distance": 143,
+          "depth": 0
+        },
+        {
+          "tick": 55,
+          "kind": "recovered",
+          "actor": "guan"
+        },
+        {
+          "tick": 182,
+          "kind": "windup",
+          "actor": "lu"
+        },
+        {
+          "tick": 213,
+          "kind": "miss",
+          "actor": "lu",
+          "frame": 11,
+          "distance": 120,
+          "depth": 83
+        },
+        {
+          "tick": 246,
+          "kind": "recovered",
+          "actor": "lu"
+        }
+      ]
+    }
+  },
+  "left": {
+    "prior": {
+      "mode": "fight",
+      "player": {
+        "x": 880.650000000004,
+        "y": 542.8500000000001,
+        "z": 0,
+        "facing": -1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "walk",
+        "frame": 140,
+        "flash": 0
+      },
+      "boss": {
+        "x": 743,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 120,
+        "maxHp": 120,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "ticks": 140,
+      "warning": "",
+      "events": []
+    },
+    "after": {
+      "mode": "fight",
+      "player": {
+        "x": 880.650000000004,
+        "y": 451.3999999999999,
+        "z": 0,
+        "facing": -1,
+        "hp": 100,
+        "maxHp": 100,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "boss": {
+        "x": 765.7999999999997,
+        "y": 534,
+        "z": 0,
+        "facing": 1,
+        "hp": 106,
+        "maxHp": 120,
+        "pose": "idle",
+        "frame": 0,
+        "flash": 0
+      },
+      "ticks": 269,
+      "warning": "",
+      "events": [
+        {
+          "tick": 141,
+          "kind": "windup",
+          "actor": "guan"
+        },
+        {
+          "tick": 161,
+          "kind": "hit",
+          "actor": "guan",
+          "frame": 8,
+          "distance": 138,
+          "depth": 9
+        },
+        {
+          "tick": 179,
+          "kind": "recovered",
+          "actor": "guan"
+        },
+        {
+          "tick": 205,
+          "kind": "windup",
+          "actor": "lu"
+        },
+        {
+          "tick": 236,
+          "kind": "miss",
+          "actor": "lu",
+          "frame": 11,
+          "distance": 115,
+          "depth": 80
+        },
+        {
+          "tick": 269,
+          "kind": "recovered",
+          "actor": "lu"
+        }
+      ]
+    }
+  }
+}

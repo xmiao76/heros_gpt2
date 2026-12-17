@@ -1,0 +1,311 @@
+/// <reference types="vite/client" />
+import Phaser from 'phaser';
+import { Exchange, TICK_MS } from './exchange';
+import './style.css';
+
+const WIDTH = 1280;
+const HEIGHT = 720;
+const TRACE = new URLSearchParams(window.location.search).has('trace');
+const ART = `${import.meta.env.BASE_URL}art/`;
+const FIGHTERS = ['guan', 'lu'] as const;
+const HANDLED_KEYS = new Set([
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyJ', 'KeyK',
+  'Enter', 'KeyP', 'Escape', 'KeyM', 'KeyR',
+]);
+
+type Fighter = Exchange['player'];
+type FighterName = (typeof FIGHTERS)[number];
+type Motion = {
+  width: number;
+  height: number;
+  originX: number;
+  originY: number;
+  displayScale: number;
+  idle: string;
+  frames: string[];
+  fps: number;
+  contactFrame: number;
+};
+type MotionAtlas = Record<FighterName, Motion>;
+type Figure = {
+  sprite: Phaser.GameObjects.Image;
+  shadow: Phaser.GameObjects.Image;
+  motion: Motion;
+  left: boolean;
+};
+
+function element(id: string): HTMLElement {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing interface element: ${id}`);
+  return node;
+}
+
+function setText(node: Element, value: string) {
+  if (node.textContent !== value) node.textContent = value;
+}
+
+function clock(ticks: number) {
+  const seconds = Math.floor((ticks * TICK_MS + 1e-7) / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+function makeMeter(id: string, readoutId: string) {
+  const track = element(id);
+  const readout = element(readoutId).firstElementChild!;
+  let previous = 1;
+  return (fighter: Fighter) => {
+    const ratio = Phaser.Math.Clamp(fighter.hp / fighter.maxHp, 0, 1);
+    if (ratio === previous) return;
+    previous = ratio;
+    track.style.setProperty('--health', String(ratio));
+    const percentage = Math.ceil(ratio * 100 - 1e-9);
+    track.setAttribute('aria-valuenow', String(percentage));
+    setText(readout, String(percentage));
+  };
+}
+
+class Interface {
+  private readonly stage = element('stage');
+  private readonly loading = element('loading');
+  private readonly opening = element('opening');
+  private readonly pause = element('pause');
+  private readonly result = element('result');
+  private readonly resultTitle = element('result-title');
+  private readonly resultMetrics = element('result-metrics');
+  private readonly elapsed = element('elapsed');
+  private readonly combo = element('combo');
+  private readonly phase = element('boss-phase');
+  private readonly status = element('status');
+  private readonly mute = element('sound-state');
+  private readonly playerHealth = makeMeter('player-health', 'player-hp');
+  private readonly bossHealth = makeMeter('boss-health', 'boss-hp');
+
+  failed() {
+    this.stage.dataset.mode = 'error';
+    setText(element('loading-label'), 'Unable to enter the clearing');
+    setText(element('loading-message'), 'The duel artwork could not load. Reload to try again.');
+  }
+
+  render(duel: Exchange) {
+    const { mode, ticks, boss } = duel;
+    if (this.stage.dataset.mode !== mode) {
+      this.loading.hidden = true;
+      this.stage.dataset.mode = mode;
+      this.opening.hidden = mode !== 'ready';
+      this.pause.hidden = mode !== 'paused';
+      this.result.hidden = mode !== 'win' && mode !== 'loss' && mode !== 'draw';
+      if (!this.result.hidden) {
+        setText(this.resultTitle, mode === 'win' ? 'Victory' : mode === 'loss' ? 'Defeat' : 'Draw');
+        setText(this.resultMetrics, `${clock(ticks)} elapsed · Best combo ${duel.bestCombo}`);
+      }
+    }
+    this.playerHealth(duel.player);
+    this.bossHealth(boss);
+    setText(this.elapsed, clock(ticks));
+    setText(this.combo, String(duel.combo));
+    setText(this.phase, boss.hp * 10 <= boss.maxHp * 3 ? 'III' : boss.hp * 10 <= boss.maxHp * 6 ? 'II' : 'I');
+    setText(this.mute, duel.muted ? 'Sound muted' : 'Sound on');
+    setText(this.status, mode === 'fight' ? duel.warning : '');
+  }
+}
+
+function exposeTrace(duel: Exchange) {
+  if (!TRACE) return;
+  const snapshot = () => Object.freeze({
+    mode: duel.mode,
+    player: Object.freeze({ ...duel.player }),
+    boss: Object.freeze({ ...duel.boss }),
+    ticks: duel.ticks,
+    warning: duel.warning,
+    events: Object.freeze(duel.events.map((event) => Object.freeze({ ...event }))),
+  });
+  Object.defineProperty(window, '__duel', { value: snapshot, writable: false });
+}
+
+class Clearing extends Phaser.Scene {
+  private readonly duel = new Exchange();
+  private readonly hud = new Interface();
+  private playerFigure?: Figure;
+  private bossFigure?: Figure;
+  private accumulator = 0;
+  private skipDelta = true;
+  private assetFailed = false;
+
+  constructor() {
+    super('clearing');
+  }
+
+  preload() {
+    this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, (file: Phaser.Loader.File) => {
+      this.assetFailed = true;
+      console.error('Duel asset failed to load:', file.key);
+    });
+    this.load.image('road', `${ART}clearing.webp`);
+    for (const name of FIGHTERS) this.load.atlas(name, `${ART}${name}.webp`, `${ART}${name}.json`);
+    this.load.json('motion', `${ART}motion.json`);
+  }
+
+  create() {
+    if (this.textures.exists('road')) {
+      const road = this.add.image(WIDTH / 2, HEIGHT / 2, 'road').setDepth(-1);
+      // Scale uniformly to cover; the photographed rear edge stays centered vertically.
+      road.setScale(Math.max(WIDTH / road.width, HEIGHT / road.height));
+    }
+    const metadata = this.cache.json.get('motion') as Partial<MotionAtlas> | undefined;
+    const guan = metadata?.guan;
+    const lu = metadata?.lu;
+    if (this.assetFailed || !guan || !lu || !this.validMotion('guan', guan) || !this.validMotion('lu', lu)) {
+      this.hud.failed();
+      return;
+    }
+
+    this.createShadowTexture();
+    this.duel.setMotion('guan', guan);
+    this.duel.setMotion('lu', lu);
+    this.playerFigure = this.figure('guan', guan);
+    this.bossFigure = this.figure('lu', lu);
+    this.bindKeys();
+    this.place(this.playerFigure, this.duel.player);
+    this.place(this.bossFigure, this.duel.boss);
+    this.hud.render(this.duel);
+    exposeTrace(this.duel);
+  }
+
+  private validMotion(name: FighterName, motion: Motion) {
+    const texture = this.textures.exists(name) && this.textures.get(name);
+    return texture && Number.isFinite(motion.width) && motion.width > 0
+      && Number.isFinite(motion.height) && motion.height > 0
+      && Number.isFinite(motion.originX) && Number.isFinite(motion.originY)
+      && Number.isFinite(motion.displayScale) && motion.displayScale > 0
+      && typeof motion.idle === 'string' && texture.has(motion.idle)
+      && Array.isArray(motion.frames) && motion.frames.length > 0 && motion.frames.every((frame) => texture.has(frame))
+      && Number.isFinite(motion.fps) && motion.fps > 0
+      && Number.isInteger(motion.contactFrame) && motion.contactFrame >= 0 && motion.contactFrame < motion.frames.length;
+  }
+
+  private createShadowTexture() {
+    const shadow = this.textures.createCanvas('ground-shadow', 160, 48)!;
+    const ctx = shadow.getContext();
+    const softEllipse = (x: number, y: number, rx: number, ry: number, alpha: number) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(rx, ry);
+      const gradient = ctx.createRadialGradient(0, 0, 0.02, 0, 0, 1);
+      gradient.addColorStop(0, `rgba(23, 20, 14, ${alpha})`);
+      gradient.addColorStop(0.48, `rgba(22, 19, 13, ${alpha * 0.48})`);
+      gradient.addColorStop(1, 'rgba(22, 19, 13, 0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    };
+    softEllipse(91, 26, 67, 19, 0.59);
+    softEllipse(76, 22, 46, 11, 0.65);
+    shadow.refresh();
+  }
+
+  private figure(name: FighterName, motion: Motion): Figure {
+    return {
+      sprite: this.add.image(0, 0, name, motion.idle),
+      shadow: this.add.image(0, 0, 'ground-shadow').setDepth(0),
+      motion,
+      left: name === 'guan',
+    };
+  }
+
+  private bindKeys() {
+    const handleKey = (event: KeyboardEvent, down: boolean) => {
+      if (!HANDLED_KEYS.has(event.code)) return;
+      event.preventDefault();
+      if (!down || !event.repeat) this.duel.key(event.code, down);
+    };
+    const keyDown = (event: KeyboardEvent) => handleKey(event, true);
+    const keyUp = (event: KeyboardEvent) => handleKey(event, false);
+    const resetTiming = () => {
+      this.accumulator = 0;
+      this.skipDelta = true;
+    };
+    const blur = () => {
+      resetTiming();
+      this.duel.blur();
+      this.hud.render(this.duel);
+    };
+    const visibility = () => document.hidden ? blur() : resetTiming();
+    window.addEventListener('keydown', keyDown);
+    window.addEventListener('keyup', keyUp);
+    window.addEventListener('blur', blur);
+    window.addEventListener('focus', resetTiming);
+    document.addEventListener('visibilitychange', visibility);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      window.removeEventListener('keydown', keyDown);
+      window.removeEventListener('keyup', keyUp);
+      window.removeEventListener('blur', blur);
+      window.removeEventListener('focus', resetTiming);
+      document.removeEventListener('visibilitychange', visibility);
+    });
+  }
+
+  private place(figure: Figure, actor: Fighter) {
+    const { sprite, motion, shadow } = figure;
+    const facing = actor.facing;
+    const frame = actor.pose === 'action'
+      ? motion.frames[Phaser.Math.Clamp(actor.frame, 0, motion.frames.length - 1)]
+      : motion.idle;
+    if (sprite.frame.name !== frame) sprite.setFrame(frame);
+    const distance = 1 + (actor.y - 536) * 0.00040;
+    const scale = motion.displayScale * distance;
+    const walking = actor.pose === 'walk';
+    const hurt = actor.pose === 'hurt';
+    const walkCycle = actor.frame * 0.36;
+    const tilt = walking ? facing * (0.016 + 0.011 * Math.sin(walkCycle)) : hurt ? -facing * 0.038 : 0;
+    const stance = walking ? 1 - 0.007 * (1 + Math.cos(walkCycle)) : actor.pose === 'idle'
+      ? 1 - 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7))) : 1;
+    // Flip around the texture center, then translate it so the authored foot/body pivot stays fixed.
+    // This gives identical anchors with packed/trimmed atlas frames and with either renderer.
+    const center = (0.5 - motion.originX / motion.width) * sprite.width * facing * scale;
+    sprite
+      .setOrigin(0.5, motion.originY / motion.height)
+      .setFlipX(facing === -1)
+      .setScale(scale, scale * stance)
+      .setRotation(tilt)
+      .setPosition(actor.x + center * Math.cos(tilt), actor.y - actor.z + center * Math.sin(tilt))
+      .setDepth(10 + actor.y + (figure.left ? 0 : 0.01));
+
+    const airborne = Phaser.Math.Clamp(actor.z / 110, 0, 1);
+    shadow
+      .setPosition(actor.x + 3 + airborne * 8, actor.y + 3)
+      .setScale(distance * (0.92 + airborne * 0.12), distance * (0.83 + airborne * 0.15))
+      .setAlpha(1 - airborne * 0.46);
+  }
+
+  update(_time: number, delta: number) {
+    if (!this.playerFigure || !this.bossFigure || document.hidden) return;
+    if (this.skipDelta) {
+      this.skipDelta = false;
+    } else {
+      this.accumulator += delta;
+      while (this.accumulator >= TICK_MS) {
+        this.duel.tick();
+        this.accumulator -= TICK_MS;
+      }
+    }
+    this.place(this.playerFigure, this.duel.player);
+    this.place(this.bossFigure, this.duel.boss);
+    this.hud.render(this.duel);
+  }
+}
+
+new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'arena',
+  width: WIDTH,
+  height: HEIGHT,
+  backgroundColor: '#252922',
+  scene: Clearing,
+  scale: { mode: Phaser.Scale.NONE },
+  fps: { target: 60, smoothStep: false },
+  render: { antialias: true, roundPixels: false },
+  input: { keyboard: false, mouse: false, touch: false, gamepad: false },
+  audio: { noAudio: true },
+  banner: false,
+});

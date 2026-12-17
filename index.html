@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121611" />
+    <meta name="description" content="Guan Yu and Lü Bu meet in a single duel on the woodland road to Huarong Pass." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23252c22'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23d0ae80' stroke-width='1.5'/%3E%3Cpath d='M16 11v10M11 16h10' stroke='%23b8cda4' stroke-width='1.5'/%3E%3C/svg%3E" />
+    <title>Duel on Huarong Road</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="Duel on Huarong Road" data-mode="loading">
+      <div id="arena" aria-hidden="true"></div>
+      <div class="interface">
+        <div class="scene-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <header class="hud" aria-label="Duel status">
+          <section class="combatant combatant--guan" aria-labelledby="guan-name">
+            <div class="fighter-heading">
+              <div class="nameplate">
+                <p class="eyebrow"><span class="plate-mark" aria-hidden="true"></span> The Green Dragon</p>
+                <h2 id="guan-name">Guan Yu</h2>
+              </div>
+              <output class="health-reading" id="player-hp" aria-label="Guan Yu health percentage"><span>100</span><span class="percent-sign">%</span></output>
+            </div>
+            <div class="health-track" id="player-health" role="meter" aria-label="Guan Yu health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="health-fill"></div>
+            </div>
+            <div class="bar-caption"><span>YOU</span><span>VITALITY</span></div>
+          </section>
+
+          <div class="masthead">
+            <p class="eyebrow masthead-kicker"><span></span>Duel on<span></span></p>
+            <h1 aria-label="Duel on Huarong Road">Huarong Road</h1>
+            <div class="telemetry">
+              <div><span>TIME</span><output id="elapsed" aria-label="Elapsed time">0:00</output></div>
+              <div><span>COMBO</span><output id="combo" aria-label="Current combo">0</output></div>
+            </div>
+          </div>
+
+          <section class="combatant combatant--lu" aria-labelledby="lu-name">
+            <div class="fighter-heading">
+              <output class="health-reading" id="boss-hp" aria-label="Lü Bu health percentage"><span>100</span><span class="percent-sign">%</span></output>
+              <div class="nameplate">
+                <p class="eyebrow">The Flying General <span class="plate-mark" aria-hidden="true"></span></p>
+                <h2 id="lu-name">Lü Bu</h2>
+              </div>
+            </div>
+            <div class="health-track" id="boss-health" role="meter" aria-label="Lü Bu health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="health-fill"></div>
+              <span class="threshold threshold--60" aria-hidden="true"></span>
+              <span class="threshold threshold--30" aria-hidden="true"></span>
+            </div>
+            <div class="bar-caption bar-caption--phases">
+              <span>BOSS</span>
+              <span class="threshold-caption threshold-caption--60" title="Phase threshold: 60 percent">60</span>
+              <span class="threshold-caption threshold-caption--30" title="Phase threshold: 30 percent">30</span>
+              <span>PHASE <b id="boss-phase">I</b></span>
+            </div>
+          </section>
+        </header>
+
+        <div class="presentation">
+          <div class="message-card" id="loading" role="status"><p class="eyebrow" id="loading-label">Huarong Pass</p><p id="loading-message">Preparing the clearing…</p></div>
+          <section class="message-card" id="opening" aria-label="Opening" hidden>
+            <p class="eyebrow"><span></span> The encounter <span></span></p>
+            <p>Press <kbd>Enter</kbd> to fight</p>
+          </section>
+          <section class="message-card" id="pause" aria-label="Paused" hidden>
+            <p class="eyebrow"><span></span> Duel paused <span></span></p>
+            <p>Press <kbd>Enter</kbd> to resume <span class="prompt-separator" aria-hidden="true">/</span> <kbd>R</kbd> to restart</p>
+          </section>
+          <section class="message-card" id="result" aria-label="Duel result" hidden>
+            <p class="eyebrow"><span></span> <span id="result-title"></span> <span></span></p>
+            <p><span id="result-metrics"></span> <span class="prompt-separator" aria-hidden="true">/</span> <kbd>Enter</kbd> to retry</p>
+          </section>
+          <p class="signal" id="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <footer class="bottom-rail">
+          <p class="location eyebrow"><span class="location-mark" aria-hidden="true"></span> Huarong Pass <span class="rail-divider"></span> Woodland road</p>
+          <ul class="controls" aria-label="Controls">
+            <li><kbd>WASD</kbd> <span class="secondary-keys">/ Arrows</span> <span>Move</span></li>
+            <li><kbd>J</kbd> <span>Strike</span></li>
+            <li><kbd>Esc</kbd> <span>Pause</span></li>
+          </ul>
+          <p class="sound"><kbd>M</kbd> <span id="sound-state">Sound on</span></p>
+        </footer>
+      </div>
+      <noscript>This game needs JavaScript to run.</noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

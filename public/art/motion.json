@@ -1,0 +1,270 @@
+{
+  "guan": {
+    "width": 576,
+    "height": 462,
+    "originX": 229.6,
+    "originY": 439.62,
+    "displayScale": 0.675,
+    "idle": "idle",
+    "frames": [
+      "action-00",
+      "action-01",
+      "action-02",
+      "action-03",
+      "action-04",
+      "action-05",
+      "action-06",
+      "action-07",
+      "action-08",
+      "action-09",
+      "action-10",
+      "action-11",
+      "action-12",
+      "action-13",
+      "action-14"
+    ],
+    "fps": 24,
+    "contactFrame": 8,
+    "timing": [
+      {
+        "frame": "action-00",
+        "sourceFrame": 6,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-01",
+        "sourceFrame": 8,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-02",
+        "sourceFrame": 10,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-03",
+        "sourceFrame": 12,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-04",
+        "sourceFrame": 14,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-05",
+        "sourceFrame": 16,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-06",
+        "sourceFrame": 17,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-07",
+        "sourceFrame": 18,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-08",
+        "sourceFrame": 19,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-09",
+        "sourceFrame": 28,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-10",
+        "sourceFrame": 29,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-11",
+        "sourceFrame": 31,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-12",
+        "sourceFrame": 33,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-13",
+        "sourceFrame": 36,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "frame": "action-14",
+        "sourceFrame": 39,
+        "durationMs": 41.666666666666664
+      }
+    ],
+    "events": [
+      {
+        "kind": "contact",
+        "frame": 8
+      }
+    ]
+  },
+  "lu": {
+    "width": 576,
+    "height": 462,
+    "originX": 220.8,
+    "originY": 442.02,
+    "displayScale": 0.6125,
+    "idle": "idle",
+    "frames": [
+      "action-00",
+      "action-01",
+      "action-02",
+      "action-03",
+      "action-04",
+      "action-05",
+      "action-06",
+      "action-07",
+      "action-08",
+      "action-09",
+      "action-10",
+      "action-11",
+      "action-12",
+      "action-13",
+      "action-14",
+      "action-15",
+      "action-16",
+      "action-17",
+      "action-18",
+      "action-19",
+      "action-20",
+      "action-21",
+      "action-22"
+    ],
+    "fps": 22,
+    "contactFrame": 11,
+    "timing": [
+      {
+        "frame": "action-00",
+        "sourceFrame": 3,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-01",
+        "sourceFrame": 5,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-02",
+        "sourceFrame": 7,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-03",
+        "sourceFrame": 9,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-04",
+        "sourceFrame": 10,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-05",
+        "sourceFrame": 11,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-06",
+        "sourceFrame": 12,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-07",
+        "sourceFrame": 13,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-08",
+        "sourceFrame": 14,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-09",
+        "sourceFrame": 15,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-10",
+        "sourceFrame": 16,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-11",
+        "sourceFrame": 17,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-12",
+        "sourceFrame": 24,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-13",
+        "sourceFrame": 27,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-14",
+        "sourceFrame": 31,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-15",
+        "sourceFrame": 35,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-16",
+        "sourceFrame": 37,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-17",
+        "sourceFrame": 39,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-18",
+        "sourceFrame": 41,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-19",
+        "sourceFrame": 43,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-20",
+        "sourceFrame": 45,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-21",
+        "sourceFrame": 47,
+        "durationMs": 45.45454545454545
+      },
+      {
+        "frame": "action-22",
+        "sourceFrame": 48,
+        "durationMs": 45.45454545454545
+      }
+    ],
+    "events": [
+      {
+        "kind": "contact",
+        "frame": 11
+      }
+    ]
+  }
+}
