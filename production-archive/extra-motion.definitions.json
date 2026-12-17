@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "actors": {
+    "guan": {
+      "actions": {
+        "walk": {
+          "fps": 12,
+          "loop": true,
+          "sourceScale": 0.73,
+          "frames": [
+            {"source": 20, "anchorX": 292, "anchorY": 674},
+            {"source": 21, "anchorX": 295, "anchorY": 674},
+            {"source": 22, "anchorX": 292, "anchorY": 672},
+            {"source": 23, "anchorX": 286, "anchorY": 671},
+            {"source": 24, "anchorX": 282, "anchorY": 670},
+            {"source": 25, "anchorX": 279, "anchorY": 669},
+            {"source": 26, "anchorX": 277, "anchorY": 673},
+            {"source": 27, "anchorX": 276, "anchorY": 684},
+            {"source": 28, "anchorX": 276, "anchorY": 684},
+            {"source": 29, "anchorX": 277, "anchorY": 683},
+            {"source": 30, "anchorX": 275, "anchorY": 680},
+            {"source": 31, "anchorX": 274, "anchorY": 678},
+            {"source": 32, "anchorX": 276, "anchorY": 676},
+            {"source": 33, "anchorX": 279, "anchorY": 675},
+            {"source": 34, "anchorX": 288, "anchorY": 675}
+          ]
+        },
+        "kick": {
+          "clip": "guan-kick-2.mp4",
+          "fps": 18,
+          "sourceScale": 0.94,
+          "dy": -4,
+          "frames": [6, 9, 11, 13, 15,
+            {"source": 17, "dy": 43}, {"source": 20, "dy": 93},
+            {"source": 22, "dy": 100}, {"source": 24, "dy": 76},
+            {"source": 26, "dy": 58}, {"source": 28, "dy": 35},
+            {"source": 30, "dy": 4}, {"source": 32, "dy": -8},
+            {"source": 34, "dy": -6}, {"source": 37, "dy": -3}, 40],
+          "events": [{"kind": "contact", "frame": 8}]
+        },
+        "shoulder": {
+          "clip": "guan-shoulder-3.mp4",
+          "fps": 24,
+          "sourceScale": 1.39,
+          "dx": -26,
+          "dy": 67,
+          "frames": [5, 7, 9, 11, 13, 15, 17, 19, 29, 33, 35, 37, 39, 41],
+          "events": [{"kind": "contact", "frame": 6}]
+        },
+        "burst": {
+          "fps": 20,
+          "frames": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 28, 29,
+            {"source": 30, "durationMs": 80},
+            {"source": 37, "dx": 52, "durationMs": 36},
+            {"source": 38, "dx": 40}, {"source": 39, "dx": 26},
+            {"source": 40, "dx": 15}, {"source": 42, "dx": 5}, 46],
+          "events": [{"kind": "contact", "frame": 13}]
+        }
+      }
+    },
+    "lu": {
+      "actions": {
+        "walk": {
+          "fps": 12,
+          "loop": true,
+          "sourceScale": 0.73,
+          "frames": [
+            {"source": 30, "anchorX": 283, "anchorY": 713},
+            {"source": 31, "anchorX": 280, "anchorY": 712},
+            {"source": 32, "anchorX": 275, "anchorY": 710, "durationMs": 125},
+            {"source": 35, "anchorX": 271, "anchorY": 702, "durationMs": 125},
+            {"source": 36, "anchorX": 274, "anchorY": 700},
+            {"source": 37, "anchorX": 281, "anchorY": 700},
+            {"source": 38, "anchorX": 289, "anchorY": 703},
+            {"source": 39, "anchorX": 293, "anchorY": 703},
+            {"source": 40, "anchorX": 291, "anchorY": 702},
+            {"source": 41, "anchorX": 287, "anchorY": 700},
+            {"source": 42, "anchorX": 283, "anchorY": 699},
+            {"source": 43, "anchorX": 282, "anchorY": 699},
+            {"source": 44, "anchorX": 281, "anchorY": 700},
+            {"source": 45, "anchorX": 282, "anchorY": 698},
+            {"source": 46, "anchorX": 284, "anchorY": 699},
+            {"source": 47, "anchorX": 286, "anchorY": 713}
+          ]
+        },
+        "spin": {
+          "fps": 24,
+          "sourceScale": 0.94,
+          "frames": [
+            {"source": 4, "dx": 0, "anchorY": 593},
+            {"source": 6, "dx": -5, "anchorY": 593},
+            {"source": 8, "dx": -15, "anchorY": 593},
+            {"source": 10, "dx": -32, "anchorY": 591},
+            {"source": 12, "dx": -46, "anchorY": 591},
+            {"source": 14, "dx": -61, "anchorY": 593},
+            {"source": 16, "dx": -69, "anchorY": 593},
+            {"source": 18, "dx": -75, "anchorY": 595},
+            {"source": 20, "dx": -82, "anchorY": 595},
+            {"source": 22, "dx": -88, "anchorY": 595},
+            {"source": 24, "dx": -92, "anchorY": 595},
+            {"source": 26, "dx": -87, "anchorY": 593},
+            {"source": 28, "dx": -69, "anchorY": 593},
+            {"source": 30, "dx": -48, "anchorY": 593},
+            {"source": 32, "dx": -39, "anchorY": 593},
+            {"source": 34, "dx": -30, "anchorY": 594},
+            {"source": 35, "dx": -24, "anchorY": 595},
+            {"source": 36, "dx": -18, "anchorY": 595},
+            {"source": 37, "dx": -13, "anchorY": 595},
+            {"source": 38, "dx": -10, "anchorY": 595},
+            {"source": 39, "dx": -10, "anchorY": 595},
+            {"source": 40, "dx": -11, "anchorY": 595},
+            {"source": 41, "dx": -13, "anchorY": 593},
+            {"source": 42, "dx": -15, "anchorY": 593},
+            {"source": 44, "dx": -16, "anchorY": 593},
+            {"source": 46, "dx": -18, "anchorY": 593},
+            {"source": 48, "dx": -20, "anchorY": 593}
+          ],
+          "events": [{"kind": "contact", "frame": 21}]
+        },
+        "swing": {
+          "clip": "lu-swing-3.mp4",
+          "fps": 24,
+          "sourceScale": 1.48,
+          "dx": -18,
+          "dy": 93,
+          "frames": [8, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 34, 35, 36, 37, 38, 39, 40, 43, 46],
+          "events": [{"kind": "contact", "frame": 15}]
+        },
+        "grab": {
+          "clip": "lu-grab-3.mp4",
+          "fps": 24,
+          "sourceScale": 0.79,
+          "dy": -69,
+          "frames": [5, 7, 9, 11, 13, 15, 17, 19, 23, 25, 26, 27, 29, 33, 37, 39, 41, 43, 45],
+          "events": [{"kind": "contact", "frame": 10}]
+        }
+      }
+    }
+  }
+}

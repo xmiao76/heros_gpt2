@@ -1,0 +1,1621 @@
+{
+  "schemaVersion": 1,
+  "sourceFps": 12,
+  "atlases": {
+    "guan-extra-walk": {
+      "image": "guan-extra-walk.webp",
+      "json": "guan-extra-walk.json"
+    },
+    "guan-extra-kick": {
+      "image": "guan-extra-kick.webp",
+      "json": "guan-extra-kick.json"
+    },
+    "guan-extra-shoulder": {
+      "image": "guan-extra-shoulder.webp",
+      "json": "guan-extra-shoulder.json"
+    },
+    "guan-extra-burst": {
+      "image": "guan-extra-burst.webp",
+      "json": "guan-extra-burst.json"
+    },
+    "lu-extra-walk": {
+      "image": "lu-extra-walk.webp",
+      "json": "lu-extra-walk.json"
+    },
+    "lu-extra-swing": {
+      "image": "lu-extra-swing.webp",
+      "json": "lu-extra-swing.json"
+    },
+    "lu-extra-grab": {
+      "image": "lu-extra-grab.webp",
+      "json": "lu-extra-grab.json"
+    },
+    "lu-extra-spin": {
+      "image": "lu-extra-spin.webp",
+      "json": "lu-extra-spin.json"
+    }
+  },
+  "actors": {
+    "guan": {
+      "width": 672,
+      "height": 434,
+      "originX": 239.25,
+      "originY": 412.98,
+      "displayScale": 0.72,
+      "actions": {
+        "walk": {
+          "source": {
+            "clip": "guan-walk.mp4",
+            "sha256": "224cf14b0915656d3de98e08f8781f81b53c92b5de1c2febb3f278c74e4b94f8",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 0.7305555555555555,
+          "fps": 12,
+          "loop": true,
+          "frames": [
+            "walk-00",
+            "walk-01",
+            "walk-02",
+            "walk-03",
+            "walk-04",
+            "walk-05",
+            "walk-06",
+            "walk-07",
+            "walk-08",
+            "walk-09",
+            "walk-10",
+            "walk-11",
+            "walk-12",
+            "walk-13",
+            "walk-14"
+          ],
+          "timing": [
+            {
+              "frame": "walk-00",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 20,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -58
+            },
+            {
+              "frame": "walk-01",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 21,
+              "durationMs": 83.33333333333333,
+              "dx": -6,
+              "dy": -58
+            },
+            {
+              "frame": "walk-02",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 22,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -56
+            },
+            {
+              "frame": "walk-03",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 23,
+              "durationMs": 83.33333333333333,
+              "dx": 1,
+              "dy": -56
+            },
+            {
+              "frame": "walk-04",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 24,
+              "durationMs": 83.33333333333333,
+              "dx": 4,
+              "dy": -55
+            },
+            {
+              "frame": "walk-05",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 25,
+              "durationMs": 83.33333333333333,
+              "dx": 6,
+              "dy": -54
+            },
+            {
+              "frame": "walk-06",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 26,
+              "durationMs": 83.33333333333333,
+              "dx": 7,
+              "dy": -57
+            },
+            {
+              "frame": "walk-07",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 27,
+              "durationMs": 83.33333333333333,
+              "dx": 8,
+              "dy": -65
+            },
+            {
+              "frame": "walk-08",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 28,
+              "durationMs": 83.33333333333333,
+              "dx": 8,
+              "dy": -65
+            },
+            {
+              "frame": "walk-09",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 29,
+              "durationMs": 83.33333333333333,
+              "dx": 7,
+              "dy": -64
+            },
+            {
+              "frame": "walk-10",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 30,
+              "durationMs": 83.33333333333333,
+              "dx": 9,
+              "dy": -62
+            },
+            {
+              "frame": "walk-11",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 31,
+              "durationMs": 83.33333333333333,
+              "dx": 9,
+              "dy": -61
+            },
+            {
+              "frame": "walk-12",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 32,
+              "durationMs": 83.33333333333333,
+              "dx": 8,
+              "dy": -59
+            },
+            {
+              "frame": "walk-13",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 33,
+              "durationMs": 83.33333333333333,
+              "dx": 6,
+              "dy": -58
+            },
+            {
+              "frame": "walk-14",
+              "atlas": "guan-extra-walk",
+              "sourceFrame": 34,
+              "durationMs": 83.33333333333333,
+              "dx": -1,
+              "dy": -58
+            }
+          ],
+          "events": [],
+          "atlasKeys": [
+            "guan-extra-walk"
+          ]
+        },
+        "kick": {
+          "source": {
+            "clip": "guan-kick-2.mp4",
+            "sha256": "668ddae4c8c91bc7ae492d1573c2dd7cca1270f9c471771850c58eef3ce78055",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 0.9402777777777778,
+          "fps": 18,
+          "loop": false,
+          "frames": [
+            "kick-00",
+            "kick-01",
+            "kick-02",
+            "kick-03",
+            "kick-04",
+            "kick-05",
+            "kick-06",
+            "kick-07",
+            "kick-08",
+            "kick-09",
+            "kick-10",
+            "kick-11",
+            "kick-12",
+            "kick-13",
+            "kick-14",
+            "kick-15"
+          ],
+          "timing": [
+            {
+              "frame": "kick-00",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 6,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            },
+            {
+              "frame": "kick-01",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 9,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            },
+            {
+              "frame": "kick-02",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 11,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            },
+            {
+              "frame": "kick-03",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 13,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            },
+            {
+              "frame": "kick-04",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 15,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            },
+            {
+              "frame": "kick-05",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 17,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 39
+            },
+            {
+              "frame": "kick-06",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 20,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 89
+            },
+            {
+              "frame": "kick-07",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 22,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 96
+            },
+            {
+              "frame": "kick-08",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 24,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 72
+            },
+            {
+              "frame": "kick-09",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 26,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 54
+            },
+            {
+              "frame": "kick-10",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 28,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 31
+            },
+            {
+              "frame": "kick-11",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 30,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "kick-12",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 32,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -12
+            },
+            {
+              "frame": "kick-13",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 34,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -10
+            },
+            {
+              "frame": "kick-14",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 37,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -7
+            },
+            {
+              "frame": "kick-15",
+              "atlas": "guan-extra-kick",
+              "sourceFrame": 40,
+              "durationMs": 55.55555555555556,
+              "dx": 0,
+              "dy": -4
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 8
+            }
+          ],
+          "atlasKeys": [
+            "guan-extra-kick"
+          ]
+        },
+        "shoulder": {
+          "source": {
+            "clip": "guan-shoulder-3.mp4",
+            "sha256": "78a2ef52bdacae79c4f05fc3b87c0e302da513903f81ee9be1b5f2bbf96be632",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 1.3902777777777777,
+          "fps": 24,
+          "loop": false,
+          "frames": [
+            "shoulder-00",
+            "shoulder-01",
+            "shoulder-02",
+            "shoulder-03",
+            "shoulder-04",
+            "shoulder-05",
+            "shoulder-06",
+            "shoulder-07",
+            "shoulder-08",
+            "shoulder-09",
+            "shoulder-10",
+            "shoulder-11",
+            "shoulder-12",
+            "shoulder-13"
+          ],
+          "timing": [
+            {
+              "frame": "shoulder-00",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 5,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-01",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 7,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-02",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 9,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-03",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 11,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-04",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 13,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-05",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 15,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-06",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 17,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-07",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 19,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-08",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 29,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-09",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 33,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-10",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 35,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-11",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 37,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-12",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 39,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            },
+            {
+              "frame": "shoulder-13",
+              "atlas": "guan-extra-shoulder",
+              "sourceFrame": 41,
+              "durationMs": 41.666666666666664,
+              "dx": -26,
+              "dy": 67
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 6
+            }
+          ],
+          "atlasKeys": [
+            "guan-extra-shoulder"
+          ]
+        },
+        "burst": {
+          "source": {
+            "clip": "guan-burst.mp4",
+            "sha256": "970b910724c4d9de9dfda4f303c4dc84c6c240e24078a06ddfdd25bb03553793",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 1.0,
+          "fps": 20,
+          "loop": false,
+          "frames": [
+            "burst-00",
+            "burst-01",
+            "burst-02",
+            "burst-03",
+            "burst-04",
+            "burst-05",
+            "burst-06",
+            "burst-07",
+            "burst-08",
+            "burst-09",
+            "burst-10",
+            "burst-11",
+            "burst-12",
+            "burst-13",
+            "burst-14",
+            "burst-15",
+            "burst-16",
+            "burst-17",
+            "burst-18",
+            "burst-19"
+          ],
+          "timing": [
+            {
+              "frame": "burst-00",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 7,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-01",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 9,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-02",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 11,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-03",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 13,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-04",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 15,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-05",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 17,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-06",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 19,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-07",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 21,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-08",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 23,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-09",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 25,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-10",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 27,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-11",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 28,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-12",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 29,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-13",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 30,
+              "durationMs": 80,
+              "dx": 0,
+              "dy": 0
+            },
+            {
+              "frame": "burst-14",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 37,
+              "durationMs": 36,
+              "dx": 52,
+              "dy": 0
+            },
+            {
+              "frame": "burst-15",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 38,
+              "durationMs": 50.0,
+              "dx": 40,
+              "dy": 0
+            },
+            {
+              "frame": "burst-16",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 39,
+              "durationMs": 50.0,
+              "dx": 26,
+              "dy": 0
+            },
+            {
+              "frame": "burst-17",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 40,
+              "durationMs": 50.0,
+              "dx": 15,
+              "dy": 0
+            },
+            {
+              "frame": "burst-18",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 42,
+              "durationMs": 50.0,
+              "dx": 5,
+              "dy": 0
+            },
+            {
+              "frame": "burst-19",
+              "atlas": "guan-extra-burst",
+              "sourceFrame": 46,
+              "durationMs": 50.0,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 13
+            }
+          ],
+          "atlasKeys": [
+            "guan-extra-burst"
+          ]
+        }
+      }
+    },
+    "lu": {
+      "width": 672,
+      "height": 434,
+      "originX": 231.0,
+      "originY": 415.23,
+      "displayScale": 0.76,
+      "actions": {
+        "walk": {
+          "source": {
+            "clip": "lu-walk.mp4",
+            "sha256": "10b2cc98a276db1f5c648950cc13a1c80671e5e11dfe19293dd14d4898872eda",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 0.7305555555555555,
+          "fps": 12,
+          "loop": true,
+          "frames": [
+            "walk-00",
+            "walk-01",
+            "walk-02",
+            "walk-03",
+            "walk-04",
+            "walk-05",
+            "walk-06",
+            "walk-07",
+            "walk-08",
+            "walk-09",
+            "walk-10",
+            "walk-11",
+            "walk-12",
+            "walk-13",
+            "walk-14",
+            "walk-15"
+          ],
+          "timing": [
+            {
+              "frame": "walk-00",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 30,
+              "durationMs": 83.33333333333333,
+              "dx": -5,
+              "dy": -84
+            },
+            {
+              "frame": "walk-01",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 31,
+              "durationMs": 83.33333333333333,
+              "dx": -3,
+              "dy": -83
+            },
+            {
+              "frame": "walk-02",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 32,
+              "durationMs": 125,
+              "dx": 1,
+              "dy": -82
+            },
+            {
+              "frame": "walk-03",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 35,
+              "durationMs": 125,
+              "dx": 4,
+              "dy": -76
+            },
+            {
+              "frame": "walk-04",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 36,
+              "durationMs": 83.33333333333333,
+              "dx": 1,
+              "dy": -75
+            },
+            {
+              "frame": "walk-05",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 37,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -75
+            },
+            {
+              "frame": "walk-06",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 38,
+              "durationMs": 83.33333333333333,
+              "dx": -9,
+              "dy": -77
+            },
+            {
+              "frame": "walk-07",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 39,
+              "durationMs": 83.33333333333333,
+              "dx": -12,
+              "dy": -77
+            },
+            {
+              "frame": "walk-08",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 40,
+              "durationMs": 83.33333333333333,
+              "dx": -11,
+              "dy": -76
+            },
+            {
+              "frame": "walk-09",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 41,
+              "durationMs": 83.33333333333333,
+              "dx": -8,
+              "dy": -75
+            },
+            {
+              "frame": "walk-10",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 42,
+              "durationMs": 83.33333333333333,
+              "dx": -5,
+              "dy": -74
+            },
+            {
+              "frame": "walk-11",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 43,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -74
+            },
+            {
+              "frame": "walk-12",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 44,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -75
+            },
+            {
+              "frame": "walk-13",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 45,
+              "durationMs": 83.33333333333333,
+              "dx": -4,
+              "dy": -73
+            },
+            {
+              "frame": "walk-14",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 46,
+              "durationMs": 83.33333333333333,
+              "dx": -6,
+              "dy": -74
+            },
+            {
+              "frame": "walk-15",
+              "atlas": "lu-extra-walk",
+              "sourceFrame": 47,
+              "durationMs": 83.33333333333333,
+              "dx": -7,
+              "dy": -84
+            }
+          ],
+          "events": [],
+          "atlasKeys": [
+            "lu-extra-walk"
+          ]
+        },
+        "swing": {
+          "source": {
+            "clip": "lu-swing-3.mp4",
+            "sha256": "8c9d62a488331fd5d8ad2f18a7f252f1d624812c3abb0f6ec5b5b3e1d59266ce",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 1.4805555555555556,
+          "fps": 24,
+          "loop": false,
+          "frames": [
+            "swing-00",
+            "swing-01",
+            "swing-02",
+            "swing-03",
+            "swing-04",
+            "swing-05",
+            "swing-06",
+            "swing-07",
+            "swing-08",
+            "swing-09",
+            "swing-10",
+            "swing-11",
+            "swing-12",
+            "swing-13",
+            "swing-14",
+            "swing-15",
+            "swing-16",
+            "swing-17",
+            "swing-18",
+            "swing-19",
+            "swing-20",
+            "swing-21"
+          ],
+          "timing": [
+            {
+              "frame": "swing-00",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 8,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-01",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 11,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-02",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 13,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-03",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 15,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-04",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 17,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-05",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 19,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-06",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 21,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-07",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 23,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-08",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 25,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-09",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 27,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-10",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 29,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-11",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 31,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-12",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 33,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-13",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 34,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-14",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 35,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-15",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 36,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-16",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 37,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-17",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 38,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-18",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 39,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-19",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 40,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-20",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 43,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            },
+            {
+              "frame": "swing-21",
+              "atlas": "lu-extra-swing",
+              "sourceFrame": 46,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 93
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 15
+            }
+          ],
+          "atlasKeys": [
+            "lu-extra-swing"
+          ]
+        },
+        "grab": {
+          "source": {
+            "clip": "lu-grab-3.mp4",
+            "sha256": "fbd015197148a24ef047942547e6a0d66efe80f2c0ea9b0e3e91837b0834252f",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 0.7902777777777777,
+          "fps": 24,
+          "loop": false,
+          "frames": [
+            "grab-00",
+            "grab-01",
+            "grab-02",
+            "grab-03",
+            "grab-04",
+            "grab-05",
+            "grab-06",
+            "grab-07",
+            "grab-08",
+            "grab-09",
+            "grab-10",
+            "grab-11",
+            "grab-12",
+            "grab-13",
+            "grab-14",
+            "grab-15",
+            "grab-16",
+            "grab-17",
+            "grab-18"
+          ],
+          "timing": [
+            {
+              "frame": "grab-00",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 5,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-01",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 7,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-02",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 9,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-03",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 11,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-04",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 13,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-05",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 15,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-06",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 17,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-07",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 19,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-08",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 23,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-09",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 25,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-10",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 26,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-11",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 27,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-12",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 29,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-13",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 33,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-14",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 37,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-15",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 39,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-16",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 41,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-17",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 43,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            },
+            {
+              "frame": "grab-18",
+              "atlas": "lu-extra-grab",
+              "sourceFrame": 45,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": -69
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 10
+            }
+          ],
+          "atlasKeys": [
+            "lu-extra-grab"
+          ]
+        },
+        "spin": {
+          "source": {
+            "clip": "lu-spin.mp4",
+            "sha256": "90edd01c0438150da7d4e42497e510992240fabce5929bc1009fd89e7286f1ae",
+            "decoderVersion": 1,
+            "frameSize": [
+              720,
+              720
+            ],
+            "fps": 12,
+            "frameCount": 48
+          },
+          "sourceScale": 0.9402777777777778,
+          "fps": 24,
+          "loop": false,
+          "frames": [
+            "spin-00",
+            "spin-01",
+            "spin-02",
+            "spin-03",
+            "spin-04",
+            "spin-05",
+            "spin-06",
+            "spin-07",
+            "spin-08",
+            "spin-09",
+            "spin-10",
+            "spin-11",
+            "spin-12",
+            "spin-13",
+            "spin-14",
+            "spin-15",
+            "spin-16",
+            "spin-17",
+            "spin-18",
+            "spin-19",
+            "spin-20",
+            "spin-21",
+            "spin-22",
+            "spin-23",
+            "spin-24",
+            "spin-25",
+            "spin-26"
+          ],
+          "timing": [
+            {
+              "frame": "spin-00",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 4,
+              "durationMs": 41.666666666666664,
+              "dx": 0,
+              "dy": 5
+            },
+            {
+              "frame": "spin-01",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 6,
+              "durationMs": 41.666666666666664,
+              "dx": -5,
+              "dy": 5
+            },
+            {
+              "frame": "spin-02",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 8,
+              "durationMs": 41.666666666666664,
+              "dx": -15,
+              "dy": 5
+            },
+            {
+              "frame": "spin-03",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 10,
+              "durationMs": 41.666666666666664,
+              "dx": -32,
+              "dy": 7
+            },
+            {
+              "frame": "spin-04",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 12,
+              "durationMs": 41.666666666666664,
+              "dx": -46,
+              "dy": 7
+            },
+            {
+              "frame": "spin-05",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 14,
+              "durationMs": 41.666666666666664,
+              "dx": -61,
+              "dy": 5
+            },
+            {
+              "frame": "spin-06",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 16,
+              "durationMs": 41.666666666666664,
+              "dx": -69,
+              "dy": 5
+            },
+            {
+              "frame": "spin-07",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 18,
+              "durationMs": 41.666666666666664,
+              "dx": -75,
+              "dy": 3
+            },
+            {
+              "frame": "spin-08",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 20,
+              "durationMs": 41.666666666666664,
+              "dx": -82,
+              "dy": 3
+            },
+            {
+              "frame": "spin-09",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 22,
+              "durationMs": 41.666666666666664,
+              "dx": -88,
+              "dy": 3
+            },
+            {
+              "frame": "spin-10",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 24,
+              "durationMs": 41.666666666666664,
+              "dx": -92,
+              "dy": 3
+            },
+            {
+              "frame": "spin-11",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 26,
+              "durationMs": 41.666666666666664,
+              "dx": -87,
+              "dy": 5
+            },
+            {
+              "frame": "spin-12",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 28,
+              "durationMs": 41.666666666666664,
+              "dx": -69,
+              "dy": 5
+            },
+            {
+              "frame": "spin-13",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 30,
+              "durationMs": 41.666666666666664,
+              "dx": -48,
+              "dy": 5
+            },
+            {
+              "frame": "spin-14",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 32,
+              "durationMs": 41.666666666666664,
+              "dx": -39,
+              "dy": 5
+            },
+            {
+              "frame": "spin-15",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 34,
+              "durationMs": 41.666666666666664,
+              "dx": -30,
+              "dy": 4
+            },
+            {
+              "frame": "spin-16",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 35,
+              "durationMs": 41.666666666666664,
+              "dx": -24,
+              "dy": 3
+            },
+            {
+              "frame": "spin-17",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 36,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 3
+            },
+            {
+              "frame": "spin-18",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 37,
+              "durationMs": 41.666666666666664,
+              "dx": -13,
+              "dy": 3
+            },
+            {
+              "frame": "spin-19",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 38,
+              "durationMs": 41.666666666666664,
+              "dx": -10,
+              "dy": 3
+            },
+            {
+              "frame": "spin-20",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 39,
+              "durationMs": 41.666666666666664,
+              "dx": -10,
+              "dy": 3
+            },
+            {
+              "frame": "spin-21",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 40,
+              "durationMs": 41.666666666666664,
+              "dx": -11,
+              "dy": 3
+            },
+            {
+              "frame": "spin-22",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 41,
+              "durationMs": 41.666666666666664,
+              "dx": -13,
+              "dy": 5
+            },
+            {
+              "frame": "spin-23",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 42,
+              "durationMs": 41.666666666666664,
+              "dx": -15,
+              "dy": 5
+            },
+            {
+              "frame": "spin-24",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 44,
+              "durationMs": 41.666666666666664,
+              "dx": -16,
+              "dy": 5
+            },
+            {
+              "frame": "spin-25",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 46,
+              "durationMs": 41.666666666666664,
+              "dx": -18,
+              "dy": 5
+            },
+            {
+              "frame": "spin-26",
+              "atlas": "lu-extra-spin",
+              "sourceFrame": 48,
+              "durationMs": 41.666666666666664,
+              "dx": -20,
+              "dy": 5
+            }
+          ],
+          "events": [
+            {
+              "kind": "contact",
+              "frame": 21
+            }
+          ],
+          "atlasKeys": [
+            "lu-extra-spin"
+          ]
+        }
+      }
+    }
+  }
+}

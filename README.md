@@ -1,10 +1,10 @@
 # Duel on Huarong Road
 
-A desktop browser duel between Guan Yu and Lü Bu in one woodland clearing. This repository currently contains the **playable exchange proof**, not the finished game.
+Guan Yu faces Lü Bu in a single woodland arena. Move into and out of the lane, read Lü Bu’s stance, and counter during recovery. His moves change at 60% and 30% health; there is no time limit.
 
-## Try it locally
+## Play locally
 
-Use Node.js 22.18+ and a desktop keyboard. From this checkout:
+Use Node.js 22.18+ and a desktop keyboard:
 
 ```sh
 npm ci
@@ -12,7 +12,20 @@ npm run build
 npm run preview
 ```
 
-Open <http://127.0.0.1:4173>. Press **Enter** to begin. Move with **WASD** or the **arrow keys**, including into and out of the clearing. Move a little closer and press **J** to strike. When Lü Bu starts a Rolling Rush, step out of his lane. **Esc** or **P** pauses; **Enter** resumes and **R** restarts from pause. The M toggle is shown but audio is not implemented in the proof.
+Open <http://127.0.0.1:4173>. Press **Enter** to fight.
+
+| Keys | Action |
+| --- | --- |
+| WASD or arrows | Move in the clearing. Horizontal movement changes facing. |
+| Double-tap left or right | Dash. Press **J** during the dash for a shoulder rush. |
+| J | Strike. Chain confirmed hits up to four; the last knocks Lü Bu down. |
+| K, then J | Jump, then jump kick. Direction keys move Guan Yu in the air. |
+| J + K | Dragon Burst. A hit costs 5 HP, leaving at least 1; misses and blocks cost nothing. |
+| Enter | Start, resume, or retry. |
+| P or Esc | Pause or resume. Press **R** while paused to restart. |
+| M | Toggle sound. |
+
+Leaving the window pauses the duel. Re-focus the game and press **Enter** to resume. Best records and mute preference are local to the browser; the duel also runs with storage disabled.
 
 ## Check the build
 
@@ -22,8 +35,9 @@ npm test
 npm run build
 # Keep npm run preview running in a separate terminal:
 npm run e2e
+node scripts/build-manifest.mjs
 ```
 
-The exchange browser check requires Chrome, sends actual keyboard inputs in both directions and saves uninterrupted recordings and traces under `artifacts/g1/`. The static site lives in `dist/` and does not use online media services. No deployment is performed by the project commands.
+Browser checks require desktop Chrome or Edge. Set `DUEL_CHANNEL` to `msedge` for Edge, `DUEL_WIDTH`/`DUEL_HEIGHT` to choose the viewport and `DUEL_ARTIFACTS` to choose a capture directory. `scripts/playthrough-browser.mjs` runs a separate normal-speed scripted duel using browser keyboard inputs; set `DUEL_AUDIO=1` for an additional game-canvas recording with the actual game audio mix. Scripts write their evidence below `artifacts/` by default. No deployment is performed.
 
-The development brief is in [requirements.md](requirements.md). See [verification and the current gate status](VERIFICATION.md) and [art source credits and rebuild instructions](production-archive/CREDITS.md). Only runtime atlases and the clearing are copied to `dist/`; the masters, video clips and numbered pose sheets stay in the production archive.
+The static site is `dist/`. No runtime account or online media service is used. The original source clips, full-size masters, numbered pose sheets, credits, and reproducible offline processing stay in the [production archive](production-archive/CREDITS.md). See the [verification report](VERIFICATION.md) for current independent review status and limitations.

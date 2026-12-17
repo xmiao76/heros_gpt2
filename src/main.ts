@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { Exchange, TICK_MS } from './exchange';
 import { FixedClock } from './clock';
+import { DuelAudio } from './audio';
 import './style.css';
 
 const WIDTH = 1280;
@@ -29,6 +30,14 @@ type Motion = {
   contactFrame: number;
 };
 type MotionAtlas = Record<FighterName, Motion>;
+type ExtraEntry = { frame: string; atlas: string; durationMs: number };
+type ExtraTrack = { loop: boolean; timing: ExtraEntry[]; events: {kind: string; frame: number}[] };
+type ExtraMotion = {
+  atlases: Record<string, {image: string; json: string}>;
+  actors: Partial<Record<FighterName, {actions: Record<string, ExtraTrack>}>>;
+};
+const CONTACT_TICKS: Record<string, number> = {shoulder: 16, kick: 13, burst: 23, swing: 33, spin: 39, grab: 30};
+const DURATIONS: Record<string, number> = {shoulder: 29, kick: 24, burst: 42, swing: 71, spin: 106, grab: 101};
 type Figure = {
   sprite: Phaser.GameObjects.Image;
   shadow: Phaser.GameObjects.Image;
@@ -150,6 +159,8 @@ function exposeTrace(duel: Exchange) {
 class Clearing extends Phaser.Scene {
   private readonly duel = new Exchange(optionalStorage());
   private readonly hud = new Interface();
+  private readonly audio = new DuelAudio();
+  private extra?: ExtraMotion;
   private readonly simulationClock = new FixedClock();
   private readonly simulationTick = () => this.duel.tick();
   private playerFigure?: Figure;
@@ -169,6 +180,10 @@ class Clearing extends Phaser.Scene {
     this.load.image('road', `${ART}clearing.webp`);
     for (const name of FIGHTERS) this.load.atlas(name, `${ART}${name}.webp`, `${ART}${name}.json`);
     this.load.json('motion', `${ART}motion.json`);
+    this.load.once('filecomplete-json-extra', (_key: string, _type: string, data: ExtraMotion) => {
+      for (const [key, asset] of Object.entries(data.atlases)) this.load.atlas(key, `${ART}${asset.image}`, `${ART}${asset.json}`);
+    });
+    this.load.json('extra', `${ART}motion-extra.json`);
   }
 
   create() {
@@ -177,6 +192,7 @@ class Clearing extends Phaser.Scene {
       // Scale uniformly to cover; the photographed rear edge stays centered vertically.
       road.setScale(Math.max(WIDTH / road.width, HEIGHT / road.height));
     }
+    this.extra = this.cache.json.get('extra') as ExtraMotion | undefined;
     const metadata = this.cache.json.get('motion') as Partial<MotionAtlas> | undefined;
     const guan = metadata?.guan;
     const lu = metadata?.lu;
@@ -251,6 +267,8 @@ class Clearing extends Phaser.Scene {
       if (event.repeat) return;
       const previous = this.duel.mode;
       this.duel.key(event.code, true);
+      if (event.isTrusted && this.duel.mode === 'fight' && !this.duel.muted) this.audio.unlock();
+      this.audio.sync(this.duel);
       if (this.duel.mode !== previous) resetTiming();
       this.hud.render(this.duel);
     };
@@ -261,6 +279,7 @@ class Clearing extends Phaser.Scene {
     const blur = () => {
       resetTiming();
       this.duel.blur();
+      this.audio.sync(this.duel);
       this.hud.render(this.duel);
     };
     const focusStage = () => stage.focus({ preventScroll: true });
@@ -284,6 +303,35 @@ class Clearing extends Phaser.Scene {
     });
   }
 
+  private trackFrame(track: ExtraTrack, actor: Fighter, action: string) {
+    const duration = track.timing.reduce((sum, item) => sum + item.durationMs, 0);
+    if (!duration) return undefined;
+    const contact = track.events.find(event => event.kind === 'contact');
+    const side = actor === this.duel.player ? 'guan' : 'lu';
+    let elapsed = actor.frame;
+    if (action !== 'walk') {
+      elapsed = 0;
+      for (let i = this.duel.events.length - 1; i >= 0; i--) {
+        const event = this.duel.events[i];
+        if (event.kind === 'windup' && event.move === action && event.actor === side) {
+          elapsed = this.duel.ticks - event.tick; break;
+        }
+      }
+    }
+    let time = elapsed * TICK_MS;
+    if (track.loop) time %= duration;
+    else if (contact && CONTACT_TICKS[action]) {
+      const beat = track.timing.slice(0, contact.frame).reduce((sum, item) => sum + item.durationMs, 0);
+      const tick = CONTACT_TICKS[action];
+      time = elapsed <= tick ? (elapsed / tick) * beat : beat + (elapsed - tick) / (DURATIONS[action] - tick) * (duration - beat);
+    }
+    for (const item of track.timing) {
+      if (time < item.durationMs - 1e-6) return item;
+      time -= item.durationMs;
+    }
+    return track.timing.at(-1);
+  }
+
   private place(figure: Figure, actor: Fighter) {
     const { sprite, motion, shadow } = figure;
     const { pose, facing } = actor;
@@ -297,9 +345,12 @@ class Clearing extends Phaser.Scene {
     let lift = 0;
     let topple = 0;
     let frame = motion.idle;
+    let texture: string = figure.left ? 'guan' : 'lu';
+    const action = pose === 'walk' || pose === 'dash' ? 'walk' : actor.actionName;
+    const track = action ? this.extra?.actors[figure.left ? 'guan' : 'lu']?.actions[action] : undefined;
+    const extra = track && action ? this.trackFrame(track, actor, action) : undefined;
 
-    // G2 fallbacks are presentation only; the simulation supplies position, pose and contact.
-    // G4 will replace these transforms with authored clips. G1 strike and rush retain their atlas timing.
+    // Authored atlases drive whole-body motion. The simulation owns world position and timing.
     if (actor.hp === 0 || pose === 'down' || pose === 'recover') {
       const fall = actor.hp === 0 ? 1 : pose === 'down'
         ? Phaser.Math.Clamp((42 - actor.frame) / 9, 0, 1)
@@ -338,7 +389,9 @@ class Clearing extends Phaser.Scene {
       tilt = facing * (0.016 + 0.011 * Math.sin(pace));
       height -= 0.007 * (1 + Math.cos(pace));
     } else if (pose === 'idle') {
-      height -= 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7)));
+      const phaseStance = figure.left ? 0 : this.duel.phase - 1;
+      height -= 0.002 * (1 + Math.sin(this.duel.ticks * 0.09 + (figure.left ? 0 : 1.7))) + phaseStance * 0.026;
+      tilt = facing * phaseStance * 0.023;
     } else if (pose === 'dash') {
       tilt = facing * 0.23;
       height -= 0.085;
@@ -354,7 +407,11 @@ class Clearing extends Phaser.Scene {
       tilt = -facing * (0.26 + 0.48 * airborne);
     }
 
-    if (sprite.frame.name !== frame) sprite.setFrame(frame);
+    if (extra && actor.hp > 0 && this.textures.exists(extra.atlas) && this.textures.get(extra.atlas).has(extra.frame)) {
+      frame = extra.frame; texture = extra.atlas; visualFacing = facing; tilt = 0; width = height = 1;
+    }
+    if (sprite.texture.key !== texture) sprite.setTexture(texture, frame);
+    else if (sprite.frame.name !== frame) sprite.setFrame(frame);
     // Flip around the texture center, then translate it so the authored foot/body pivot stays fixed.
     // This gives identical anchors with packed/trimmed atlas frames and with either renderer.
     const center = (0.5 - motion.originX / motion.width) * sprite.width * visualFacing * scale * width;
@@ -382,6 +439,7 @@ class Clearing extends Phaser.Scene {
     this.place(this.playerFigure, this.duel.player);
     this.place(this.bossFigure, this.duel.boss);
     this.hud.render(this.duel);
+    this.audio.sync(this.duel);
   }
 }
 
