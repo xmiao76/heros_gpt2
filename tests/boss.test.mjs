@@ -1,6 +1,24 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Duel, neutral } from '../src/duel.ts'
+import { Controls, Records } from '../src/controls.ts'
+
+test('same-tick interruption does not reset the visible move streak',()=>{
+  const d=new Duel(), controls=new Controls(), records=new Records()
+  const keys=[['Enter',0,1],['KeyA',448,449],['KeyJ',450,451],['KeyD',613,641],['KeyJ',649,650]]
+  const visible=[]
+  for(let t=0;t<760;t++) {
+    for(const [key,press,release] of keys) {
+      if(t===press)controls.down(key,d,records)
+      if(t===release)controls.up(key)
+    }
+    d.step(controls.read(t))
+    if(d.tick===670)assert.equal(d.boss.action,'hit')
+    if(!d.boss.age && ['swing','rush','guard','spin','grab'].includes(d.boss.action)) visible.push([d.tick,d.boss.action])
+  }
+  assert.deepEqual(visible,[[120,'swing'],[236,'guard'],[344,'rush'],[509,'rush'],[708,'guard']])
+  assert.deepEqual(d.history,visible.map(row=>row[1]))
+})
 
 const fresh = (hp=1200) => {
   const d = new Duel()

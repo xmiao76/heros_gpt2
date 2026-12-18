@@ -198,7 +198,6 @@ export class Duel {
       if (move === 'grab' && (distance > 144 || p.protected || p.z || p.action === 'jump')) move = 'guard'
     }
     if (history.at(-1) === move && history.at(-2) === move) move = move === 'guard' ? 'swing' : 'guard'
-    history.push(move)
     b.face = facing(p.x - b.x)
     b.enter(move)
   }
@@ -325,6 +324,12 @@ export class Duel {
     this.counter()
     if (this.player.action === 'cut' && this.player.age === 13) this.cues.push('swing')
     this.resolve()
+    // A move cancelled on its selection tick never produced a warning. Only
+    // committed starts may break a run of two identical moves.
+    const { action, age } = this.boss
+    if (age === 0 && (action === 'swing' || action === 'rush' || action === 'guard' || action === 'grab' || action === 'spin')) {
+      this.history.push(action)
+    }
   }
 }
 
