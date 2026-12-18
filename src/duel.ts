@@ -65,7 +65,7 @@ export class Duel {
   private lastHorizontal = 0
   private tap = 0
   private tapTick = 0
-  private buffered = false
+  private buffered: false | 'strike' | 'burst' = false
   private rushConnected = false
   private jumpDX = 0
   private jumpDY = 0
@@ -112,7 +112,7 @@ export class Duel {
     const free = p.action === 'idle' || p.action === 'walk'
     const chord = j && k && (pressJ || pressK)
     const justAttacked = (p.action === 'strike' || p.action === 'shoulder') && p.age <= 3
-    if (chord && (free || p.action === 'dash' || justAttacked)) {
+    if ((free && this.buffered === 'burst') || (chord && (free || p.action === 'dash' || justAttacked))) {
       enter(p, 'burst')
       this.buffered = false
       this.combo = 0
@@ -121,8 +121,8 @@ export class Duel {
       p.action = 'kick'
     } else if (p.action === 'dash' && pressJ) {
       enter(p, 'shoulder')
-    } else if (p.action === 'strike' && p.age >= 20 && pressJ && this.combo > 0 && this.combo < 4) {
-      this.buffered = true
+    } else if (p.action === 'strike' && p.age >= 20 && (chord || pressJ) && this.combo > 0 && this.combo < 4) {
+      if (chord || !this.buffered) this.buffered = chord ? 'burst' : 'strike'
     } else if (free) {
       if (dx) p.face = dx > 0 ? 1 : -1
       const dash = tap && this.tap === dx && this.tick - this.tapTick <= 14
