@@ -1,0 +1,5 @@
+# Huarong Road — review record
+
+Issue #5, start 3489d4b: only requirements and attributes, no game or tests. G0 independent GPT-6.3-Astra xhigh: BLOCKED on reference scope, then PASS after owner comment 7827211506. Plan: prove two-way exchange, then controls, phase AI, full presentation, built browser matrix and manual preview handoff. No automatic deployment permitted here.
+
+Historical comparison only: evidence/candidate/chrome-1280x720/opening.png is the actual 1280×720 opening from 714224103f45ce4533f0d104f151a5cd7bd40947, not from main. Public art and production archive (including offline media processing recipes) imported from that owner-designated resource branch. No previous application, tests or verdicts imported. FFmpeg via imageio-ffmpeg and local Playwright available; no new generation or billing. See production-archive/CREDITS.md and motion.json: guan.mp4 → guan.webp action-00…14; lu.mp4 → lu.webp action-00…28. Review against fresh captures, not previous results.

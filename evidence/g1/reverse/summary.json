@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:5173/?trace&reverse",
+  "frames": "evidence\\g1\\reverse\\frames-yOI18f",
+  "errors": [],
+  "ticks": {
+    "strike": 44,
+    "hit": 64,
+    "rush": 88,
+    "end": 194
+  }
+}
