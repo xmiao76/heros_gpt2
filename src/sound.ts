@@ -36,6 +36,33 @@ export class Sound {
     if (this.bus) this.bus.gain.value = off ? 0 : 1
   }
 
+  // A plucked pentatonic figure, with closer beats and a second voice as the
+  // battle develops. Advance on game beats only: no timers survive a pause.
+  score(phase: number, tick: number) {
+    const ctx = this.context, bus = this.bus
+    if (!ctx || !bus?.gain.value || ctx.state !== 'running') return
+    const beat = [0, 32, 27, 22][phase]
+    if (tick % beat) return
+    const i = tick / beat
+    const phrase = [0, 7, 12, 14, 15, 12, 7, 5, 0, 5, 7, 12, 19, 15, 14, 7]
+    const base = 146.83 * 2 ** (phrase[i % phrase.length] / 12)
+    const now = ctx.currentTime
+    const note = (frequency: number, volume: number, length: number) => {
+      const voice = ctx.createOscillator(), env = ctx.createGain()
+      voice.type = 'triangle'
+      voice.frequency.value = frequency
+      env.gain.setValueAtTime(0, now)
+      env.gain.linearRampToValueAtTime(volume, now + .018)
+      env.gain.exponentialRampToValueAtTime(.0001, now + length)
+      voice.connect(env).connect(bus)
+      voice.start(now); voice.stop(now + length)
+    }
+    note(base, .055, 1.3)
+    note(base * 2.004, .025, .42)
+    if (i % 4 === 0 || phase > 1 && i % 2 === 0) note(73.42, .09, .8)
+    if (phase === 3) note(base / 2, .04, .7)
+  }
+
   play(cue: Cue) {
     const ctx = this.context
     if (!ctx || !this.bus || !this.bus.gain.value) return

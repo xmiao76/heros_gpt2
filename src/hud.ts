@@ -7,6 +7,10 @@ const clock = (seconds: number) => `${pad(seconds / 60)}:${pad(seconds % 60)}`
 const finishTime = (ticks: number) => `${clock(ticks / 60)}.${pad(Math.round(ticks % 60 * 100 / 60))}`
 const hits = (n: number) => `${n} ${n === 1 ? 'hit' : 'hits'}`
 const outcomes = { victory: 'Victory', defeat: 'Defeat', draw: 'Draw' }
+const alerts: Partial<Record<Duel['boss']['action'], [string, number]>> = {
+  swing: ['Broad Swing', 42], guard: ['Guard', 49], rush: ['Rolling Rush', 77],
+  grab: ['Grab', 34], throw: ['Throw', 42], spin: ['Spinning Breakaway', 53],
+}
 
 function gauge(who: 'player' | 'boss') {
   let hp = -1, max = -1
@@ -22,7 +26,7 @@ function gauge(who: 'player' | 'boss') {
 const player = gauge('player'), boss = gauge('boss')
 // Keep scalar snapshots: the duel and record objects can change in place.
 const shown = {
-  mode: '', muted: false, combo: -1, phase: -1, seconds: -1,
+  mode: '', warning: '', muted: false, combo: -1, phase: -1, seconds: -1,
   elapsed: -1, best: -1, fastest: -1, longest: -1,
 }
 
@@ -44,6 +48,12 @@ export function hud(duel: Duel, records: Records) {
   }
   player(duel.player)
   boss(duel.boss)
+  const alert = alerts[duel.boss.action]
+  const warning = mode === 'fight' && alert && duel.boss.age <= alert[1] ? alert[0] : ''
+  if (shown.warning !== warning) {
+    shown.warning = warning
+    byId('warning').textContent = warning
+  }
   if (shown.combo !== combo) {
     shown.combo = combo
     byId('combo').textContent = `Combo  ·  ${combo}`

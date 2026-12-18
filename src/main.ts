@@ -26,6 +26,11 @@ function pose(f: Fighter, player: boolean) {
     return ['guan-cut', f.action === 'cut' ? f.age : 0] as const
   }
   if (f.action === 'hit') return ['lu-hit', f.age] as const
+  if (f.action === 'idle' && duel.phase > 1) return ['lu-rush', duel.phase === 2 ? 20 : 29] as const
+  if (f.action === 'guard' && f.age < 50) return ['lu-rush', 29] as const
+  if (f.action === 'swing') return ['lu-rush', Math.max(0, 36 - Math.abs(f.age - 38))] as const
+  if (f.action === 'grab' || f.action === 'throw') return ['lu-rush', 36] as const
+  if (f.action === 'spin') return ['lu-hit', Math.min(f.age, 37)] as const
   return ['lu-rush', f.action === 'rush' ? f.age : 0] as const
 }
 
@@ -133,6 +138,7 @@ class Clearing extends Phaser.Scene {
         if (duel.mode !== 'fight') return
         duel.step(controls.read(duel.tick))
         records.update(duel)
+        sound.score(duel.phase, duel.tick)
         for (const cue of duel.cues) sound.play(cue)
       })
     }

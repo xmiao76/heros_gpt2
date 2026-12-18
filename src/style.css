@@ -54,3 +54,5 @@ dl, dd { margin:0 }
 .summary div + div { border-left:1px solid #e9bf785e }
 .summary dd { margin-top:.25cqw; font-size:1.88cqw }
 #result .prompt { margin:0 }
+.health small span { font:inherit; letter-spacing:inherit }
+#warning { float:left; color:#ffcb83; text-shadow:0 1px 3px #34170b }

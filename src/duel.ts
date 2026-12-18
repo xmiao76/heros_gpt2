@@ -1,5 +1,12 @@
 export type Face = 1 | -1
-export type Action = 'idle' | 'walk' | 'cut' | 'hit' | 'rush' | 'guard' | 'dash' | 'shoulder' | 'jump' | 'kick' | 'burst' | 'down'
+type Move = 'rush' | 'guard' | 'swing' | 'grab' | 'spin'
+const patterns: Move[][] = [
+  ['swing', 'guard', 'rush'],
+  ['swing', 'guard', 'rush', 'grab'],
+  ['spin', 'swing', 'guard', 'rush', 'grab'],
+]
+const duration: Partial<Record<Action, number>> = { swing:84, guard:76, grab:90, throw:92, rush:118, spin:126 }
+export type Action = Move | 'idle' | 'walk' | 'cut' | 'hit' | 'dash' | 'shoulder' | 'jump' | 'kick' | 'burst' | 'down' | 'throw' | 'held' | 'thrown'
 export type Mode = 'opening' | 'fight' | 'paused' | 'victory' | 'defeat' | 'draw'
 export interface Input {
   x: number; y: number; strike: boolean; jump: boolean; burst: boolean; dash: Face | 0; shoulder?: boolean
@@ -67,7 +74,7 @@ export class Fighter {
 
 interface Attack {
   start: number; end: number; reach: number; height: number; damage: number
-  allSides?: boolean; knockdown?: boolean
+  allSides?: boolean; knockdown?: boolean; depth?: number
 }
 const attacks: Partial<Record<Action, Attack>> = {
   cut:      { start: 17, end: 17, reach: 361, height: 80, damage: 12 },
@@ -75,6 +82,8 @@ const attacks: Partial<Record<Action, Attack>> = {
   kick:     { start: 6, end: 16, reach: 170, height: 105, damage: 16 },
   burst:    { start: 14, end: 22, reach: 285, height: 82, damage: 30, allSides: true, knockdown: true },
   rush:     { start: 39, end: 77, reach: 207, height: 54, damage: 12, knockdown: true },
+  swing:    { start: 38, end: 42, reach: 300, height: 78, damage: 10 },
+  spin:     { start: 40, end: 53, reach: 285, height: 100, damage: 15, depth: 68, allSides: true, knockdown: true },
 }
 
 // Sample both fronts before applying either reaction. Ground-lane separation
@@ -84,7 +93,7 @@ function contact(a: Fighter, target: Fighter) {
   if (!w || a.age < w.start || a.age > w.end || a.connected || target.protected) return
   const gap = (target.x - a.x) * a.face
   if ((!w.allSides && gap < 0) || Math.abs(gap) > w.reach) return
-  if (Math.abs(a.y - target.y) >= 46 || Math.abs(a.z - target.z) > w.height) return
+  if (Math.abs(a.y - target.y) >= (w.depth ?? 46) || Math.abs(a.z - target.z) > w.height) return
   return w
 }
 
@@ -98,6 +107,12 @@ export class Duel {
   phase = 1
   queued = false
   cues: Cue[] = []
+  history: Move[] = []
+  transitions: number[] = []
+  private turn = 0
+  private landingX = 0
+  private releaseX = 0
+  private releaseY = 0
 
   restart() {
     Object.assign(this, new Duel())
@@ -171,19 +186,94 @@ export class Duel {
     if (p.action === 'shoulder' && p.age < 17) p.move(p.face * 8, 0)
   }
 
+  private choose(counter: boolean) {
+    const { player: p, boss: b, history } = this
+    const distance = Math.abs(p.x - b.x)
+    const moves = patterns[this.phase - 1]
+    let move: Move
+    if (counter) {
+      move = this.phase === 3 && distance <= 260 && Math.abs(b.y - p.y) < 18 ? 'spin' : 'rush'
+    } else {
+      move = moves[this.turn++ % moves.length]
+      if (move === 'grab' && (distance > 144 || p.protected || p.z || p.action === 'jump')) move = 'guard'
+    }
+    if (history.at(-1) === move && history.at(-2) === move) move = move === 'guard' ? 'swing' : 'guard'
+    history.push(move)
+    b.face = facing(p.x - b.x)
+    b.enter(move)
+  }
+
+  private grapple() {
+    const { player: p, boss: b } = this
+    const gap = (p.x - b.x) * b.face
+    if (gap < 0 || gap > 144 || Math.abs(p.y - b.y) >= 46 || p.z || p.protected ||
+        p.action === 'jump' || p.action === 'kick') return
+    this.breakChain()
+    p.enter('held')
+    b.enter('throw')
+    this.releaseX = p.x
+    this.releaseY = p.y
+    // Throw over the shoulder unless it would put the landing outside the arena.
+    const side = b.x - b.face * 230
+    this.landingX = side < 200 || side > 1080 ? b.x + b.face * 230 : side
+    this.cues.push('block')
+  }
+
+  private throwPlayer() {
+    const { player: p, boss: b } = this
+    if (b.age > 42) return
+    if (b.age === 18) {
+      p.enter('thrown')
+      this.cues.push('swing')
+    }
+    const lift = Math.min(1, b.age / 18)
+    const flight = Math.max(0, b.age - 18) / 24
+    const hand = clamp(b.x + b.face * 68, 200, 1080)
+    p.x = this.releaseX + (hand - this.releaseX) * lift + (this.landingX - hand) * flight
+    p.y = this.releaseY + (b.y - this.releaseY) * lift
+    p.z = 60 * lift * (1 - flight) + 220 * flight * (1 - flight)
+    if (b.age === 42) {
+      p.enter('down')
+      p.hp = Math.max(0, p.hp - 16)
+      this.cues.push('land', 'hit')
+    }
+  }
+
   private counter() {
     const { player: p, boss: b } = this
-    if (b.action === 'hit' && b.age >= 38) b.enter('rush')
+    if (b.action === 'down') return
+    if (b.action === 'hit') {
+      if (b.age >= 38) this.choose(true)
+      return
+    }
+    if (b.action === 'idle' || b.action === 'walk') {
+      const dx = p.x - b.x, dy = p.y - b.y
+      b.face = facing(dx)
+      if (b.action === 'idle' && b.age < (this.phase === 3 ? 14 : this.tick < 56 ? 56 : 32)) return
+      // Periodically close the extra step for a grab instead of staying at tip range.
+      const moves = patterns[this.phase - 1]
+      const range = moves[this.turn % moves.length] === 'grab' ? 130 : 250
+      if (Math.abs(dx) <= range && Math.abs(dy) < 18) {
+        this.choose(false)
+      } else {
+        if (b.action === 'idle') b.enter('walk')
+        const speed = 2.2 + this.phase * .32
+        b.move(b.face * clamp(Math.abs(dx) - range, 0, speed), clamp(dy, -2, 2))
+        if (b.age % 24 === 0) this.cues.push('step')
+      }
+      return
+    }
     if (b.action === 'rush') {
       b.move(b.face * (rushTravel[b.age] ?? 0), 0)
       if (b.age === 25) this.cues.push('rush')
-      if (b.age >= 118) {
-        b.enter('idle')
-        b.face = facing(p.x - b.x)
-      }
-    } else if (b.action === 'idle') {
+    }
+    if (b.action === 'grab' && b.age === 34) this.grapple()
+    if (b.action === 'throw') this.throwPlayer()
+    if (b.action === 'swing' && b.age === 31) this.cues.push('swing')
+    if (b.action === 'spin' && b.age === 30) this.cues.push('burst')
+    if (b.age >= (duration[b.action] ?? Infinity)) {
+      b.enter('idle')
       b.face = facing(p.x - b.x)
-      if (b.age === 155) b.enter('rush')
     }
   }
 
@@ -193,7 +283,7 @@ export class Duel {
     const incoming = contact(b, p)
     if (outgoing) {
       p.connected = true
-      if (b.action === 'guard') {
+      if (b.action === 'guard' && b.age < 50) {
         this.breakChain()
         this.cues.push('block')
       } else {
@@ -216,6 +306,13 @@ export class Duel {
       this.cues.push('hit')
     }
     if (!p.hp || !b.hp) this.mode = p.hp ? 'victory' : b.hp ? 'defeat' : 'draw'
+    else {
+      const phase = b.hp * 10 <= b.max * 3 ? 3 : b.hp * 10 <= b.max * 6 ? 2 : 1
+      while (this.phase < phase) {
+        this.transitions.push(this.tick)
+        this.phase++
+      }
+    }
   }
 
   step(input: Input = neutral) {
