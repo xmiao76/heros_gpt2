@@ -1,0 +1,741 @@
+{
+  "markers": [
+    {
+      "action": "hit",
+      "tick": 62,
+      "ms": 1825
+    },
+    {
+      "action": "rush",
+      "tick": 86,
+      "ms": 2221
+    },
+    {
+      "action": "swing",
+      "tick": 162,
+      "ms": 3481
+    },
+    {
+      "action": "down",
+      "tick": 176,
+      "ms": 3715
+    },
+    {
+      "action": "guard",
+      "tick": 535,
+      "ms": 9699
+    },
+    {
+      "action": "grab",
+      "tick": 3397,
+      "ms": 57400
+    },
+    {
+      "action": "spin",
+      "tick": 6085,
+      "ms": 102204
+    }
+  ],
+  "index": [
+    {
+      "file": "000000ms.jpg",
+      "tick": 0
+    },
+    {
+      "file": "001533ms.jpg",
+      "tick": 44,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "001633ms.jpg",
+      "tick": 50,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "001733ms.jpg",
+      "tick": 56,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "001833ms.jpg",
+      "tick": 62,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "001933ms.jpg",
+      "tick": 69,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002033ms.jpg",
+      "tick": 74,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002133ms.jpg",
+      "tick": 81,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002233ms.jpg",
+      "tick": 86,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "002333ms.jpg",
+      "tick": 93,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "002433ms.jpg",
+      "tick": 98,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "002533ms.jpg",
+      "tick": 104,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002633ms.jpg",
+      "tick": 110,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002733ms.jpg",
+      "tick": 116,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002833ms.jpg",
+      "tick": 122,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "002933ms.jpg",
+      "tick": 128,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "003033ms.jpg",
+      "tick": 135,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "003133ms.jpg",
+      "tick": 140,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003167ms.jpg",
+      "tick": 142,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003233ms.jpg",
+      "tick": 147,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003267ms.jpg",
+      "tick": 149,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003333ms.jpg",
+      "tick": 152,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003367ms.jpg",
+      "tick": 154,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003400ms.jpg",
+      "tick": 156,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003433ms.jpg",
+      "tick": 158,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003467ms.jpg",
+      "tick": 161,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "003500ms.jpg",
+      "tick": 163,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003533ms.jpg",
+      "tick": 164,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003567ms.jpg",
+      "tick": 166,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003600ms.jpg",
+      "tick": 168,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003667ms.jpg",
+      "tick": 172,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003700ms.jpg",
+      "tick": 175,
+      "boss": "swing",
+      "player": "strike"
+    },
+    {
+      "file": "003767ms.jpg",
+      "tick": 178,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "003800ms.jpg",
+      "tick": 180,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "003867ms.jpg",
+      "tick": 184,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "003900ms.jpg",
+      "tick": 187,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "003967ms.jpg",
+      "tick": 191,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "004000ms.jpg",
+      "tick": 192,
+      "boss": "down",
+      "player": "strike"
+    },
+    {
+      "file": "004067ms.jpg",
+      "tick": 196,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004100ms.jpg",
+      "tick": 198,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004167ms.jpg",
+      "tick": 203,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004200ms.jpg",
+      "tick": 204,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004267ms.jpg",
+      "tick": 208,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004300ms.jpg",
+      "tick": 210,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004367ms.jpg",
+      "tick": 215,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004400ms.jpg",
+      "tick": 217,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004467ms.jpg",
+      "tick": 220,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004500ms.jpg",
+      "tick": 222,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004567ms.jpg",
+      "tick": 227,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004600ms.jpg",
+      "tick": 229,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004667ms.jpg",
+      "tick": 232,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004700ms.jpg",
+      "tick": 234,
+      "boss": "down",
+      "player": "idle"
+    },
+    {
+      "file": "004767ms.jpg",
+      "tick": 238,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "004800ms.jpg",
+      "tick": 241,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "004900ms.jpg",
+      "tick": 246,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "005000ms.jpg",
+      "tick": 252,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "009400ms.jpg",
+      "tick": 516,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "009500ms.jpg",
+      "tick": 523,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "009600ms.jpg",
+      "tick": 528,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "009700ms.jpg",
+      "tick": 535,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "009800ms.jpg",
+      "tick": 540,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "009900ms.jpg",
+      "tick": 547,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010000ms.jpg",
+      "tick": 552,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010100ms.jpg",
+      "tick": 558,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010200ms.jpg",
+      "tick": 564,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010300ms.jpg",
+      "tick": 570,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010400ms.jpg",
+      "tick": 576,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010500ms.jpg",
+      "tick": 582,
+      "boss": "guard",
+      "player": "idle"
+    },
+    {
+      "file": "010600ms.jpg",
+      "tick": 589,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "010700ms.jpg",
+      "tick": 594,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "010800ms.jpg",
+      "tick": 601,
+      "boss": "idle",
+      "player": "strike"
+    },
+    {
+      "file": "010900ms.jpg",
+      "tick": 606,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "011000ms.jpg",
+      "tick": 613,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "057100ms.jpg",
+      "tick": 3378,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "057200ms.jpg",
+      "tick": 3384,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "057300ms.jpg",
+      "tick": 3390,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "057400ms.jpg",
+      "tick": 3397,
+      "boss": "grab",
+      "player": "idle"
+    },
+    {
+      "file": "057500ms.jpg",
+      "tick": 3402,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "057600ms.jpg",
+      "tick": 3409,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "057700ms.jpg",
+      "tick": 3414,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "057800ms.jpg",
+      "tick": 3421,
+      "boss": "grab",
+      "player": "idle"
+    },
+    {
+      "file": "057900ms.jpg",
+      "tick": 3426,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "058000ms.jpg",
+      "tick": 3432,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "058100ms.jpg",
+      "tick": 3438,
+      "boss": "grab",
+      "player": "walk"
+    },
+    {
+      "file": "058200ms.jpg",
+      "tick": 3444,
+      "boss": "grab",
+      "player": "strike"
+    },
+    {
+      "file": "058300ms.jpg",
+      "tick": 3451,
+      "boss": "grab",
+      "player": "strike"
+    },
+    {
+      "file": "058400ms.jpg",
+      "tick": 3456,
+      "boss": "grab",
+      "player": "strike"
+    },
+    {
+      "file": "058500ms.jpg",
+      "tick": 3463,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "058600ms.jpg",
+      "tick": 3468,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "058700ms.jpg",
+      "tick": 3475,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "101900ms.jpg",
+      "tick": 6067,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "102000ms.jpg",
+      "tick": 6072,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "102100ms.jpg",
+      "tick": 6079,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "102200ms.jpg",
+      "tick": 6084,
+      "boss": "idle",
+      "player": "idle"
+    },
+    {
+      "file": "102300ms.jpg",
+      "tick": 6090,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "102400ms.jpg",
+      "tick": 6096,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "102500ms.jpg",
+      "tick": 6102,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "102600ms.jpg",
+      "tick": 6109,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "102700ms.jpg",
+      "tick": 6114,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "102800ms.jpg",
+      "tick": 6121,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "102900ms.jpg",
+      "tick": 6126,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "103000ms.jpg",
+      "tick": 6133,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "103100ms.jpg",
+      "tick": 6138,
+      "boss": "spin",
+      "player": "idle"
+    },
+    {
+      "file": "103200ms.jpg",
+      "tick": 6144,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "103300ms.jpg",
+      "tick": 6150,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "103400ms.jpg",
+      "tick": 6156,
+      "boss": "spin",
+      "player": "walk"
+    },
+    {
+      "file": "103500ms.jpg",
+      "tick": 6163,
+      "boss": "spin",
+      "player": "strike"
+    },
+    {
+      "file": "103600ms.jpg",
+      "tick": 6168,
+      "boss": "spin",
+      "player": "strike"
+    },
+    {
+      "file": "103700ms.jpg",
+      "tick": 6175,
+      "boss": "spin",
+      "player": "strike"
+    },
+    {
+      "file": "103800ms.jpg",
+      "tick": 6180,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "103900ms.jpg",
+      "tick": 6187,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "104000ms.jpg",
+      "tick": 6192,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "104100ms.jpg",
+      "tick": 6198,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "104200ms.jpg",
+      "tick": 6204,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "104300ms.jpg",
+      "tick": 6210,
+      "boss": "rush",
+      "player": "strike"
+    },
+    {
+      "file": "104400ms.jpg",
+      "tick": 6217,
+      "boss": "hit",
+      "player": "strike"
+    },
+    {
+      "file": "122133ms.jpg",
+      "tick": 7165,
+      "boss": "down",
+      "player": "strike"
+    }
+  ]
+}

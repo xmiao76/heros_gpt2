@@ -78,8 +78,24 @@ class Actor {
     this.dust = [0, 1, 2, 3].map(() => scene.add.image(0, 0, 'dust'))
   }
 
-  draw(f: Fighter, phase = 1) {
-    const { x, y, face, age, action } = f
+  draw(f: Fighter, opponent: Fighter, phase: number, ending: number) {
+    const { x, y } = f
+    let { age, action, face, z } = f
+    const won = ending > 0 && f.hp > 0
+    if (ending > 0) {
+      // The clock stops on the contact frame. Only the visual follow-through continues.
+      if (!won) {
+        age = Math.min(30, (action === 'down' ? age : 0) + ending)
+        action = 'down'
+        z = 0
+      } else {
+        age += ending
+        z = Math.max(0, z - ending * 4)
+      }
+    }
+    if ((action === 'burst' || action === 'spin') && opponent.x !== x) {
+      face = opponent.x > x ? 1 : -1
+    }
     const m = this.motion
     let atlas: string = this.key
     let frame = m.idle
@@ -89,7 +105,20 @@ class Actor {
     let tilt = 0
     let fall = 0
     let compress = 0
-    if (action === 'walk' || action === 'dash') {
+    if (won && ending >= 28) {
+      // Settle the blade high over the fallen rival, then breathe in the final stance.
+      const lift = Math.min(1, (ending - 28) / 18)
+      if (this.key === 'lu') {
+        atlas = 'lu-extra-spin'
+        frame = this.clips.spin.frames[Math.round(26 - lift * 8)]
+        feet = [-32, 60]
+      } else {
+        atlas = 'guan-extra-burst'
+        frame = this.clips.burst.frames[Math.round(19 - lift * 4)]
+        feet = [-44, 80]
+      }
+      compress = -0.005 * Math.sin(ending / 18)
+    } else if (action === 'walk' || action === 'dash') {
       // Enter the stride on its widest stance, not mid-leg-crossing.
       const walk = this.clips.walk
       const stride = action === 'dash' ? age * 3 : age
@@ -167,12 +196,27 @@ class Actor {
       if (phase === 3) feet = [-64, 101]
     }
     const attacking = ['strike', 'rush', 'kick', 'burst', 'shoulder', 'grab', 'swing', 'spin'].includes(action)
+    // Carry the hips forward with the final sweep, returning the weight to the heels.
+    const extension = action === 'swing' ? 16 * Math.max(0, 1 - Math.abs(age - 38) / 10)
+      : action === 'spin' ? 25 * Math.max(0, 1 - Math.abs(age - 53) / 12)
+      : action === 'rush' ? 13 * Math.max(0, 1 - Math.abs(age - 47) / 10) : 0
+    const root = x + face * extension
+    if (fall > 0) {
+      // Let the legs fold together and foreshorten against the floor instead of
+      // rotating the broad planted guard (which leaves one boot high in the air).
+      atlas = `${this.key}-extra-walk`
+      const tuck = Math.min(1, fall * 3)
+      frame = this.clips.walk.frames[this.key === 'guan' ? Math.round(4 * tuck) : 7 + Math.round(4 * tuck)]
+    }
+    const halfLength = this.key === 'guan' ? 116 : 146
+    const fallenX = Math.max(halfLength, Math.min(1280 - halfLength, x)) + face * halfLength
     this.body.setTexture(atlas, frame).setDisplayOrigin(m.originX, m.originY)
-      .setPosition(x + face * 110 * fall, y - f.z - 52 * fall)
-      .setScale(face * m.displayScale, m.displayScale * (1 + breath - compress - 0.025 * recoil))
-      .setRotation(face * (tilt - 0.095 * recoil)).setDepth(y + (attacking ? 0.5 : 0))
-    this.shade.setPosition(x + 10, y - 3).setAlpha(0.68 - Math.min(0.3, f.z / 300))
-    this.boots.forEach((boot, i) => boot.setVisible(!f.z && !fall).setPosition(x + face * feet[i], y - 1))
+      .setPosition(root + (fallenX - root) * fall, y - z - 17 * fall - 25 * Math.sin(Math.PI * fall))
+      .setScale(face * m.displayScale * (1 - 0.29 * fall), m.displayScale * (1 + breath - compress - 0.025 * recoil))
+      .setRotation(face * (tilt - 0.095 * recoil)).setDepth(y + (attacking ? 0.5 : 0) - fall)
+    this.shade.setPosition(root + 10, y - 3).setAlpha(0.68 - Math.min(0.3, z / 300) + fall * 0.18)
+      .setDisplaySize(325 + 55 * fall, 55 + 31 * fall)
+    this.boots.forEach((boot, i) => boot.setVisible(!z && !fall).setPosition(root + face * feet[i], y - 1))
     this.dust.forEach((cloud, i) => {
       const t = puff - i * 0.055
       cloud.setVisible(t > 0 && t < 1)
@@ -195,8 +239,14 @@ export class Actors {
     this.boss = new Actor(scene, 'lu')
   }
 
+  private endTime?: number
+
   draw(game: Duel) {
-    this.player.draw(game.player)
-    this.boss.draw(game.boss, game.phase)
+    const now = performance.now()
+    if (!game.result) this.endTime = undefined
+    else this.endTime ??= now
+    const ending = this.endTime === undefined ? 0 : Math.floor((now - this.endTime) * 60 / 1000)
+    this.player.draw(game.player, game.boss, 1, ending)
+    this.boss.draw(game.boss, game.player, game.phase, ending)
   }
 }

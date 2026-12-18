@@ -1,3 +1,5 @@
+﻿import { Score } from "./audio";
+let audio: Score | undefined;
 import Phaser from "phaser";
 import { Actors, preload } from "./actors";
 import { Duel, BOSS_HP } from "./duel";
@@ -32,12 +34,15 @@ function time(t: number) {
   return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}.${Math.floor((t % 60) / 6)}`;
 }
 function hud() {
-  for (const [index, hp] of [duel.player.hp, 100 * duel.boss.hp / BOSS_HP].entries()) {
+  for (const [index, hp] of [
+    duel.player.hp,
+    (100 * duel.boss.hp) / BOSS_HP,
+  ].entries()) {
     document.querySelectorAll("small")[index].textContent = Math.ceil(hp) + "%";
     document.querySelectorAll("i")[index].style.width = hp + "%";
   }
   document.querySelector("#score")!.textContent =
-    `${time(duel.tick)} · Combo ${duel.combo} · Phase ${'I'.repeat(duel.phase)}`;
+    `${time(duel.tick)} · Combo ${duel.combo} · Phase ${"I".repeat(duel.phase)}`;
   document.querySelector("#sound")!.textContent = records.muted
     ? "Muted"
     : "Sound";
@@ -46,6 +51,9 @@ function hud() {
 }
 function setMode(next: typeof mode) {
   mode = next;
+  if (next === "play" && !audio && window.AudioContext)
+    audio = new Score(params.has("trace"));
+  audio?.enable(!records.muted && next !== "pause");
   keys.clear();
   taps.clear();
   clock.reset();
@@ -66,6 +74,7 @@ function key(e: KeyboardEvent) {
   const code = e.code;
   if (code === "KeyM") {
     records.muted = !records.muted;
+    audio?.enable(!records.muted && mode !== "pause");
     save();
     hud();
     return;
@@ -91,7 +100,18 @@ function key(e: KeyboardEvent) {
 }
 function step() {
   if (mode !== "play") return;
-  duel.step(taps.size ? new Set([...keys, ...taps]) : keys);
+  const { hp, z } = duel.player,
+    bossHP = duel.boss.hp,
+    phase = duel.phase;
+  const pilot = (window as Window & { pilot?: (d: Duel) => string[] }).pilot;
+  duel.step(
+    params.has("pilot") && pilot
+      ? new Set(pilot(duel))
+      : taps.size
+        ? new Set([...keys, ...taps])
+        : keys,
+  );
+  audio?.play(duel, hp, bossHP, z, phase);
   taps.clear();
   if (params.has("trace"))
     trace.push(
@@ -140,6 +160,7 @@ new Phaser.Game({
       };
     },
     update(_: number, dt: number) {
+      if (mode === "end") actors.draw(duel);
       if (mode !== "play") return;
       clock.advance(dt, step);
       actors.draw(duel);

@@ -1,0 +1,19 @@
+{
+  "url": "http://localhost:5173/?trace&pilot",
+  "result": "Victory",
+  "method": "Uninterrupted 1280x720 browser play at wall speed, scripted pilot profile 0. CDP video + live WebAudio bus. Timeline [tick, ms] sampled via requestAnimationFrame; approximate, not exact displayed frame IDs.",
+  "fps": 30,
+  "frames": 6759,
+  "encodedFrames": 3665,
+  "screenSeconds": 122.16666666666667,
+  "audioOffsetSeconds": 0.80739599609375,
+  "elapsedTicks": 7165,
+  "seconds": 119.41666666666667,
+  "bytes": 23239435,
+  "peaks": {
+    "before": 0.07536066323518753,
+    "muted": 0,
+    "after": 0.37208235263824463
+  },
+  "errors": []
+}
