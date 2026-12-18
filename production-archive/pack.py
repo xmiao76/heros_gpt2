@@ -52,6 +52,11 @@ def cut(i, raw):
 
 def rush(i, raw):
     out = Image.new('RGBA', (880,720))
+    if i == 50:
+        # Close the slit at the original camera boundary before tapering it.
+        raw.paste(raw.crop((678,278,700,318)), (698,278))
+    if i == 48:
+        raw.paste(raw.crop((638,306,677,342)), (681,306))
     out.paste(raw, (58,0))
     # Continue the last folds of the cape to a point where it left the plate.
     if i >= 44:

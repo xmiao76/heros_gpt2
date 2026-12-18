@@ -1,6 +1,6 @@
 # Huarong Road · exchange studies
 
-**Pre-production, not a playable build.** The opening, cut, stagger and counter-rush still need to be tested together in both directions in the game before producing more actions. The [costume test](costume-test.jpg) is a 1280 × 720 lighting and scale composite using the masters, **not** a screenshot from a running game.
+**Production sources, not runtime dependencies.** See the [uncut game capture](../verification/g1/exchange.webm) for the opening, cut, stagger and counter-rush in both directions. The [costume test](costume-test.jpg) is a 1280 × 720 lighting and scale composite using the masters, **not** a screenshot from a running game.
 
 ## Authorship and sources
 
@@ -10,10 +10,10 @@ The first native video request was rejected before generation. Muse Video then p
 
 | Source | Muse task | Sampling sheet | Atlas and timing | Selected poses / proposed ticks |
 | --- | --- | --- | --- | --- |
-| [Guan Yu approach](clips/guan-step.mp4) | `muse-mxsro391-z5nlfw` | [walk](sheets/guan-step.jpg) | [WebP](../public/art/guan-step.webp) · [JSON](../public/art/guan-step.json) | 22 / 66 |
+| [Guan Yu approach](clips/guan-step.mp4) | `muse-mxsro391-z5nlfw` | [walk](sheets/guan-step.jpg) | [WebP](../public/art/guan-step.webp) · [JSON](../public/art/guan-step.json) | 23 / 46 |
 | [Guan Yu strike](clips/guan-cut.mp4) | `muse-mxsrj49w-23ca7c` | [strike](sheets/guan-cut.jpg) | [WebP](../public/art/guan-cut.webp) · [JSON](../public/art/guan-cut.json) | 27 / 36 |
 | [Lü Bu reaction](clips/lu-hit.mp4) | `muse-mxsrq3pw-hcuhoh` | [recoil](sheets/lu-hit.jpg) | [WebP](../public/art/lu-hit.webp) · [JSON](../public/art/lu-hit.json) | 24 / 38 |
-| [Lü Bu rush](clips/lu-rush.mp4) | `muse-mxsrm47w-ju0s7y` | [rush](sheets/lu-rush.jpg) | [WebP](../public/art/lu-rush.webp) · [JSON](../public/art/lu-rush.json) | 41 / 118 |
+| [Lü Bu rush](clips/lu-rush.mp4) | `muse-mxsrm47w-ju0s7y` | [rush](sheets/lu-rush.jpg) | [WebP](../public/art/lu-rush.webp) · [JSON](../public/art/lu-rush.json) | 31 / 118 |
 
 ## Reproduction without media services
 
@@ -38,4 +38,4 @@ The original strike drives the blade beyond the right edge. `pack.py` extends th
 
 - G0: an independent GPT-6.3-Astra reviewer at `xhigh` passed the baseline and scope plan for `3489d4ba798129f459a6bd7bb145c0059331f6b2`. The only tracked files there were `.gitattributes` and `requirements.md`. Serving that exact tree at `/` gave a directory index: [1280 × 720](../verification/before-1280.png) · [1920 × 1080](../verification/before-1920.png). No runnable game existed.
 - A separate extraction from the originals reproduced all 16 derived files byte for byte: two conditioning plates, one composite, four inspection sheets, the clearing and four atlas/JSON pairs. All 114 selected frames had valid source ordinals, in-bounds rectangles with both transparent and opaque pixels, positive contiguous holds and in-range event markers.
-- **G1 is incomplete.** No gameplay, passing game build, browser interaction, measured collision, normal-speed gameplay review, or deployment is represented by this material. Do not treat these media checks as a gate pass.
+- For the revised pilot, `pack.py` matches the walk weapon span to the cut, omits redundant rush strides, and patches the missing cloak seam on source frames 48/50. The table above reflects the current selection. The original 114-pose check refers to `eb8f590` only. See [frame timings](../verification/g1/trace.csv) and [visible contacts](../verification/g1/contact.jpg) from the game.

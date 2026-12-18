@@ -88,6 +88,22 @@ class Clearing extends Phaser.Scene {
     for (let i = 0; i < 2; i++) {
       this.actors.push({ image: this.add.image(0, 0, 'guan-cut', '0'), shadow: this.add.image(0, 0, 'shadow').setDepth(1) })
     }
+    // Lay out and paint the HUD (including fallback glyphs) before the clock
+    // starts. On a cold browser the first font lookup can be very slow.
+    const overlay = byId('hud')
+    overlay.style.opacity = '0.01'
+    overlay.hidden = false
+    hud()
+    overlay.getBoundingClientRect()
+    document.fonts.ready.then(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        overlay.style.opacity = ''
+        this.listen()
+      }))
+    })
+  }
+
+  listen() {
     window.addEventListener('keydown', e => {
       if (e.repeat) return
       keys.add(e.code)
@@ -123,8 +139,12 @@ class Clearing extends Phaser.Scene {
   }
 }
 
+// Keep sprite sheets on the same CPU path as the render target; otherwise
+// the first draw of a new move can force an atlas-sized GPU transfer.
+const surface = document.createElement('canvas')
+const context = surface.getContext('2d', { willReadFrequently: true })!
 new Phaser.Game({
-  parent: 'stage', type: Phaser.CANVAS, width: 1280, height: 720,
+  parent: 'stage', type: Phaser.CANVAS, width: 1280, height: 720, canvas: surface, context,
   scene: Clearing, audio: { noAudio: true }, banner: false,
   backgroundColor: '#241d13', fps: { smoothStep: false },
 })
