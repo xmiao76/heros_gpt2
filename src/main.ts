@@ -1,5 +1,8 @@
 import Phaser from 'phaser'
 import { Clock, Duel, Fighter } from './duel.ts'
+import { Controls, Records } from './controls.ts'
+import { Sound } from './sound.ts'
+import { hud } from './hud.ts'
 import './style.css'
 
 const clips = ['guan-step', 'guan-cut', 'lu-hit', 'lu-rush']
@@ -10,35 +13,16 @@ interface Frame {
 interface Clip { resolution: number; frames: Frame[]; duration: number }
 const byId = (id: string) => document.getElementById(id)!
 const duel = new Duel()
-const keys = new Set<string>()
-let strike = false
-
-function readInput() {
-  const held = (...codes: string[]) => Number(codes.some(code => keys.has(code)))
-  const input = {
-    x: held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft'),
-    y: held('KeyS', 'ArrowDown') - held('KeyW', 'ArrowUp'), strike,
-  }
-  strike = false
-  return input
-}
-
-function hud() {
-  byId('opening').hidden = duel.mode !== 'opening'
-  for (const who of ['player', 'boss'] as const) {
-    const f = duel[who]
-    byId(`${who}-hp`).textContent = `${f.hp} / ${f.max}`
-    byId(`${who}-bar`).style.transform = `scaleX(${f.hp / f.max})`
-  }
-  byId('combo').textContent = `Combo  ·  ${duel.combo}`
-  byId('phase').textContent = `60%  /  30%    ·    Phase ${['I', 'II', 'III'][duel.phase - 1]}`
-  const pad = (n: number) => String(Math.floor(n)).padStart(2, '0')
-  byId('time').textContent = `${pad(duel.tick / 3600)}:${pad(duel.tick / 60 % 60)}`
-}
+const controls = new Controls()
+const records = new Records()
+const sound = new Sound()
 
 function pose(f: Fighter, player: boolean) {
   if (player) {
     if (f.action === 'walk' || f.settling) return ['guan-step', f.strideTick] as const
+    if (f.action === 'dash' || f.action === 'shoulder') return ['guan-step', f.age * 2 % 46] as const
+    if (f.action === 'kick') return ['guan-step', 32] as const
+    if (f.action === 'burst') return ['guan-cut', f.age] as const
     return ['guan-cut', f.action === 'cut' ? f.age : 0] as const
   }
   if (f.action === 'hit') return ['lu-hit', f.age] as const
@@ -48,7 +32,7 @@ function pose(f: Fighter, player: boolean) {
 class Clearing extends Phaser.Scene {
   clock = new Clock()
   actors: { image: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Image }[] = []
-  lastHud = ''
+  startedAt = 0
 
   preload() {
     this.load.image('road', 'art/road.webp')
@@ -93,7 +77,7 @@ class Clearing extends Phaser.Scene {
     const overlay = byId('hud')
     overlay.style.opacity = '0.01'
     overlay.hidden = false
-    hud()
+    hud(duel, records)
     overlay.getBoundingClientRect()
     document.fonts.ready.then(() => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -104,15 +88,25 @@ class Clearing extends Phaser.Scene {
   }
 
   listen() {
+    const sync = () => {
+      sound.silence(records.muted || duel.mode === 'paused')
+      hud(duel, records)
+    }
     window.addEventListener('keydown', e => {
-      if (e.repeat) return
-      keys.add(e.code)
-      if (e.code === 'Enter') duel.mode = 'fight'
-      if (e.code === 'KeyJ') strike = true
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.hidden) return
+      const prior = duel.mode
+      controls.down(e.code, duel, records)
+      if (duel.mode === 'fight' && prior !== 'fight') {
+        this.clock.reset()
+        this.startedAt = performance.now()
+      }
+      if (!records.muted) sound.enable()
+      sync()
     })
-    window.addEventListener('keyup', e => keys.delete(e.code))
-    window.addEventListener('blur', () => { keys.clear(); strike = false })
-    byId('hud').hidden = false
+    window.addEventListener('keyup', e => controls.up(e.code))
+    const blur = () => { controls.blur(duel); sync() }
+    window.addEventListener('blur', blur)
+    document.addEventListener('visibilitychange', () => { if (document.hidden) blur() })
     if (import.meta.env.DEV) Object.assign(window, { duel })
   }
 
@@ -123,7 +117,7 @@ class Clearing extends Phaser.Scene {
     const index = clip.frames.findLastIndex(frame => frame.at <= tick)
     const frame = clip.frames[index]
     const dir = f.face * (i ? -1 : 1)
-    const breathing = f.action === 'idle' ? 0.009 * Math.sin(this.time.now * .003 + i * 2) : 0
+    const breathing = f.action === 'idle' ? 0.009 * Math.sin(duel.tick * .05 + i * 2) : 0
     const scale = 1 / clip.resolution
     image.setTexture(name, String(index)).setOrigin(frame.px / frame.w, frame.py / frame.h)
       .setScale(dir * scale, (1 + breathing) * scale).setPosition(f.x, f.y - f.z).setDepth(f.y + (f.action === 'cut' ? 1 : 0))
@@ -131,11 +125,19 @@ class Clearing extends Phaser.Scene {
   }
 
   update(_time: number, delta: number) {
-    this.clock.advance(delta, () => duel.step(readInput()))
+    if (duel.mode === 'fight') {
+      const dt = this.startedAt ? Math.min(delta, performance.now() - this.startedAt) : delta
+      this.startedAt = 0
+      this.clock.advance(dt, () => {
+        if (duel.mode !== 'fight') return
+        duel.step(controls.read(duel.tick))
+        records.update(duel)
+        for (const cue of duel.cues) sound.play(cue)
+      })
+    }
     this.display(duel.player, 0)
     this.display(duel.boss, 1)
-    const key = `${duel.mode}:${duel.player.hp}:${duel.boss.hp}:${duel.combo}:${Math.floor(duel.tick / 60)}`
-    if (key !== this.lastHud) { hud(); this.lastHud = key }
+    hud(duel, records)
   }
 }
 

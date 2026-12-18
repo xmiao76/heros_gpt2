@@ -1,0 +1,71 @@
+{
+  "browser": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "log": [
+    {
+      "name": "opening",
+      "tick": 0,
+      "mode": "opening",
+      "playerHP": 100,
+      "bossHP": 1200,
+      "bestCombo": 0
+    },
+    {
+      "name": "pause",
+      "tick": 5,
+      "mode": "paused",
+      "playerHP": 100,
+      "bossHP": 1200,
+      "bestCombo": 0
+    },
+    {
+      "name": "chain",
+      "tick": 177,
+      "mode": "fight",
+      "playerHP": 100,
+      "bossHP": 1152,
+      "bestCombo": 4
+    },
+    {
+      "name": "draw",
+      "tick": 5,
+      "mode": "draw",
+      "playerHP": 0,
+      "bossHP": 0,
+      "bestCombo": 1
+    },
+    {
+      "name": "defeat",
+      "tick": 7,
+      "mode": "defeat",
+      "playerHP": 0,
+      "bossHP": 1200,
+      "bestCombo": 0
+    },
+    {
+      "name": "victory",
+      "tick": 7,
+      "mode": "victory",
+      "playerHP": 100,
+      "bossHP": 0,
+      "bestCombo": 1
+    },
+    {
+      "name": "victory",
+      "tick": 7,
+      "mode": "victory",
+      "playerHP": 100,
+      "bossHP": 0,
+      "bestCombo": 1
+    }
+  ],
+  "saved": {
+    "fastest": 7,
+    "longest": 4,
+    "muted": true
+  },
+  "errors": []
+}
