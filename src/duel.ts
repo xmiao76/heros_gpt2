@@ -110,6 +110,11 @@ export class Duel {
     this.control(keys)
     this.opponent()
     this.resolve()
+    const shown = this.boss.action as BossMove
+    if (this.boss.age === 0 && bossMoves[shown]) {
+      this.repeats = shown === this.lastMove ? this.repeats + 1 : 1
+      this.lastMove = shown
+    }
   }
 
   private control(keys: Set<string>) {
@@ -180,8 +185,7 @@ export class Duel {
     const { player: p, boss: b } = this
     const next = this.lastMove === preferred && this.repeats >= 2
       ? preferred === 'rush' ? 'swing' : 'rush' : preferred
-    this.repeats = next === this.lastMove ? this.repeats + 1 : 1
-    this.lastMove = next
+    // Only count the warning if it survives this tick's contact resolution.
     this.committed = this.waking
     this.waking = false
     enter(b, next)
