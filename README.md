@@ -1,5 +1,14 @@
 # Duel on Huarong Road
 
+[Play this version on Cloudflare Pages](https://68e62d97.heros-gpt2.pages.dev/)
+
+Duel on Huarong Road is an experimental project developed by DeepSeek superAgent.
+
+- **Execution model:** GPT 6.3 Extra Medium
+- **Evaluation model:** GPT 6.3 Extra X High
+
+## How to play
+
 A desktop, single-player polearm duel. Press Enter to fight. Move with WASD or arrows; up/down change lanes. Tap J again after each confirmed strike to chain four. Double-tap horizontally to dash, then J to shoulder rush. K jumps; J during ascent kicks. J+K spins through danger and costs 5 HP only on contact. Dodge the straight rush in depth; watch for grabs at 60% and a counter-spin at 30%.
 
 P or Esc pauses; Enter resumes or retries after a result. R restarts while paused. M toggles audio. Records are local; if browser storage fails, they last only for the session.
