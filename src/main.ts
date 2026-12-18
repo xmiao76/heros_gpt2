@@ -38,7 +38,7 @@ function hud() {
 
 function pose(f: Fighter, player: boolean) {
   if (player) {
-    if (f.action === 'walk') return ['guan-step', f.age < 66 ? f.age : 12 + (f.age - 66) % 54] as const
+    if (f.action === 'walk' || f.settling) return ['guan-step', f.strideTick] as const
     return ['guan-cut', f.action === 'cut' ? f.age : 0] as const
   }
   if (f.action === 'hit') return ['lu-hit', f.age] as const
@@ -62,7 +62,17 @@ class Clearing extends Phaser.Scene {
     this.add.image(640, 360, 'road').setDisplaySize(1280, 720)
     for (const name of clips) {
       const clip: Clip = this.cache.json.get(name)
-      const texture = this.textures.get(name)
+      // Chrome can defer WebP decoding until the first visible draw. Bake the
+      // image once during loading, before accepting keyboard input.
+      const original = this.textures.get(name).getSourceImage() as HTMLImageElement
+      const canvas = document.createElement('canvas')
+      canvas.width = original.width
+      canvas.height = original.height
+      const buffer = canvas.getContext('2d', { willReadFrequently: true })!
+      buffer.drawImage(original, 0, 0)
+      buffer.getImageData(0, 0, 1, 1)
+      this.textures.remove(name)
+      const texture = this.textures.addCanvas(name, canvas)!
       clip.frames.forEach(({ x, y, w, h }, i) => texture.add(String(i), 0, x, y, w, h))
     }
     const shadow = this.textures.createCanvas('shadow', 304, 54)!

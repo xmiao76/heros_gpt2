@@ -81,9 +81,10 @@ def rush(i, raw):
 # Source ordinal, hold (60 Hz ticks). Timeline is authoritative for playback.
 ACTIONS = {
     'lu-hit': (.49, list(range(18,88,3)), [1]*10+[2]*14, {'recoil':0,'recover':18}),
-    'guan-step': (.37, list(range(10,54,2)), [3]*22, {'loopStart':12,'plant':21,'plant2':45}),
-    'lu-rush': (.49, list(range(0,82,2)), [3,3,3,3,4,4,4,4,4,3]+[3]*18+[2]*10+[3]*3,
-                {'warning':0,'drive':35,'brake':89,'settle':109}),
+    'guan-step': (.37, list(range(8,54,2)), [2]*23, {'loopStart':16,'plant':16,'plant2':32}),
+    'lu-rush': (.49, list(range(0,28,2))+list(range(44,78,2)),
+                [5,5,5,5,5,4,4,3,3,3,3,3,3,3]+[3]*16+[16],
+                {'warning':0,'drive':39,'brake':78,'settle':102}),
     'guan-cut': (.45, [18,24,28,32,36,38,39,40,41,42,43,44,45,46,48,51,56,59,61,63,65,67,69,71,74,84,93],
                  [2,2,2,2,2,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,2,2], {'contact':17}),
 }
@@ -104,7 +105,7 @@ def register(action, i, raw):
 def pack(action):
     scale, selection, holds, events = ACTIONS[action]
     frames = []
-    atlas = Image.new('RGBA', (3200 if len(selection) > 32 else 2048,4096))
+    atlas = Image.new('RGBA', (3200 if len(selection) > 30 else 2048,4096))
     x = y = 2
     bottom = tick = 0
     for n, (ordinal, duration) in enumerate(zip(selection, holds, strict=True)):
@@ -113,13 +114,16 @@ def pack(action):
         # 1.4x internal raster for HD displays. Motion always uses a single
         # clip-wide scale. The pivot, not the trim, determines placement.
         k = scale * 1.4
-        w,h = round((r-l)*k), round((b-t)*k)
+        # The walking take foreshortened the polearm. Match the opening
+        # silhouette and shoulder width without changing ground height.
+        kx = .453 * 1.4 if action == 'guan-step' else k
+        w,h = round((r-l)*kx), round((b-t)*k)
         if x+w+2 > atlas.width:
             y = bottom+4
             x = 2
         assert y+h < atlas.height
         atlas.paste(frame.crop((l,t,r,b)).resize((w,h),Image.Resampling.LANCZOS), (x,y))
-        frames.append(dict(x=x,y=y,w=w,h=h,px=round((foot_x-l)*k,1),py=round((foot_y-t)*k,1),
+        frames.append(dict(x=x,y=y,w=w,h=h,px=round((foot_x-l)*kx,1),py=round((foot_y-t)*k,1),
                            source=ordinal,at=tick,hold=duration))
         tick += duration
         x += w + 4
