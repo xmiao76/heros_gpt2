@@ -210,9 +210,14 @@ class Actor {
     }
     const halfLength = this.key === 'guan' ? 116 : 146
     const fallenX = Math.max(halfLength, Math.min(1280 - halfLength, x)) + face * halfLength
+    // Foreshorten vertical travel at the back edge. Keep the feet and all
+    // horizontal reaches in world coordinates, including during the throw.
+    const rear = Math.max(0, Math.min(1, (492 - y) / 72))
+    const lift = z * (1 - 0.36 * rear)
+    const arc = (25 - 23 * rear) * Math.sin(Math.PI * fall)
     this.body.setTexture(atlas, frame).setDisplayOrigin(m.originX, m.originY)
-      .setPosition(root + (fallenX - root) * fall, y - z - 17 * fall - 25 * Math.sin(Math.PI * fall))
-      .setScale(face * m.displayScale * (1 - 0.29 * fall), m.displayScale * (1 + breath - compress - 0.025 * recoil))
+      .setPosition(root + (fallenX - root) * fall, y - lift - 17 * fall - arc)
+      .setScale(face * m.displayScale * (1 - 0.29 * fall), m.displayScale * (1 + breath - compress - 0.025 * recoil - 0.045 * rear))
       .setRotation(face * (tilt - 0.095 * recoil)).setDepth(y + (attacking ? 0.5 : 0) - fall)
     this.shade.setPosition(root + 10, y - 3).setAlpha(0.68 - Math.min(0.3, z / 300) + fall * 0.18)
       .setDisplaySize(325 + 55 * fall, 55 + 31 * fall)
@@ -246,7 +251,10 @@ export class Actors {
     if (!game.result) this.endTime = undefined
     else this.endTime ??= now
     const ending = this.endTime === undefined ? 0 : Math.floor((now - this.endTime) * 60 / 1000)
-    this.player.draw(game.player, game.boss, 1, ending)
-    this.boss.draw(game.boss, game.player, game.phase, ending)
+    // A simultaneous hit replaces both actions during resolution. Show both
+    // attack poses on that tick, then the reactions (even on a frozen Draw).
+    const pose = ending === 0 && game.trade ? game.trade : game
+    this.player.draw(pose.player, pose.boss, 1, ending)
+    this.boss.draw(pose.boss, pose.player, game.phase, ending)
   }
 }

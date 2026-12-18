@@ -69,6 +69,8 @@ export class Duel {
   bestCombo = 0
   result: '' | 'Victory' | 'Defeat' | 'Draw' = ''
   blocked = false
+  // Presentation-only poses: both combatants can enter hit stun on this tick.
+  trade?: { player: Fighter; boss: Fighter }
   private lastHit = -100
   private jHeld = false
   private kHeld = false
@@ -280,6 +282,7 @@ export class Duel {
       && p.z <= 40 && p.action !== 'down' && !p.protection
       && !(p.action === 'burst' && p.age <= playerMoves.burst.contact)
 
+    this.trade = hitBoss && hitPlayer ? { player: { ...p }, boss: { ...b } } : undefined
     if (contact && !hitBoss) {
       this.combo = 0
       this.buffered = false

@@ -22,6 +22,7 @@ const cases = [
   ['rush', 352, 33, 73, 15, 'rush-far'], ['rush', 366, 40, 73, 15, 'rush-lunge'],
   ['rush', 360, 47, 73, 15, 'rush-late'], ['burst', 240, 39, 60, 14, 'burst-rear'],
   ['spin', 210, 53, 128, 16, 'spin-rear'], ['strike', 222, 20, 152, 10, 'chain'],
+  ['idle', 352, 186, 187, 12, 'trade'], ['rush', 220, 2, 2, 1, 'draw'],
 ]
 const report = { browser: browser.version(), url: url.href, errors, fixtures: [] }
 try {
@@ -45,10 +46,14 @@ try {
       if (label === 'spin-rear') d.boss.face = 1
       if (label === 'rush-late') d.player.y = 544
       d[playerAttack ? 'player' : 'boss'].action = action
+      if (label === 'draw') {
+        Object.assign(d.player, { action: 'strike', age: 18, hp: 1 })
+        Object.assign(d.boss, { action: 'rush', age: 26, hp: 1 })
+      }
       window.samples = []
       window.limit = 0
       function sample() {
-        window.samples.push(structuredClone({ tick: d.tick, player: d.player, boss: d.boss }))
+        window.samples.push(structuredClone({ tick: d.tick, player: d.player, boss: d.boss, trade: d.trade, result: d.result }))
       }
       sample()
       // The normal Phaser scene still drives rendering, HUD and timing.
@@ -56,15 +61,31 @@ try {
         if (d.tick < window.limit) {
           // Cross the lane boundary on the final active tick of the lunge.
           const input = label === 'rush-late' && d.tick === 46 ? new Set(['KeyW'])
+            : label === 'trade' && d.tick === 165 ? new Set(['KeyJ'])
             : label === 'chain' && [21,59,97].includes(d.tick) ? new Set(['KeyJ']) : keys
+          if (label === 'draw' && d.tick === 1) {
+            // End mode stops simulation. Control only the presentation clock
+            // to inspect the contact before the knockout animation progresses.
+            const now = performance.now()
+            window.endingMs = 0
+            performance.now = () => now + window.endingMs
+          }
           Object.getPrototypeOf(d).step.call(d, input)
           sample()
         }
       }
     }, { action, gap, playerAttack, label })
-    for (const t of [...ticks, duration]) {
-      await page.evaluate(t => { window.limit = t }, t)
-      await page.waitForFunction(t => window.duel.tick === t, t)
+    for (const t of new Set([...ticks, duration])) {
+      if (label === 'draw' && t === contact + 1) {
+        await page.evaluate(() => {
+          window.endingMs = 17
+          return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+        })
+        fixture.presentation = { screenshot: t, simulationTick: contact, endingMs: 17 }
+      } else {
+        await page.evaluate(t => { window.limit = t }, t)
+        await page.waitForFunction(t => window.duel.tick === t, t)
+      }
       if (ticks.has(t)) {
         const name = `${label}-${String(t).padStart(3, '0')}.jpg`
         fixture.screenshots[t] = name
@@ -78,10 +99,20 @@ try {
       const delta = ['player','boss'].map(key => trace[t-1][key].hp - trace[t][key].hp)
       if (delta.some(Boolean)) events.push([t, ...delta])
     }
-    const expected = label === 'chain' ? markers.map(t => [t, 0, damage])
+    const expected = label === 'draw' ? [[contact, 1, 1]]
+      : label === 'trade' ? [[contact, 12, 10]]
+      : label === 'chain' ? markers.map(t => [t, 0, damage])
       : [[contact, playerAttack ? action === 'burst' ? 5 : 0 : damage, playerAttack ? damage : 0]]
     assert.deepEqual(events, expected, label)
     if (label === 'chain') assert.equal(trace[134].boss.action, 'down')
+    if (label === 'trade' || label === 'draw') {
+      assert.deepEqual(trace.filter(s => s.trade).map(s => s.tick), [contact])
+      const { trade, player, boss, result } = trace[contact]
+      assert.deepEqual([trade.player.action, trade.player.age], ['strike', 20])
+      assert.deepEqual([trade.boss.action, trade.boss.age], label === 'trade' ? ['swing', 38] : ['rush', 28])
+      assert.deepEqual([player.action, boss.action], ['hit', 'hit'])
+      assert.equal(result, label === 'draw' ? 'Draw' : '')
+    }
     if (action === 'grab') {
       assert.deepEqual(markers.map(t => trace[t].player.action), ['held', 'thrown', 'down'])
       assert.equal(trace[60].player.z, 0)

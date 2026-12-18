@@ -1,4 +1,4 @@
-﻿import { Score } from "./audio";
+import { Score } from "./audio";
 let audio: Score | undefined;
 import Phaser from "phaser";
 import { Actors, preload } from "./actors";
@@ -162,7 +162,10 @@ new Phaser.Game({
     update(_: number, dt: number) {
       if (mode === "end") actors.draw(duel);
       if (mode !== "play") return;
-      clock.advance(dt, step);
+      // A trade may occur on the first of several ticks in a slow frame.
+      let trade: Duel['trade'];
+      clock.advance(dt, () => { step(); trade ??= duel.trade; });
+      if (trade) duel.trade = trade;
       actors.draw(duel);
       hud();
     },

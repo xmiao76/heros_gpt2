@@ -80,8 +80,15 @@ b {
   color: #efc585;
 }
 h1 {
-  font: 3.2cqw Georgia;
-  margin: 0 0 0.6cqw;
+  font: 2.8cqw Georgia;
+  margin: 0;
+}
+aside { transform: translateY(-.55cqw); }
+#records {
+  position: absolute;
+  top: 5.25cqw;
+  left: -27cqw;
+  font: 1cqw monospace;
 }
 span {
   font: 1.2cqw monospace;
