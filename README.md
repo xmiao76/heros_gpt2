@@ -2,6 +2,12 @@
 
 Guan Yu faces Lü Bu in a single woodland arena. Move into and out of the lane, read Lü Bu’s stance, and counter during recovery. His moves change at 60% and 30% health; there is no time limit.
 
+This is an experimental project developed by **DeepSeek SuperAgent**. The Executor model was **GPT 6.2 Sol**, and the Eval model was **GPT 6.3 Astra**.
+
+## Play online
+
+[Play the version-specific release](https://69883fdf.heros-gpt2.pages.dev/). Open it in a desktop browser and press **Enter** to fight.
+
 ## Play locally
 
 Use Node.js 22.18+ and a desktop keyboard:
