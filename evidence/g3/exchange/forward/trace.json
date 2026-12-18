@@ -1,0 +1,4658 @@
+[
+  {
+    "tick": 1,
+    "player": {
+      "x": 464,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 1,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 2,
+    "player": {
+      "x": 467,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 0,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 2,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 3,
+    "player": {
+      "x": 470,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 3,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 4,
+    "player": {
+      "x": 473,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 2,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 4,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 5,
+    "player": {
+      "x": 476,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 3,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 5,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 6,
+    "player": {
+      "x": 479,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 4,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 6,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 7,
+    "player": {
+      "x": 482,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 5,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 7,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 8,
+    "player": {
+      "x": 485,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 6,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 8,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 9,
+    "player": {
+      "x": 488,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 7,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 9,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 10,
+    "player": {
+      "x": 491,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 8,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 10,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 11,
+    "player": {
+      "x": 494,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 9,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 11,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 12,
+    "player": {
+      "x": 497,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 10,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 12,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 13,
+    "player": {
+      "x": 500,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 11,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 13,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 14,
+    "player": {
+      "x": 503,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 12,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 14,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 15,
+    "player": {
+      "x": 506,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 13,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 15,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 16,
+    "player": {
+      "x": 509,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 14,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 16,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 17,
+    "player": {
+      "x": 512,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 15,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 17,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 18,
+    "player": {
+      "x": 515,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 16,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 18,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 19,
+    "player": {
+      "x": 518,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 17,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 19,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 20,
+    "player": {
+      "x": 521,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 18,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 20,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 21,
+    "player": {
+      "x": 524,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 19,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 21,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 22,
+    "player": {
+      "x": 527,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 20,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 22,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 23,
+    "player": {
+      "x": 530,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 21,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 23,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 24,
+    "player": {
+      "x": 533,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 22,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 24,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 25,
+    "player": {
+      "x": 536,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 23,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 25,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 26,
+    "player": {
+      "x": 539,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 24,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 26,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 27,
+    "player": {
+      "x": 542,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 25,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 27,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 28,
+    "player": {
+      "x": 545,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 26,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 28,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 29,
+    "player": {
+      "x": 548,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 27,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 29,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 30,
+    "player": {
+      "x": 551,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 28,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 30,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 31,
+    "player": {
+      "x": 554,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 29,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 31,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 32,
+    "player": {
+      "x": 557,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 30,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 32,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 33,
+    "player": {
+      "x": 560,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 31,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 33,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 34,
+    "player": {
+      "x": 563,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 32,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 34,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 35,
+    "player": {
+      "x": 566,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 33,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 35,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 36,
+    "player": {
+      "x": 569,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 34,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 36,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 37,
+    "player": {
+      "x": 572,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 35,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 37,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 38,
+    "player": {
+      "x": 575,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 36,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 38,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 39,
+    "player": {
+      "x": 578,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 37,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 39,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 40,
+    "player": {
+      "x": 581,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 38,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 40,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 41,
+    "player": {
+      "x": 584,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 39,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 41,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 42,
+    "player": {
+      "x": 587,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 40,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 42,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 43,
+    "player": {
+      "x": 590,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 41,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 43,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 44,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 42,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 44,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 45,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 0,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 45,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 46,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 46,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 47,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 2,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 47,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 48,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 3,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 48,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 49,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 4,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 49,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 50,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 5,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 50,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 51,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 6,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 51,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 52,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 7,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 52,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 53,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 8,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 53,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 54,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 9,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 54,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 55,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 10,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 55,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 56,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 11,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 56,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 57,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 12,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 57,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 58,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 13,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 58,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 59,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 14,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 59,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 60,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 15,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 60,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 61,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 16,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 61,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 62,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 17,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 62,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 63,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 18,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 63,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 64,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 19,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 64,
+      "hp": 1000,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 65,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 20,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 0,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 66,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 21,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 1,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 67,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 22,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 2,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 68,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 23,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 3,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 69,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 24,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 4,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 70,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 25,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 5,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 71,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 26,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 6,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 72,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 27,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 7,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 73,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 28,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 8,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 74,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 29,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 9,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 75,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 30,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 10,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 76,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 31,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 11,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 77,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 32,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 12,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 78,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 33,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 13,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 79,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 34,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 14,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 80,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 35,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 15,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 81,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 36,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 16,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 82,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "strike",
+      "age": 37,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 17,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 83,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 0,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 18,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 84,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 19,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 85,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 2,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 20,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 86,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 3,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 21,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 87,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 4,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 22,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 88,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 5,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "hit",
+      "age": 23,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 89,
+    "player": {
+      "x": 593,
+      "y": 510,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 6,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 0,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 90,
+    "player": {
+      "x": 593,
+      "y": 512,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 0,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 1,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 91,
+    "player": {
+      "x": 593,
+      "y": 514,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 2,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 92,
+    "player": {
+      "x": 593,
+      "y": 516,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 2,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 3,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 93,
+    "player": {
+      "x": 593,
+      "y": 518,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 3,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 4,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 94,
+    "player": {
+      "x": 593,
+      "y": 520,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 4,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 5,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 95,
+    "player": {
+      "x": 593,
+      "y": 522,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 5,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 6,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 96,
+    "player": {
+      "x": 593,
+      "y": 524,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 6,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 7,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 97,
+    "player": {
+      "x": 593,
+      "y": 526,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 7,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 8,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 98,
+    "player": {
+      "x": 593,
+      "y": 528,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 8,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 9,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 99,
+    "player": {
+      "x": 593,
+      "y": 530,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 9,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 10,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 100,
+    "player": {
+      "x": 593,
+      "y": 532,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 10,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 11,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 101,
+    "player": {
+      "x": 593,
+      "y": 534,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 11,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 12,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 102,
+    "player": {
+      "x": 593,
+      "y": 536,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 12,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 13,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 103,
+    "player": {
+      "x": 593,
+      "y": 538,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 13,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 14,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 104,
+    "player": {
+      "x": 593,
+      "y": 540,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 14,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 15,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 105,
+    "player": {
+      "x": 593,
+      "y": 542,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 15,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 16,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 106,
+    "player": {
+      "x": 593,
+      "y": 544,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 16,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 816,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 17,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 107,
+    "player": {
+      "x": 593,
+      "y": 546,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 17,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 814,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 18,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 108,
+    "player": {
+      "x": 593,
+      "y": 548,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 18,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 812,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 19,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 109,
+    "player": {
+      "x": 593,
+      "y": 550,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 19,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 810,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 20,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 110,
+    "player": {
+      "x": 593,
+      "y": 552,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 20,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 808,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 21,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 111,
+    "player": {
+      "x": 593,
+      "y": 554,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 21,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 806,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 22,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 112,
+    "player": {
+      "x": 593,
+      "y": 556,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 22,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 804,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 23,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 113,
+    "player": {
+      "x": 593,
+      "y": 558,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 23,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 802,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 24,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 114,
+    "player": {
+      "x": 593,
+      "y": 560,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 24,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 800,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 25,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 115,
+    "player": {
+      "x": 593,
+      "y": 562,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 25,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 798,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 26,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 1
+  },
+  {
+    "tick": 116,
+    "player": {
+      "x": 593,
+      "y": 564,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 26,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 796,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 27,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 117,
+    "player": {
+      "x": 593,
+      "y": 566,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 27,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 794,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 28,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 118,
+    "player": {
+      "x": 593,
+      "y": 568,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 28,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 792,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 29,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 119,
+    "player": {
+      "x": 593,
+      "y": 570,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 29,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 790,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 30,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 120,
+    "player": {
+      "x": 593,
+      "y": 572,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 30,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 788,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 31,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 121,
+    "player": {
+      "x": 593,
+      "y": 574,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 31,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 786,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 32,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 122,
+    "player": {
+      "x": 593,
+      "y": 576,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 32,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 784,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 33,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 123,
+    "player": {
+      "x": 593,
+      "y": 578,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 33,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 782,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 34,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 124,
+    "player": {
+      "x": 593,
+      "y": 580,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 34,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 780,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 35,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 125,
+    "player": {
+      "x": 593,
+      "y": 582,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 35,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 778,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 36,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 126,
+    "player": {
+      "x": 593,
+      "y": 584,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 36,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 776,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 37,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 127,
+    "player": {
+      "x": 593,
+      "y": 586,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 37,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 774,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 38,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 128,
+    "player": {
+      "x": 593,
+      "y": 588,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 38,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 772,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 39,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 129,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "walk",
+      "age": 39,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 40,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 130,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 0,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 41,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 131,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 1,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 42,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 132,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 2,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 43,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 133,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 3,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 44,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 134,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 4,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 45,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 135,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 5,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 46,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 136,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 6,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 47,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 137,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 7,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 48,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 138,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 8,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 49,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 139,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 9,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 50,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 140,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 10,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 51,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 141,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 11,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 52,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 142,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 12,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 53,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 143,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 13,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 54,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 144,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 14,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 55,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 145,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 15,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 56,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 146,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 16,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 57,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 147,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 17,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 58,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 148,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 18,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 59,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 149,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 19,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 60,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 150,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 20,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 61,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 151,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 21,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 62,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 152,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 22,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 63,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 153,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 23,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 64,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 154,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 24,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 65,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 155,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 25,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 66,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 156,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 26,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 67,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 157,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 27,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 68,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 158,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 28,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 69,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 159,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 29,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 70,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 160,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 30,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 71,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 161,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 31,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "rush",
+      "age": 72,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 162,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 32,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 0,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 163,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 33,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 1,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 164,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 34,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 2,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 165,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 35,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 3,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 166,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 36,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 4,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 167,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 37,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 5,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 168,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 38,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 6,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 169,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 39,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 7,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 170,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 40,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 8,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 171,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 41,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 9,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 172,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 42,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 10,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 173,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 43,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 11,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 174,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 44,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 12,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 175,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 45,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 13,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 176,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 46,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 14,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 177,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 47,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 15,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 178,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 48,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 16,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 179,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 49,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 17,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 180,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 50,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 18,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 181,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 51,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 19,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 182,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 52,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 20,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 183,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 53,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 21,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 184,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 54,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 22,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 185,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 55,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 23,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 186,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 56,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 24,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 187,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 57,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 25,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 188,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 58,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 26,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 189,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 59,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 27,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 190,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 60,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 28,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 191,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 61,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 29,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 192,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 62,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 30,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 193,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 63,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 31,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  },
+  {
+    "tick": 194,
+    "player": {
+      "x": 593,
+      "y": 590,
+      "z": 0,
+      "face": 1,
+      "action": "idle",
+      "age": 64,
+      "hp": 100,
+      "protection": 0
+    },
+    "boss": {
+      "x": 770,
+      "y": 510,
+      "z": 0,
+      "face": -1,
+      "action": "idle",
+      "age": 32,
+      "hp": 990,
+      "protection": 0
+    },
+    "combo": 0
+  }
+]

@@ -1,9 +1,19 @@
+export const BOSS_HP = 1000
+export const bossMoves = {
+  swing: { duration: 68, contact: 38, reach: 250, damage: 12 },
+  rush: { duration: 73, contact: 28, reach: 320, damage: 15 },
+  grab: { duration: 78, contact: 25, reach: 120, damage: 18 },
+  spin: { duration: 128, contact: 53, reach: 210, damage: 16 },
+  guard: { duration: 48, contact: 0, reach: 0, damage: 0 },
+}
+type BossMove = keyof typeof bossMoves
+
 export type Fighter = {
   x: number
   y: number
   z: number
   face: 1 | -1
-  action: 'idle' | 'walk' | 'strike' | 'hit' | 'rush' | 'dash' | 'shoulder' | 'jump' | 'kick' | 'burst' | 'down' | 'guard'
+  action: 'idle' | 'walk' | 'strike' | 'hit' | 'rush' | 'dash' | 'shoulder' | 'jump' | 'kick' | 'burst' | 'down' | 'guard' | 'swing' | 'spin' | 'grab' | 'held' | 'thrown'
   age: number
   hp: number
   protection: number
@@ -67,12 +77,22 @@ export class Duel {
   private tapTick = 0
   private buffered: false | 'strike' | 'burst' = false
   private rushConnected = false
+  private lastMove?: BossMove
+  private repeats = 0
+  private choices = 0
+  private waking = false
+  private committed = false
+
+  get phase(): 1 | 2 | 3 {
+    return this.boss.hp > BOSS_HP * 0.6 ? 1 : this.boss.hp > BOSS_HP * 0.3 ? 2 : 3
+  }
   private jumpDX = 0
   private jumpDY = 0
 
   constructor(reverse = false) {
     this.player = reverse ? fighter(816, -1) : fighter(464, 1)
     this.boss = reverse ? fighter(464, 1) : fighter(816, -1)
+    this.boss.hp = BOSS_HP
   }
 
   clearInput() {
@@ -156,17 +176,87 @@ export class Duel {
     }
   }
 
+  private beginMove(preferred: BossMove) {
+    const { player: p, boss: b } = this
+    const next = this.lastMove === preferred && this.repeats >= 2
+      ? preferred === 'rush' ? 'swing' : 'rush' : preferred
+    this.repeats = next === this.lastMove ? this.repeats + 1 : 1
+    this.lastMove = next
+    this.committed = this.waking
+    this.waking = false
+    enter(b, next)
+    b.face = p.x < b.x ? -1 : 1
+  }
+
+  private canGrab() {
+    const p = this.player
+    return p.z === 0 && !p.protection && p.action !== 'down' && p.action !== 'held'
+      && p.action !== 'thrown' && !(p.action === 'burst' && p.age <= playerMoves.burst.contact)
+  }
+
   private opponent() {
     const { player: p, boss: b } = this
-    if (b.action === 'rush' && b.age >= 73) enter(b, 'idle')
-    if (b.action === 'idle' && p.x !== b.x) b.face = p.x < b.x ? -1 : 1
-    if (b.action === 'idle' && b.age >= 300) enter(b, 'guard')
-    if ((b.action === 'hit' && b.age >= 24) || (b.action === 'guard' && b.age >= 48)) {
-      enter(b, 'rush')
-      b.face = p.x < b.x ? -1 : 1
-    }
+    const active = bossMoves[b.action as BossMove]
+    if (active && b.age >= active.duration) enter(b, 'idle')
     if (b.action !== 'rush' || b.age === 0) this.rushConnected = false
     if (b.action === 'rush' && b.age >= 18 && b.age <= 40) move(b, p, b.face * 2, 0)
+    if (b.action === 'grab') this.throwMotion()
+    if (b.action === 'hit' && b.age >= 24) {
+      // Counter the opening strike with a committed straight lunge. A quick
+      // follow-up interrupts this warning before the blade reaches Guan Yu.
+      this.beginMove('rush')
+      return
+    }
+    if (b.action !== 'idle' && b.action !== 'walk') return
+    if (b.action === 'idle' && b.protection === 24) this.waking = true
+    if (p.x !== b.x) b.face = p.x < b.x ? -1 : 1
+    const delay = this.waking ? 24 : this.phase === 3 ? 14 : 34
+    if (b.action === 'idle' && (this.tick < 90 || b.age < delay)) return
+    const gap = Math.abs(p.x - b.x)
+    const depth = p.y - b.y
+    const close = this.phase > 1 && this.choices % 4 === 0 && this.canGrab()
+    const desired = close ? 116 : 236
+    if (gap > desired || Math.abs(depth) > 12) {
+      enter(b, 'walk')
+      // Step around, rather than pushing into, an opponent directly above us.
+      const side = p.x < 640 ? 1 : -1
+      const dx = gap < 100 ? side * 2 : gap > desired ? b.face * 2 : 0
+      move(b, p, dx, Math.abs(depth) > 12 ? Math.sign(depth) * 1.5 : 0)
+      return
+    }
+    const turn = this.choices++
+    const pressure = this.waking || p.action === 'strike' || gap <= 155
+    // Alternate close-range invitations in phase three. Reserve turns four
+    // through seven for the full earlier repertoire, even under pressure.
+    if (this.phase === 3 && turn % 8 < 4 && pressure && gap <= 210 && this.lastMove !== 'spin') this.beginMove('spin')
+    else if (close) this.beginMove('grab')
+    else this.beginMove((['swing', 'guard', 'rush', 'swing'] as const)[turn % 4])
+  }
+
+  private throwMotion() {
+    const { player: p, boss: b } = this
+    if (b.age === 25 && this.canGrab() && inReach(b, p, bossMoves.grab.reach)) {
+      enter(p, 'held')
+      this.buffered = false
+      this.combo = 0
+      p.face = b.face === 1 ? -1 : 1
+      p.y = b.y
+    }
+    if (p.action === 'held') {
+      p.x = Math.max(120, Math.min(1160, b.x + b.face * 105))
+      p.z = Math.round(20 * p.age / 15)
+      if (b.age === 40) enter(p, 'thrown')
+    }
+    if (p.action === 'thrown') {
+      const t = p.age / 20
+      p.x = Math.max(120, Math.min(1160, b.x + b.face * (105 + 150 * t)))
+      p.z = Math.round((1 - t) * (20 + 260 * t))
+      if (b.age === 60) {
+        p.hp = Math.max(0, p.hp - bossMoves.grab.damage)
+        enter(p, 'down')
+        p.age = 15
+      }
+    }
   }
 
   private resolve() {
@@ -179,8 +269,11 @@ export class Duel {
     this.blocked = !!touches && b.action === 'guard'
     const hitBoss = touches && !this.blocked
     const reach = b.age < 30 ? 251 : b.age < 33 ? 295 : 320
-    const hitPlayer = b.action === 'rush' && b.age >= 28 && b.age <= 47 && !this.rushConnected
-      && inReach(b, p, reach) && p.z <= 40 && p.action !== 'down' && !p.protection
+    const move = bossMoves[b.action as BossMove]
+    const active = b.action === 'rush' ? b.age >= 28 && b.age <= 47 && !this.rushConnected
+      : (b.action === 'swing' || b.action === 'spin') && b.age === move.contact
+    const hitPlayer = active && inReach(b, p, b.action === 'rush' ? reach : move.reach, b.action === 'spin')
+      && p.z <= 40 && p.action !== 'down' && !p.protection
       && !(p.action === 'burst' && p.age <= playerMoves.burst.contact)
 
     if (contact && !hitBoss) {
@@ -193,14 +286,17 @@ export class Duel {
       this.lastHit = this.tick
       b.hp = Math.max(0, b.hp - attack.damage)
       if (p.action === 'burst') p.hp = Math.max(1, p.hp - 5)
-      enter(b, this.combo === 4 ? 'down' : 'hit')
+      // A wake-up retaliation absorbs ordinary pokes during its warning.
+      // Recovery is always interruptible, as are ordinary counter-rushes.
+      const armored = this.committed && move && b.age < move.contact
+      if (!armored || this.combo === 4 || !b.hp) enter(b, this.combo === 4 ? 'down' : 'hit')
       if (this.combo === 4) this.buffered = false
     }
     if (hitPlayer) {
       this.rushConnected = true
       this.combo = 0
       this.buffered = false
-      p.hp = Math.max(0, p.hp - 15)
+      p.hp = Math.max(0, p.hp - move.damage)
       enter(p, p.z > 0 ? 'down' : 'hit')
       p.z = 0
     }

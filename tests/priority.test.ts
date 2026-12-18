@@ -10,6 +10,6 @@ test('J+K queues Burst instead of a chain strike; pause clears it', () => {
       if(clear && n===62) d.clearInput()
     }
     assert.equal(d.player.action,clear?'idle':'burst')
-    assert.equal(d.boss.hp,90)
+    assert.equal(d.boss.hp,990)
   }
 })

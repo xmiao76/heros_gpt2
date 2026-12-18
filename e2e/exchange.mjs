@@ -40,7 +40,7 @@ function check(trace, direction) {
 async function capture(browser, reverse) {
   const side = reverse ? 'reverse' : 'forward'
   const url = `http://localhost:5173/?trace${reverse ? '&reverse' : ''}`
-  const dir = join('evidence/g1', side)
+  const dir = join(process.env.EXCHANGE_DIR || 'evidence/g3/exchange', side)
   await mkdir(dir, { recursive: true })
   const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, recordVideo: { dir, size } })
   const page = await ctx.newPage()

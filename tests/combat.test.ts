@@ -18,9 +18,9 @@ test('four confirmed strikes buffer, knock down, wake up and protect; held J nev
   run(d, 1, 'KeyJ')
   for (let i = 1; i <= 4; i++) {
     run(d, 19)
-    assert.equal(d.boss.hp, 110 - 10 * i)
+    assert.equal(d.boss.hp, 1010 - 10 * i)
     run(d, 1)
-    assert.deepEqual([d.player.age, d.combo, d.boss.hp], [20, i, 100 - 10 * i])
+    assert.deepEqual([d.player.age, d.combo, d.boss.hp], [20, i, 1000 - 10 * i])
     if (i === 4) break
     run(d, 1, 'KeyJ')
     run(d, 17)
@@ -29,7 +29,7 @@ test('four confirmed strikes buffer, knock down, wake up and protect; held J nev
   run(d, 59)
   assert.deepEqual([d.bestCombo, d.combo, d.boss.action], [4, 0, 'down'])
   run(d, 21, 'KeyJ')
-  assert.deepEqual([d.boss.action, d.boss.hp, d.boss.protection], ['idle', 60, 4])
+  assert.deepEqual([d.boss.action, d.boss.hp, d.boss.protection], ['idle', 960, 4])
   run(d, 30, 'KeyJ')
   assert.deepEqual([d.player.action, d.boss.protection], ['idle', 0])
 })
@@ -48,7 +48,7 @@ for (const interruption of ['miss', 'block', 'hit']) {
       d.player.age = 18
     }
     run(d, 1)
-    assert.deepEqual([d.combo, d.bestCombo, d.boss.hp, d.blocked], [0, 1, 90, interruption === 'block'])
+    assert.deepEqual([d.combo, d.bestCombo, d.boss.hp, d.blocked], [0, 1, 990, interruption === 'block'])
   })
 }
 
@@ -61,11 +61,11 @@ test('double tap dash in either direction; J converts to shoulder, frame 6 hits 
     run(d, 16, key)
     assert.equal(d.player.action, 'dash')
     run(d, 15, 'KeyJ')
-    assert.deepEqual([d.player.action, d.player.age, d.boss.hp], ['shoulder', 14, 100])
+    assert.deepEqual([d.player.action, d.player.age, d.boss.hp], ['shoulder', 14, 1000])
     run(d, 1)
-    assert.equal(d.boss.hp, 88)
+    assert.equal(d.boss.hp, 988)
     run(d, 20)
-    assert.equal(d.boss.hp, 88)
+    assert.equal(d.boss.hp, 988)
   }
 })
 
@@ -74,11 +74,11 @@ test('K then J while K held performs stationary or moving kick at frame 8, then 
     const d = pair(moving ? 240 : 140)
     run(d, 1, 'KeyK', moving ? 'KeyD' : 'KeyK')
     run(d, 26, 'KeyK', 'KeyJ')
-    assert.deepEqual([d.player.action, d.player.z, d.boss.hp], ['kick', 75, 100])
+    assert.deepEqual([d.player.action, d.player.z, d.boss.hp], ['kick', 75, 1000])
     run(d, 1)
-    assert.deepEqual([d.player.age, d.boss.hp], [27, 90])
+    assert.deepEqual([d.player.age, d.boss.hp], [27, 990])
     run(d, 27)
-    assert.deepEqual([d.player.action, d.player.z, d.boss.hp], ['idle', 0, 90])
+    assert.deepEqual([d.player.action, d.player.z, d.boss.hp], ['idle', 0, 990])
   }
 })
 
@@ -89,7 +89,7 @@ test('late jump input cannot rewind the arc or teleport after landing', () => {
     const z = d.player.z
     run(d, 1, 'KeyJ')
     assert.ok(d.player.z <= z)
-    assert.deepEqual([d.player.action, d.player.age, d.boss.hp], ['jump', age, 100])
+    assert.deepEqual([d.player.action, d.player.age, d.boss.hp], ['jump', age, 1000])
   }
 })
 
@@ -100,11 +100,11 @@ test('J + K takes priority, protects through burst contact and charges once only
     if (scenario === 'guard') d.boss.action = 'guard'
     if (scenario === 'counter') Object.assign(d.boss, { action: 'rush', age: 27 })
     run(d, 39, 'KeyJ', 'KeyK')
-    assert.deepEqual([d.player.action, d.player.age, d.boss.hp, d.player.hp], ['burst', 38, 100, scenario === 'low' ? 3 : 100])
+    assert.deepEqual([d.player.action, d.player.age, d.boss.hp, d.player.hp], ['burst', 38, 1000, scenario === 'low' ? 3 : 100])
     run(d, 1)
     assert.equal(d.blocked, scenario === 'guard')
     const hit = scenario !== 'miss' && scenario !== 'guard'
-    const expected = [hit ? 86 : 100, scenario === 'low' ? 1 : hit ? 95 : 100]
+    const expected = [hit ? 986 : 1000, scenario === 'low' ? 1 : hit ? 95 : 100]
     assert.deepEqual([d.boss.hp, d.player.hp], expected)
     run(d, 20)
     assert.deepEqual([d.boss.hp, d.player.hp], expected)
@@ -170,7 +170,7 @@ test('30 / 60 / 144 Hz render clocks yield identical 180-tick exchange traces', 
         frames.push(JSON.stringify(d))
       })
     }
-    assert.deepEqual([d.tick, d.player.hp, d.boss.hp], [180, 85, 90])
+    assert.deepEqual([d.tick, d.player.hp, d.boss.hp], [180, 85, 990])
     return frames
   }
   const baseline = trace(60)

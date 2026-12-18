@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { Actors, preload } from "./actors";
-import { Duel } from "./duel";
+import { Duel, BOSS_HP } from "./duel";
 import { Clock } from "./clock";
 const params = new URLSearchParams(location.search);
 const clock = new Clock(),
@@ -32,12 +32,12 @@ function time(t: number) {
   return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}.${Math.floor((t % 60) / 6)}`;
 }
 function hud() {
-  for (const [index, hp] of [duel.player.hp, duel.boss.hp].entries()) {
+  for (const [index, hp] of [duel.player.hp, 100 * duel.boss.hp / BOSS_HP].entries()) {
     document.querySelectorAll("small")[index].textContent = Math.ceil(hp) + "%";
     document.querySelectorAll("i")[index].style.width = hp + "%";
   }
   document.querySelector("#score")!.textContent =
-    `${time(duel.tick)} · Combo ${duel.combo} · Phase I`;
+    `${time(duel.tick)} · Combo ${duel.combo} · Phase ${'I'.repeat(duel.phase)}`;
   document.querySelector("#sound")!.textContent = records.muted
     ? "Muted"
     : "Sound";

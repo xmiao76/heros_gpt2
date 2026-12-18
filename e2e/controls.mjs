@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
-const out = 'evidence/g2'
+const out = process.env.CONTROLS_DIR || 'evidence/g3/controls'
+let bossMax
 await mkdir(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const errors = [], checkpoints = []
@@ -43,7 +44,7 @@ async function retry(page, key = 'Enter') {
   await mode(page, 'play')
   await page.waitForFunction(() => window.duel.tick >= 5)
   const s = await record(page, `retry-${key}`)
-  assert.ok(s.tick < 30 && s.player.hp === 100 && s.boss.hp === 100)
+  assert.ok(s.tick < 30 && s.player.hp === 100 && s.boss.hp === bossMax)
   assert.equal(s.player.action, 'idle')
   assert.equal(s.player.x, 464)
   assert.equal(s.player.z, 0)
@@ -166,7 +167,7 @@ async function attacks(page) {
   await action(page, 'burst')
   await key.up('j')
   await key.up('k')
-  await page.waitForFunction(() => window.duel.boss.hp < 100)
+  await page.waitForFunction(max => window.duel.boss.hp < max, bossMax)
   const burst = await record(page, 'burst', true)
   assert.equal(burst.player.hp, 95)
   await restart(page)
@@ -175,7 +176,7 @@ async function attacks(page) {
     await key.press('j', { delay: 55 })
     await page.waitForFunction(n => window.duel.combo === n && window.duel.player.age >= 22, i)
     const contact = await record(page, `strike-${i}`)
-    assert.equal(contact.boss.hp, 100 - 10 * i)
+    assert.equal(contact.boss.hp, bossMax - 10 * i)
     if (i === 4) assert.equal(contact.boss.action, 'down')
   }
   await record(page, 'knockdown', true)
@@ -185,6 +186,7 @@ async function attacks(page) {
 try {
   const page = await open()
   const opening = await record(page, 'opening', true)
+  bossMax = opening.boss.hp
   assert.match(opening.ui, /Press\s+Enter\s+to fight/i)
   await retry(page)
   await movement(page)

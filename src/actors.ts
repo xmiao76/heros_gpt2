@@ -3,7 +3,10 @@ import type { Duel, Fighter } from './duel'
 
 export function preload(scene: Phaser.Scene) {
   scene.load.image('clearing', 'art/clearing.webp')
-  for (const key of ['guan', 'lu', 'guan-extra-walk', 'guan-extra-kick', 'guan-extra-shoulder', 'guan-extra-burst']) {
+  for (const key of [
+    'guan', 'guan-extra-walk', 'guan-extra-kick', 'guan-extra-shoulder', 'guan-extra-burst',
+    'lu', 'lu-extra-walk', 'lu-extra-swing', 'lu-extra-grab', 'lu-extra-spin',
+  ]) {
     scene.load.atlas(key, `art/${key}.webp`, `art/${key}.json`)
   }
   scene.load.json('motion', 'art/motion.json')
@@ -39,17 +42,35 @@ const walkBoots = [
   [-6, 5], [-12, 34], [-24, 56], [-37, 65], [-52, 61],
 ]
 
+const luBoots = [
+  [12, 35], [15, 25], [4, 16], [-14, 59], [-26, 70], [-39, 69], [-49, 62], [-58, 49],
+  [-57, 38], [-41, 28], [-17, 19], [0, 8], [5, 14], [-13, 50], [-25, 52], [-27, 47],
+]
+
+// Keep variable-duration frames (notably Lü Bu's second step) in the loop.
+function strideIndex(ticks: number, durations: number[]) {
+  const cycle = durations.reduce((sum, ms) => sum + ms, 0)
+  let time = (ticks * 1000 / 60) % cycle
+  for (let i = 0; i < durations.length; i++) {
+    if (time + 1e-6 < durations[i]) return i
+    time -= durations[i]
+  }
+  return 0
+}
+
 class Actor {
   private readonly motion: Motion
   private readonly body: Phaser.GameObjects.Image
   private readonly shade: Phaser.GameObjects.Image
   private readonly boots: Phaser.GameObjects.Image[]
   private readonly dust: Phaser.GameObjects.Image[]
-  private readonly clips: Record<string, { fps: number; frames: string[] }>
+  private readonly clips: Record<string, { fps: number; frames: string[]; timing: { durationMs: number }[] }>
+  private readonly strideTimes: number[]
 
   constructor(scene: Phaser.Scene, private key: 'guan' | 'lu') {
     this.motion = scene.cache.json.get('motion')[key]
     this.clips = scene.cache.json.get('extra').actors[key].actions
+    this.strideTimes = this.clips.walk.timing.map(frame => frame.durationMs)
     this.body = scene.add.image(0, 0, key, this.motion.idle)
       .setDisplayOrigin(this.motion.originX, this.motion.originY)
     this.shade = scene.add.image(0, 0, 'shade').setDisplaySize(325, 55).setAlpha(0.68)
@@ -57,7 +78,7 @@ class Actor {
     this.dust = [0, 1, 2, 3].map(() => scene.add.image(0, 0, 'dust'))
   }
 
-  draw(f: Fighter) {
+  draw(f: Fighter, phase = 1) {
     const { x, y, face, age, action } = f
     const m = this.motion
     let atlas: string = this.key
@@ -72,10 +93,11 @@ class Actor {
       // Enter the stride on its widest stance, not mid-leg-crossing.
       const walk = this.clips.walk
       const stride = action === 'dash' ? age * 3 : age
-      const index = (Math.floor(stride * walk.fps / 60) + walk.frames.length - 1) % walk.frames.length
+      const index = this.key === 'lu' ? strideIndex(age + 35, this.strideTimes)
+        : (Math.floor(stride * walk.fps / 60) + walk.frames.length - 1) % walk.frames.length
       atlas = `${this.key}-extra-walk`
       frame = walk.frames[index]
-      feet = walkBoots[index]
+      feet = this.key === 'lu' ? luBoots[index] : walkBoots[index]
       puff = (age % 37.5) / 23
       if (action === 'dash') tilt = 0.12 * Math.sin(Math.PI * age / 18)
     } else if (action === 'shoulder' || action === 'burst' || action === 'kick' || action === 'jump') {
@@ -90,6 +112,30 @@ class Actor {
         puff = (age - 38) / 16
         if (index >= 3 && index <= 12) feet = [0, 16]
       } else puff = (age - 3) / 26
+    } else if (action === 'swing' || action === 'spin' || action === 'grab') {
+      const clip = this.clips[action]
+      atlas = `lu-extra-${action}`
+      let index = Math.floor(age * clip.fps / 60)
+      if (action === 'grab') {
+        // Fingers close on 10; play the extended fist through 13, then retract on release.
+        if (age >= 25) index = age < 40 ? 10 + Math.floor((age - 25) * 4 / 15) : 14 + Math.floor((age - 40) / 4)
+        feet = [-66, 89]
+      } else if (action === 'swing') {
+        feet = [-40, 104]
+        puff = (age - 29) / 26
+      } else {
+        feet = index < 4 ? [-31, 55] : index < 13 ? [0, 56] : [-32, 55]
+        puff = (age - 29) / 34
+        // A spent, lower stance distinguishes the punishable end of Breakaway.
+        compress = 0.075 * Math.max(0, Math.min(1, (age - 60) / 15, (128 - age) / 28))
+      }
+      frame = clip.frames[Math.min(index, clip.frames.length - 1)]
+    } else if (action === 'held') {
+      tilt = 0.05 * age / 15
+    } else if (action === 'thrown') {
+      // The simulation owns the entire arc. Arrive in the down-15 pose at landing.
+      fall = age / 20
+      tilt = 0.05 * (1 - fall) - Math.PI * 0.47 * fall
     } else if (action === 'guard') {
       const brace = Math.max(0, Math.min(1, (age + 1) / 6, (48 - age) / 6))
       frame = m.frames[Math.round(4 * brace)]
@@ -115,7 +161,12 @@ class Actor {
     }
 
     const breath = action === 'idle' ? 0.006 * Math.sin(age / 17) : 0
-    const attacking = ['strike', 'rush', 'kick', 'burst', 'shoulder'].includes(action)
+    if (action === 'idle' && phase > 1) {
+      // Set the shaft across the chest, then lower into a wider offensive stance.
+      frame = m.frames[phase === 2 ? 3 : 7]
+      if (phase === 3) feet = [-64, 101]
+    }
+    const attacking = ['strike', 'rush', 'kick', 'burst', 'shoulder', 'grab', 'swing', 'spin'].includes(action)
     this.body.setTexture(atlas, frame).setDisplayOrigin(m.originX, m.originY)
       .setPosition(x + face * 110 * fall, y - f.z - 52 * fall)
       .setScale(face * m.displayScale, m.displayScale * (1 + breath - compress - 0.025 * recoil))
@@ -146,6 +197,6 @@ export class Actors {
 
   draw(game: Duel) {
     this.player.draw(game.player)
-    this.boss.draw(game.boss)
+    this.boss.draw(game.boss, game.phase)
   }
 }
