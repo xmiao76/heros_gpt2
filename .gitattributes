@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+/evidence/g5/SHA256SUMS text eol=lf
+/public/art/*.json text eol=lf
+*.zip binary

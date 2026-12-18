@@ -1,0 +1,54 @@
+{
+  "url": "http://localhost:4173/",
+  "method": "Headless installed browsers, keyboard exchange and controls, fixture outcomes, retries, records and denied storage.",
+  "results": [
+    {
+      "channel": "chrome",
+      "width": 1280,
+      "height": 720,
+      "out": "evidence/g5/chrome-1280",
+      "status": "pass",
+      "browser": "159.0.8154.108",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "exchangeTicks": 166,
+      "checkpoints": 45,
+      "errors": []
+    },
+    {
+      "channel": "chrome",
+      "width": 1920,
+      "height": 1080,
+      "out": "evidence/g5/chrome-1920",
+      "status": "pass",
+      "browser": "159.0.8154.108",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "exchangeTicks": 178,
+      "checkpoints": 45,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "width": 1280,
+      "height": 720,
+      "out": "evidence/g5/msedge-1280",
+      "status": "pass",
+      "browser": "159.0.4402.55",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "exchangeTicks": 165,
+      "checkpoints": 45,
+      "errors": []
+    },
+    {
+      "channel": "msedge",
+      "width": 1920,
+      "height": 1080,
+      "out": "evidence/g5/msedge-1920",
+      "status": "pass",
+      "browser": "159.0.4402.55",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "exchangeTicks": 179,
+      "checkpoints": 45,
+      "errors": []
+    }
+  ]
+}

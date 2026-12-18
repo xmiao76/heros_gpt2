@@ -1,0 +1,1326 @@
+{
+  "channel": "msedge",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "url": "http://localhost:4173/",
+  "browser": "159.0.4402.55",
+  "errors": [],
+  "checkpoints": [
+    {
+      "label": "opening",
+      "mode": "start",
+      "tick": 0,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 0\nLü Bu\n100%\n60\n30\nPress Enter to fight\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 0\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "gameplay",
+      "mode": "play",
+      "tick": 125,
+      "player": {
+        "x": 590,
+        "y": 576,
+        "z": 0,
+        "face": 1,
+        "action": "walk",
+        "age": 32,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 784,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "rush",
+        "age": 33,
+        "hp": 990,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 1,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:02.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n99%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "KeyD",
+      "mode": "play",
+      "tick": 9,
+      "player": {
+        "x": 473,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 9,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "KeyA",
+      "mode": "play",
+      "tick": 13,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 13,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.2 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "KeyW",
+      "mode": "play",
+      "tick": 18,
+      "player": {
+        "x": 464,
+        "y": 502,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 18,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.3 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "KeyS",
+      "mode": "play",
+      "tick": 23,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 23,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.3 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "ArrowRight",
+      "mode": "play",
+      "tick": 27,
+      "player": {
+        "x": 473,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 27,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.4 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "ArrowLeft",
+      "mode": "play",
+      "tick": 31,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 31,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.5 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "ArrowUp",
+      "mode": "play",
+      "tick": 37,
+      "player": {
+        "x": 464,
+        "y": 502,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 1,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 37,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.6 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "ArrowDown",
+      "mode": "play",
+      "tick": 42,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 42,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.7 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "pause",
+      "mode": "pause",
+      "tick": 42,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 42,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.7 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nPaused · Enter to resume · R to restart\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "focus-loss",
+      "mode": "pause",
+      "tick": 44,
+      "player": {
+        "x": 464,
+        "y": 514,
+        "z": 0,
+        "face": -1,
+        "action": "walk",
+        "age": 1,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 44,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.7 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nPaused · Enter to resume · R to restart\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "resume-with-key-held",
+      "mode": "play",
+      "tick": 54,
+      "player": {
+        "x": 464,
+        "y": 514,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 9,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 54,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.9 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "dash-ArrowLeft",
+      "mode": "play",
+      "tick": 10,
+      "player": {
+        "x": 447,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "dash",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 10,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "shoulder-ArrowLeft",
+      "mode": "play",
+      "tick": 14,
+      "player": {
+        "x": 419,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "shoulder",
+        "age": 3,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 14,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.2 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "dash-KeyD",
+      "mode": "play",
+      "tick": 10,
+      "player": {
+        "x": 481,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "dash",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 10,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "shoulder-KeyD",
+      "mode": "play",
+      "tick": 13,
+      "player": {
+        "x": 502,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "shoulder",
+        "age": 2,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 13,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.2 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "stationary-kick",
+      "mode": "play",
+      "tick": 20,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 11,
+        "face": 1,
+        "action": "kick",
+        "age": 14,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 20,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.3 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "moving-kick",
+      "mode": "play",
+      "tick": 20,
+      "player": {
+        "x": 524,
+        "y": 510,
+        "z": 11,
+        "face": 1,
+        "action": "kick",
+        "age": 14,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 20,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.3 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "burst",
+      "mode": "play",
+      "tick": 45,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "burst",
+        "age": 39,
+        "hp": 95,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 0,
+        "hp": 986,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n95%\nDUEL ON\nHuarong Road\n0:00.7 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n99%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "strike-1",
+      "mode": "play",
+      "tick": 28,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 22,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 2,
+        "hp": 990,
+        "protection": 0
+      },
+      "combo": 1,
+      "bestCombo": 1,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.4 · Combo 1 · Phase I\nFastest — · Longest 1\nLü Bu\n99%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "strike-2",
+      "mode": "play",
+      "tick": 66,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 22,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 2,
+        "hp": 980,
+        "protection": 0
+      },
+      "combo": 2,
+      "bestCombo": 2,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:01.1 · Combo 2 · Phase I\nFastest — · Longest 2\nLü Bu\n98%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "strike-3",
+      "mode": "play",
+      "tick": 104,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 22,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 2,
+        "hp": 970,
+        "protection": 0
+      },
+      "combo": 3,
+      "bestCombo": 3,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:01.7 · Combo 3 · Phase I\nFastest — · Longest 3\nLü Bu\n97%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "strike-4",
+      "mode": "play",
+      "tick": 142,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 22,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "down",
+        "age": 2,
+        "hp": 960,
+        "protection": 0
+      },
+      "combo": 4,
+      "bestCombo": 4,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:02.3 · Combo 4 · Phase I\nFastest — · Longest 4\nLü Bu\n96%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "knockdown",
+      "mode": "play",
+      "tick": 142,
+      "player": {
+        "x": 600,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 22,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "down",
+        "age": 2,
+        "hp": 960,
+        "protection": 0
+      },
+      "combo": 4,
+      "bestCombo": 4,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:02.3 · Combo 4 · Phase I\nFastest — · Longest 4\nLü Bu\n96%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "retry-r",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 4\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "Victory",
+      "mode": "end",
+      "tick": 66,
+      "player": {
+        "x": 500,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 20,
+        "hp": 1,
+        "protection": 0
+      },
+      "boss": {
+        "x": 720,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "combo": 1,
+      "bestCombo": 1,
+      "result": "Victory",
+      "ui": "Guan Yu\n1%\nDUEL ON\nHuarong Road\n0:01.1 · Combo 1 · Phase III\nFastest 0:01.1 · Longest 4\nLü Bu\n0%\n60\n30\nVictory · 0:01.1 · Best combo 1 · Enter to retry\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest 0:01.1 · Longest 4\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "Defeat",
+      "mode": "end",
+      "tick": 6,
+      "player": {
+        "x": 500,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "boss": {
+        "x": 718,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "rush",
+        "age": 28,
+        "hp": 1,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "Defeat",
+      "ui": "Guan Yu\n0%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 0 · Phase III\nFastest 0:01.1 · Longest 4\nLü Bu\n1%\n60\n30\nDefeat · 0:00.1 · Best combo 0 · Enter to retry\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest 0:01.1 · Longest 4\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "Draw",
+      "mode": "end",
+      "tick": 6,
+      "player": {
+        "x": 500,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "boss": {
+        "x": 718,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 1,
+      "result": "Draw",
+      "ui": "Guan Yu\n0%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 0 · Phase III\nFastest 0:01.1 · Longest 4\nLü Bu\n0%\n60\n30\nDraw · 0:00.1 · Best combo 1 · Enter to retry\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest 0:01.1 · Longest 4\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "faster",
+      "mode": "end",
+      "tick": 6,
+      "player": {
+        "x": 500,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 20,
+        "hp": 1,
+        "protection": 0
+      },
+      "boss": {
+        "x": 720,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "combo": 1,
+      "bestCombo": 1,
+      "result": "Victory",
+      "ui": "Guan Yu\n1%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 1 · Phase III\nFastest 0:00.1 · Longest 4\nLü Bu\n0%\n60\n30\nVictory · 0:00.1 · Best combo 1 · Enter to retry\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "records",
+      "mode": "start",
+      "tick": 0,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 0,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 0,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest 0:00.1 · Longest 4\nLü Bu\n100%\n60\n30\nPress Enter to fight\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest — · Longest 0\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Sound"
+    },
+    {
+      "label": "storage-denied",
+      "mode": "end",
+      "tick": 6,
+      "player": {
+        "x": 500,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "strike",
+        "age": 20,
+        "hp": 1,
+        "protection": 0
+      },
+      "boss": {
+        "x": 720,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "hit",
+        "age": 0,
+        "hp": 0,
+        "protection": 0
+      },
+      "combo": 1,
+      "bestCombo": 1,
+      "result": "Victory",
+      "ui": "Guan Yu\n1%\nDUEL ON\nHuarong Road\n0:00.1 · Combo 1 · Phase III\nFastest 0:00.1 · Longest 1\nLü Bu\n0%\n60\n30\nVictory · 0:00.1 · Best combo 1 · Enter to retry\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    },
+    {
+      "label": "retry-Enter",
+      "mode": "play",
+      "tick": 5,
+      "player": {
+        "x": 464,
+        "y": 510,
+        "z": 0,
+        "face": 1,
+        "action": "idle",
+        "age": 5,
+        "hp": 100,
+        "protection": 0
+      },
+      "boss": {
+        "x": 816,
+        "y": 510,
+        "z": 0,
+        "face": -1,
+        "action": "idle",
+        "age": 5,
+        "hp": 1000,
+        "protection": 0
+      },
+      "combo": 0,
+      "bestCombo": 0,
+      "result": "",
+      "ui": "Guan Yu\n100%\nDUEL ON\nHuarong Road\n0:00.0 · Combo 0 · Phase I\nFastest 0:00.1 · Longest 1\nLü Bu\n100%\n60\n30\nWASD / ↑←↓→ Move　 Double-tap ← / → to dash　 J Strike ×4 / dash rush　 K Jump then J Kick　 J + K Burst　 P / Esc Pause　 M Muted"
+    }
+  ],
+  "completed": true,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "canvas": {
+    "x": 0,
+    "y": 0,
+    "width": 1919.984375,
+    "height": 1079.984375
+  },
+  "exchangeTicks": 179
+}
