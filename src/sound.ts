@@ -12,17 +12,24 @@ export class Sound {
   private bus?: GainNode
   private grit?: AudioBuffer
 
-  enable() {
+  // Construction may synchronously open an audio device. Do this while the
+  // game loads, but defer resume and playback until a keyboard gesture.
+  prepare() {
     if (!window.AudioContext) return
-    if (!this.context) {
+    try {
       const ctx = this.context = new AudioContext()
       this.bus = ctx.createGain()
       this.bus.connect(ctx.destination)
       this.grit = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
       const samples = this.grit.getChannelData(0)
       for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+    } catch {
+      this.context = undefined // A disabled audio device must not prevent play.
     }
-    if (this.context.state === 'suspended') void this.context.resume().catch(() => {})
+  }
+
+  enable() {
+    if (this.context?.state === 'suspended') void this.context.resume().catch(() => {})
   }
 
   silence(off: boolean) {

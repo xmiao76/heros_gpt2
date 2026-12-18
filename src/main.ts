@@ -35,6 +35,7 @@ class Clearing extends Phaser.Scene {
   startedAt = 0
 
   preload() {
+    sound.prepare()
     this.load.image('road', 'art/road.webp')
     for (const clip of clips) {
       this.load.image(clip, `art/${clip}.webp`)

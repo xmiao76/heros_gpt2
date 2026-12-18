@@ -15,7 +15,7 @@
     },
     {
       "name": "pause",
-      "tick": 5,
+      "tick": 0,
       "mode": "paused",
       "playerHP": 100,
       "bossHP": 1200,
@@ -23,7 +23,7 @@
     },
     {
       "name": "chain",
-      "tick": 177,
+      "tick": 169,
       "mode": "fight",
       "playerHP": 100,
       "bossHP": 1152,
@@ -31,7 +31,7 @@
     },
     {
       "name": "draw",
-      "tick": 5,
+      "tick": 4,
       "mode": "draw",
       "playerHP": 0,
       "bossHP": 0,
@@ -47,7 +47,7 @@
     },
     {
       "name": "victory",
-      "tick": 7,
+      "tick": 8,
       "mode": "victory",
       "playerHP": 100,
       "bossHP": 0,
@@ -63,7 +63,7 @@
     }
   ],
   "saved": {
-    "fastest": 7,
+    "fastest": 8,
     "longest": 4,
     "muted": true
   },

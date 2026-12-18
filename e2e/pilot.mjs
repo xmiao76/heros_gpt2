@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const dir = 'verification/g1'
+const dir = process.env.CAPTURE_DIR || '.work/pilot'
 await mkdir(dir, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome' })
 const errors = []
