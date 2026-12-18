@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161610" />
+    <title>Duel on Huarong Road</title>
+    <link rel="icon" href="/crest.svg" />
+  </head>
+  <body>
+    <main id="arena" aria-label="Duel on Huarong Road">
+      <div id="stage"></div>
+      <div id="hud" hidden>
+        <header>
+          <section class="health jade">
+            <div><b>Guan Yu</b><span id="player-hp"></span></div>
+            <div class="track"><div id="player-bar"></div></div>
+            <small id="combo"></small>
+          </section>
+          <div class="dial"><time id="time">00:00</time></div>
+          <section class="health cinnabar">
+            <div><b>Lü Bu</b><span id="boss-hp"></span></div>
+            <div class="track"><div id="boss-bar"></div><i></i><i></i></div>
+            <small id="phase"></small>
+          </section>
+        </header>
+        <section id="opening">
+          <h1><img src="/crest.svg" alt="" />Duel on Huarong Road</h1>
+          <div class="prompt">Press <kbd>Enter</kbd> to fight</div>
+          <div class="guide">
+            <span><kbd>WASD</kbd> or arrows &nbsp;Move</span><span><kbd>J</kbd> Strike</span><span><kbd>K</kbd> Jump</span>
+            <span><kbd>J</kbd> + <kbd>K</kbd> Burst</span><span><kbd>P</kbd> Pause</span><span><kbd>M</kbd> Sound</span>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
