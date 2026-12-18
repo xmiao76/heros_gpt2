@@ -3,7 +3,7 @@ import type { Duel, Fighter } from './duel'
 
 export function preload(scene: Phaser.Scene) {
   scene.load.image('clearing', 'art/clearing.webp')
-  for (const key of ['guan', 'lu', 'guan-extra-walk']) {
+  for (const key of ['guan', 'lu', 'guan-extra-walk', 'guan-extra-kick', 'guan-extra-shoulder', 'guan-extra-burst']) {
     scene.load.atlas(key, `art/${key}.webp`, `art/${key}.json`)
   }
   scene.load.json('motion', 'art/motion.json')
@@ -45,11 +45,11 @@ class Actor {
   private readonly shade: Phaser.GameObjects.Image
   private readonly boots: Phaser.GameObjects.Image[]
   private readonly dust: Phaser.GameObjects.Image[]
-  private readonly walk: { fps: number; frames: string[] }
+  private readonly clips: Record<string, { fps: number; frames: string[] }>
 
   constructor(scene: Phaser.Scene, private key: 'guan' | 'lu') {
     this.motion = scene.cache.json.get('motion')[key]
-    this.walk = scene.cache.json.get('extra').actors.guan.actions.walk
+    this.clips = scene.cache.json.get('extra').actors[key].actions
     this.body = scene.add.image(0, 0, key, this.motion.idle)
       .setDisplayOrigin(this.motion.originX, this.motion.originY)
     this.shade = scene.add.image(0, 0, 'shade').setDisplaySize(325, 55).setAlpha(0.68)
@@ -65,13 +65,40 @@ class Actor {
     let feet = this.key === 'guan' ? [-81, 78] : [-55, 68]
     let recoil = 0
     let puff = -1
-    if (action === 'walk') {
+    let tilt = 0
+    let fall = 0
+    let compress = 0
+    if (action === 'walk' || action === 'dash') {
       // Enter the stride on its widest stance, not mid-leg-crossing.
-      const index = (Math.floor(age * this.walk.fps / 60) + this.walk.frames.length - 1) % this.walk.frames.length
-      atlas = 'guan-extra-walk'
-      frame = this.walk.frames[index]
+      const walk = this.clips.walk
+      const stride = action === 'dash' ? age * 3 : age
+      const index = (Math.floor(stride * walk.fps / 60) + walk.frames.length - 1) % walk.frames.length
+      atlas = `${this.key}-extra-walk`
+      frame = walk.frames[index]
       feet = walkBoots[index]
       puff = (age % 37.5) / 23
+      if (action === 'dash') tilt = 0.12 * Math.sin(Math.PI * age / 18)
+    } else if (action === 'shoulder' || action === 'burst' || action === 'kick' || action === 'jump') {
+      const name = action === 'jump' ? 'kick' : action
+      const clip = this.clips[name]
+      atlas = `${this.key}-extra-${name}`
+      let index = Math.min(clip.frames.length - 1, Math.floor(age * clip.fps / 60))
+      // A plain jump tucks and unfolds instead of extending the boot.
+      if (action === 'jump') index = Math.min(index, 6, 15 - index)
+      frame = clip.frames[index]
+      if (name === 'kick') {
+        puff = (age - 38) / 16
+        if (index >= 3 && index <= 12) feet = [0, 16]
+      } else puff = (age - 3) / 26
+    } else if (action === 'guard') {
+      const brace = Math.max(0, Math.min(1, (age + 1) / 6, (48 - age) / 6))
+      frame = m.frames[Math.round(4 * brace)]
+      compress = 0.045 * brace
+    } else if (action === 'down') {
+      const progress = Math.max(0, Math.min(1, age / 15, (60 - age) / 18))
+      fall = progress * progress * (3 - 2 * progress)
+      tilt = -Math.PI * 0.47 * fall
+      puff = (age - 12) / 26
     } else if (action === 'strike' || action === 'rush') {
       const index = Math.min(m.frames.length - 1, Math.floor(age * m.fps / 60))
       frame = m.frames[index]
@@ -88,11 +115,13 @@ class Actor {
     }
 
     const breath = action === 'idle' ? 0.006 * Math.sin(age / 17) : 0
+    const attacking = ['strike', 'rush', 'kick', 'burst', 'shoulder'].includes(action)
     this.body.setTexture(atlas, frame).setDisplayOrigin(m.originX, m.originY)
-      .setPosition(x, y).setScale(face * m.displayScale, m.displayScale * (1 + breath - 0.025 * recoil))
-      .setRotation(-face * 0.095 * recoil).setDepth(y + (action === 'strike' || action === 'rush' ? 0.5 : 0))
-    this.shade.setPosition(x + 10, y - 3)
-    this.boots.forEach((boot, i) => boot.setPosition(x + face * feet[i], y - 1))
+      .setPosition(x + face * 110 * fall, y - f.z - 52 * fall)
+      .setScale(face * m.displayScale, m.displayScale * (1 + breath - compress - 0.025 * recoil))
+      .setRotation(face * (tilt - 0.095 * recoil)).setDepth(y + (attacking ? 0.5 : 0))
+    this.shade.setPosition(x + 10, y - 3).setAlpha(0.68 - Math.min(0.3, f.z / 300))
+    this.boots.forEach((boot, i) => boot.setVisible(!f.z && !fall).setPosition(x + face * feet[i], y - 1))
     this.dust.forEach((cloud, i) => {
       const t = puff - i * 0.055
       cloud.setVisible(t > 0 && t < 1)
