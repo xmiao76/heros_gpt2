@@ -152,7 +152,7 @@ def pack(action, spec=None, registration=register, resolution=1.4):
         bottom = max(bottom,y+h)
     atlas.crop((0,0,atlas.width,bottom+2)).save(ART/f'{action}.webp', quality=91, method=5)
     data = dict(frames=frames, resolution=resolution, duration=tick, events=events)
-    (ART/f'{action}.json').write_text(json.dumps(data,indent=2)+'\n')
+    (ART/f'{action}.json').write_text(json.dumps(data,indent=2)+'\n', newline='\n')
     print(action, tick, len(frames), bottom)
 
 

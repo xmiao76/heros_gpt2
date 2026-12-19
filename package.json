@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "pilot": "node e2e/pilot.mjs",
-    "controls": "node e2e/controls.mjs"
+    "controls": "node e2e/controls.mjs",
+    "e2e": "node e2e/static.mjs"
   },
   "dependencies": { "phaser": "3.90.0" },
   "devDependencies": {
