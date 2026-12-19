@@ -72,7 +72,7 @@ test('Dragon Burst wins simultaneous inputs; cost once only on hit and never let
     if(guard)d.boss.enter('guard')
     d.player.hp=hp
     step(d,burst);assert.equal(d.player.action,'burst')
-    run(d,13);assert.equal(d.player.hp,hp)
+    run(d,gap < 0 ? 13 : 19);assert.equal(d.player.hp,hp);assert.equal(d.boss.hp,1200)
     d.step();assert.equal(d.player.hp,hp-cost)
     run(d,30);assert.equal(d.player.hp,hp-cost)
     assert.equal(d.boss.hp,!guard&&gap<=285?1170:1200)

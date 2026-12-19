@@ -112,8 +112,8 @@ test('guard ends at 50; early interrupted warnings have no delayed hit',()=>{
 })
 
 test('both active arcs deal one hit, spin covers the rear and leaves long recovery',()=>{
-  for(const [move,age,damage] of [['swing',38,10],['spin',40,15]]) {
-    const d=warning(move,move==='spin'?-170:200)
+  for(const [move,age,damage] of [['swing',38,10],['spin',40,15],['spin',51,15]]) {
+    const d=warning(move,age===51?-170:200)
     advance(d,age-1);assert.equal(d.player.hp,100)
     d.step();assert.equal(d.player.hp,100-damage)
     d.player.enter('idle');advance(d,18);assert.equal(d.player.hp,100-damage)

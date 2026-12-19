@@ -1,0 +1,77 @@
+{
+  "provider": "Muse Video",
+  "seconds": 2,
+  "image": "masters/<action prefix>-plate.png",
+  "promptFormat": "Join direction, the indicated grip (default both), and action prompt with single spaces.",
+  "direction": "Generate a 2 second video from this image. Photoreal live action. One action by exactly this same warrior. Locked-off static camera, absolutely no pan or zoom. Keep his face, costume, long polearm, scale and lighting constant. Keep his FULL BODY including both feet and entire weapon in frame the whole time. The background and floor must be the same uninterrupted flat pure magenta #ff00ff from start to finish, no shadows, no effects, no other people or objects.",
+  "grips": {
+    "both": "Both hands keep holding the same weapon throughout.",
+    "single": "His rear hand keeps holding the same halberd throughout. Keep both side blades and the spearhead intact."
+  },
+  "sourceFormat": "clips/<action>.mp4 unmodified; returned duration 4 seconds, 720x720, 24 fps unless noted.",
+  "inspection": "sheets/<action>.jpg samples every third decoded frame, with keyed backdrop and cropped vertical margins. Zero-based source pose suggestions only, not playback or damage timings.",
+  "actions": {
+    "lu-swing": {
+      "taskId": "muse-mxtlhjw8-xy5k9h",
+      "fullPrompt": "Generate a 2 second video from this image. Photoreal live action. One action by exactly this same warrior in profile facing left as the reference. Locked-off camera, absolutely no pan or zoom. Keep his face, plumes, costume, long halberd, scale and lighting constant. Keep his FULL BODY including both feet and entire weapon in frame the whole time. Background and floor must remain uninterrupted flat pure magenta #ff00ff, no shadows or effects, no other people or objects. Both hands keep holding the weapon throughout. One broad martial arts swing. Plant both feet. Raise his red-caped shoulders and draw the silver halberd back high, sweep it forcefully down and forward to the LEFT at chest height in one broad arc, follow through, then settle back into the starting guard. No spins.",
+      "limitations": "He sweeps with the butt spike, not the head. Restore the high blade and extending shaft in swing.py. The rising halberd also supplies a blocking pose and a salute."
+    },
+    "guan-burst": {
+      "taskId": "muse-mxtlkd69-o6m4lz",
+      "prompt": "Starting in profile facing RIGHT. One powerful 360 degree spinning horizontal guandao strike in place. He coils, then pivots his whole body around once, briefly showing his back, sweeping the crescent blade in a full circle at waist height. His green robes flare as he turns. Finish the sweep to the RIGHT then recover to the starting right-facing guard at center. Retain the single curved blade and red tassel.",
+      "suggestion": "12-21 coil, 24-39 back turn, 42-51 left sweep, 54-57 right strike, 60-72 follow-through, 75-84 guard.",
+      "limitations": "Blade crosses left frame edge around 48 and right around 57-66. Some pommel clipping at start. Repair via adjacent intact poses. Motion blur and perspective foreshortening during turns."
+    },
+    "lu-spin": {
+      "taskId": "muse-mxtlmq58-hc1p5l",
+      "prompt": "Starting in profile facing LEFT. One full 360 degree spinning breakaway sweep in place. He bends his knees, draws the halberd across his chest, then pivots his entire body once around, briefly showing his back. The halberd sweeps a wide horizontal circle as his red cape flares. Finish the sweep to the LEFT with a heavy follow-through, then regain his starting left-facing guard at center. Keep both side blades and the spearhead intact.",
+      "suggestion": "9-27 crouch, 30-33 left strike, 36-48 turn and rear sweep, 51-75 flourish, 78-84 left return, 87-93 guard.",
+      "limitations": "Head of polearm changes ends during flourish 51-66. Check grip continuity and repair, or compress this interval. Some tip clipping at 33, 69 and 81; cape ends shorter than at start."
+    },
+    "guan-kick": {
+      "taskId": null,
+      "recoveredFile": "muse-mxtlqexb-hqls83.mp4",
+      "prompt": "Facing RIGHT in profile. A single leaping front kick toward the RIGHT. He dips, jumps straight up with BOTH boots off the ground, drives his forward boot out horizontally to the right at chest height with the leg fully extended, other knee bent underneath. Retract the kick, land softly in place and return to his starting guard. Keep the same crescent polearm steady across his upper body above the kicking leg, blade pointing right. No weapon swings, no spins.",
+      "suggestion": "9-24 load, 27-30 lift, 33-45 tuck, 48-57 extension (51-54 clearest), 60 landing, 63-75 retract, 78-93 guard. Subtract source lift when registering game-controlled vertical motion.",
+      "limitations": "Tool interrupted before returning task ID. Only newer MP4 in Muse output recovered and confirmed by costume and actual leaping kick, not resubmitted. Body intact including head and boots in raw frames despite sheet crop. Blade tip crosses right boundary during much of 27-90; some tassel drift."
+    },
+    "lu-grab": {
+      "taskId": "muse-mxtwhyku-kk4rl1",
+      "grip": "single",
+      "prompt": "Facing LEFT in profile. Perform a single empty-handed grab-and-throw pantomime. The front hand lets go of the shaft and reaches LEFT at chest height, fingers spread. Close that free hand firmly around an INVISIBLE heavy weight. Bend knees then swing the same fist up over his head and open the palm to pitch the imaginary weight behind him toward the RIGHT. Keep the halberd low and steady in the other hand. Regain the starting left-facing guard. Remain centered and alone, with absolutely nothing visible in the grasping hand.",
+      "suggestion": "9-18 prepare, 21-33 reach left, 36 closed grasp (~225,274 in 720 square), 39-51 lift, 54 opening hand (~364,80), 57-60 release, 63-72 pitch right, 75-87 recover. Reverse reach for missed grab.",
+      "limitations": "Rear hand does the reaching while front holds weapon, opposite grip assignment to prompt but functional. Spear tip clipped around 39-63; raw frame retains the entire reaching hand above the sheet crop. Minor hand blur and cape shortening."
+    },
+    "guan-down": {
+      "taskId": "muse-mxtwkv9a-kidlmu",
+      "prompt": "Facing RIGHT in profile. A single controlled backward stage fall and recovery in place. He stumbles back to the LEFT, his knees buckle, he lands on his hips then lies flat on his back on the ground for a beat with his head to the LEFT and feet to the RIGHT, crescent polearm across his body. He rocks forward and springs back up into his starting right-facing guard. Keep the crescent blade with its red tassel pointing right throughout. No spins.",
+      "suggestion": "6-15 stumble, 18-27 hip drop and fall, 30-48 prone (42 still for defeat), 51-69 rise, 72-84 push up, 87-93 guard. Use blade from 42 to repair.",
+      "limitations": "One-handed hold while down. Pommel grazes left frame edge near 30-39, tip crosses right edge around 48-84. Avoid boot/robe blur around 81 if possible."
+    },
+    "lu-down": {
+      "taskId": "muse-mxtwnea7-h6aim5",
+      "prompt": "Facing LEFT in profile. A single controlled backward stage fall and recovery in place. He stumbles back to the RIGHT, his knees buckle, he lands on his hips then lies flat on his back on the ground for a beat with his head to the RIGHT and feet to the LEFT, halberd across his body. He rocks forward and springs back up into his starting left-facing guard. Keep both side blades and the spearhead intact, pointing left throughout. No spins.",
+      "suggestion": "9-24 recoil, 27-36 drop, 39-48 flat (45 still for defeat), 51-63 sit, 66-75 kneel, 78-90 recover.",
+      "limitations": "Plumes graze right edge at floor, and left spear tip clipped around 69 and 81-87. Cape drops faster than actor and ends less extended. Raw 45 includes both boots and both weapon ends."
+    },
+    "guan-shoulder": {
+      "taskId": "muse-mxtwqsyx-44gxq1",
+      "prompt": "Facing RIGHT in profile. One low driving shoulder body check toward the RIGHT. He draws the polearm back tight against his hips, bends deep at his knees, tucks his head, and thrusts his armored shoulder powerfully forward to the RIGHT, leaning far forward as his back leg pushes hard. One strong running stride in place as on a treadmill, then regain the starting guard at center. Lead with the shoulder, not the weapon. No weapon thrust or swing. Keep the single crescent blade and red tassel intact.",
+      "suggestion": "12-24 crouch, 27-33 driving step, accentuate lean around 30-39 to sell contact. 42-60 extra running footage useful for dash. 63-78 pull up, 81-93 guard.",
+      "limitations": "Reads as a low shoulder-led sprint rather than a single collision. Weapon carried one-handed while moving; blade extends ahead of shoulder and clips right edge for much of action. Repair or draw back blade, reinforce shoulder and use short hit-stop on contact."
+    },
+    "lu-step": {
+      "taskId": "muse-mxtwta7k-l059bs",
+      "prompt": "Facing LEFT in profile. Walk cycle in place as on a treadmill. Take exactly two heavy purposeful even strides to the LEFT with alternating boots convincingly lifting and planting, red cape flowing naturally behind to the right. Keep the same halberd steadily in this ready position with both side blades and spearhead intact. Stay centered. Finish in this same left-facing ready stance.",
+      "suggestion": "Loop 9-56, with passing poses 21 and 39, plants around 30 and 54. 60-93 settle to guard.",
+      "limitations": "Cape reaches right edge around 45-60 and spear point grazes left near 12-21 and 60. Align feet, account for different stride spans and varying cape width."
+    }
+  },
+  "stopped": {
+    "action": "guan-hit",
+    "taskId": "muse-mxu81t4z-g1elpc",
+    "prompt": "Facing RIGHT. A single quick flinch. He winces, twisting his chest away slightly and recoiling backwards to the left while keeping his feet firmly planted, his black beard and green robes fluttering, then settles back into the exact opening guard position. Keep the crescent blade and red tassel intact. Do not fall down.",
+    "limitations": "Request timed out with provider message stating weekly video limit reached and no flinch generated. No MP4 returned. Stopped immediately; no retry.",
+    "notSubmitted": ["lu-guard", "guan-win", "lu-win"]
+  }
+}

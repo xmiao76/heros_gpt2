@@ -31,8 +31,8 @@ def cut(i, raw):
     # x/y at socket, measured downward slope and start of contaminated region.
     repairs = {
         40:(574,286,-.32,548), 41:(605,289,-.29,573), 42:(653,282,-.28,581),
-        43:(687,279,-.26,602), 44:(748,275,-.24,646), 45:(819,264,-.205,692),
-        46:(871,263,-.16,705), 48:(910,271,-.105,708), 51:(917,257,-.153,709),
+        43:(687,279,-.26,602), 44:(748,275,-.24,646), 45:(887,250,-.205,692),
+        46:(906,257,-.16,705), 48:(910,271,-.105,708), 51:(917,257,-.153,709),
         56:(889,254,-.18,704), 59:(822,246,-.236,689), 61:(763,244,-.30,667),
         63:(702,251,-.327,655), 65:(645,251,-.345,612), 67:(610,244,-.369,566),
         69:(590,245,-.376,548), 71:(579,250,-.37,550), 74:(562,265,-.353,539)
@@ -51,7 +51,7 @@ def cut(i, raw):
 
 
 def rush(i, raw):
-    out = Image.new('RGBA', (880,720))
+    out = Image.new('RGBA', (970,720))
     if i == 50:
         # Close the slit at the original camera boundary before tapering it.
         raw.paste(raw.crop((678,278,700,318)), (698,278))
@@ -79,8 +79,23 @@ def rush(i, raw):
             rise = (.21 if i < 20 else 0) if i <= 26 else min(.55,(i-51)*.032)
             x = max(4, 4*(hi-lo))
             ImageDraw.Draw(out).polygon([(58-x,(lo+hi)/2-x*rise),(59,lo),(59,hi)], fill='#deddd7')
+    if 18 <= i <= 26 or 44 <= i <= 58:
+        # During the drive the camera foreshortens the polearm as the rear
+        # hand takes the weight. Extend just the shaft between head and fist.
+        tip = out.getbbox()[0]
+        extension = min(122, max(0, tip + 10))
+        if i in (18,58):
+            extension //= 2
+        revised = Image.new('RGBA', (970,720))
+        start, end = 58+149, 58+186
+        revised.paste(out.crop((0,0,start,720)), (0,0))
+        revised.paste(out.crop((start,0,end,720)).resize((end-start+extension,720)),(start,0))
+        revised.paste(out.crop((end,0,850,720)),(end+extension,0))
+        out = revised
+    else:
+        extension = 0
     ground = 633 if i < 28 else 643 if i < 60 else 651
-    return out,(413,ground)
+    return out,(413+extension,ground)
 
 
 # Source ordinal, hold (60 Hz ticks). Timeline is authoritative for playback.
@@ -107,18 +122,18 @@ def register(action, i, raw):
     raise ValueError(action)
 
 
-def pack(action):
-    scale, selection, holds, events = ACTIONS[action]
+def pack(action, spec=None, registration=register, resolution=1.4):
+    scale, selection, holds, events = spec or ACTIONS[action]
     frames = []
     atlas = Image.new('RGBA', (3200 if len(selection) > 30 else 2048,4096))
     x = y = 2
     bottom = tick = 0
     for n, (ordinal, duration) in enumerate(zip(selection, holds, strict=True)):
-        frame, (foot_x, foot_y) = register(action, ordinal, source(action, ordinal))
+        frame, (foot_x, foot_y) = registration(action, ordinal, source(action, ordinal))
         l,t,r,b = frame.getbbox()
-        # 1.4x internal raster for HD displays. Motion always uses a single
-        # clip-wide scale. The pivot, not the trim, determines placement.
-        k = scale * 1.4
+        # Oversample the sprites for HD displays. The pivot, not the trim,
+        # determines placement. Use a single scale throughout a clip.
+        k = scale * resolution
         # The walking take foreshortened the polearm. Match the opening
         # silhouette and shoulder width without changing ground height.
         kx = .453 * 1.4 if action == 'guan-step' else k
@@ -134,7 +149,7 @@ def pack(action):
         x += w + 4
         bottom = max(bottom,y+h)
     atlas.crop((0,0,atlas.width,bottom+2)).save(ART/f'{action}.webp', quality=91, method=5)
-    data = dict(frames=frames, resolution=1.4, duration=tick, events=events)
+    data = dict(frames=frames, resolution=resolution, duration=tick, events=events)
     (ART/f'{action}.json').write_text(json.dumps(data,indent=2)+'\n')
     print(action, tick, len(frames), bottom)
 

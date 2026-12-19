@@ -1,4 +1,4 @@
-# Huarong Road · exchange studies
+# Huarong Road · motion production archive
 
 **Production sources, not runtime dependencies.** See the [uncut game capture](../verification/g1/exchange.webm) for the opening, cut, stagger and counter-rush in both directions. The [costume test](costume-test.jpg) is a 1280 × 720 lighting and scale composite using the masters, **not** a screenshot from a running game.
 
@@ -15,6 +15,24 @@ The first native video request was rejected before generation. Muse Video then p
 | [Lü Bu reaction](clips/lu-hit.mp4) | `muse-mxsrq3pw-hcuhoh` | [recoil](sheets/lu-hit.jpg) | [WebP](../public/art/lu-hit.webp) · [JSON](../public/art/lu-hit.json) | 24 / 38 |
 | [Lü Bu rush](clips/lu-rush.mp4) | `muse-mxsrm47w-ju0s7y` | [rush](sheets/lu-rush.jpg) | [WebP](../public/art/lu-rush.webp) · [JSON](../public/art/lu-rush.json) | 31 / 118 |
 
+### Additional takes after the exchange review
+
+[Batch record](batch.json) contains task identifiers, prompts, original limitations and the quota stop. Each name below is a key in [the renderer’s pose selection](../src/poses.ts); original `clips/<key>.mp4` → `sheets/<key>.jpg` → `public/art/<key>.webp` with matching JSON. The ticks below are action-relative at 60 Hz; phase- or direction-dependent timing belongs to [the simulation](../src/duel.ts), not the video player.
+
+| Original | Sheet | Packer | Playable timeline |
+| --- | --- | --- | --- |
+| [guan-kick](clips/guan-kick.mp4) | [kick](sheets/guan-kick.jpg) | [leap](leap.py) | [66 poses](../public/art/guan-kick.json): jump 32–77 without extension, kick 0–31 with toe extended at 6–16; recovery stretches to landing |
+| [guan-shoulder](clips/guan-shoulder.mp4) | [drive](sheets/guan-shoulder.jpg) | [stride](stride.py) | [46 poses](../public/art/guan-shoulder.json): shoulder drive 7–16, running dash 33–53 |
+| [guan-burst](clips/guan-burst.mp4) | [turn](sheets/guan-burst.jpg) | [turns](turns.py) | [30 poses](../public/art/guan-burst.json): rear 14–16, front 20–22 |
+| [lu-swing](clips/lu-swing.mp4) | [swing](sheets/lu-swing.jpg) | [swing](swing.py) | [36 poses](../public/art/lu-swing.json): lift and rotate, butt spike leads 38–42 |
+| [lu-step](clips/lu-step.mp4) | [walk](sheets/lu-step.jpg) | [stride](stride.py) | [24 poses](../public/art/lu-step.json): two plants, speed adjusted per phase |
+| [lu-grab](clips/lu-grab.mp4) | [throw](sheets/lu-grab.jpg) | [grip](grip.py) | [57 poses](../public/art/lu-grab.json): grasp 34, release 52, damage on landing 76. Track the free hand each tick; a miss retracts instead of lifting |
+| [lu-spin](clips/lu-spin.mp4) | [turn](sheets/lu-spin.jpg) | [turns](turns.py) | [45 poses](../public/art/lu-spin.json): front 40–42, rear 51–53 |
+| [guan-down](clips/guan-down.mp4) | [fall](sheets/guan-down.jpg) | [fall](fall.py) | [55 poses](../public/art/guan-down.json): impact 20, prone 24, rise 34, guard 63; also supplies the two halves of a throw |
+| [lu-down](clips/lu-down.mp4) | [fall](sheets/lu-down.jpg) | [fall](fall.py) | [55 poses](../public/art/lu-down.json): same timing; complete live rise, not reversed descent |
+
+The first eight frames of Guan’s stumble and their return also serve as the light hit reaction. Lü’s Guard uses the early raised blocking position, holding the shaft diagonally before lowering. At KO the loser stays prone and the winner lifts his weapon (the end of the shoulder sequence in reverse for Guan, the rising phase of the swing for Lü). These are excerpts from the above footage, **not** four more original videos. A separate flinch request produced no clip when Muse ran out of weekly video allowance. The three other optional takes were not submitted; no rig fallback or additional provider requests were used. [Web Audio score and effects](../src/sound.ts) are original synthesis; no MP4 soundtrack is played.
+
 ## Reproduction without media services
 
 From the repository root in a clean virtual environment, with Python 3.12:
@@ -24,15 +42,23 @@ python -m pip install Pillow==13.0.0 numpy==2.5.5 imageio==2.38.2 imageio-ffmpeg
 python production-archive/plates.py
 python production-archive/decode.py guan-step guan-cut lu-hit lu-rush
 python production-archive/pack.py
+python production-archive/decode.py guan-kick guan-shoulder guan-burst guan-down lu-step lu-swing lu-grab lu-spin lu-down
+python production-archive/leap.py
+python production-archive/stride.py
+python production-archive/turns.py
+python production-archive/fall.py
+python production-archive/swing.py
+python production-archive/grip.py
+python production-archive/verify.py
 ```
 
-The first command after installation writes the conditioning plates, scale study and local road WebP. Decoding writes untrimmed, numbered PNGs under `.work/<action>/frames/` and generates inspection sheets showing every third frame with alternate light/dark mattes. The sheets crop vertical margins for comparison; the packer always reads the full numbered PNGs. The last command writes only runtime image data and timing to `public/art/`. No provider access, model credentials or video decoding is needed by a future game client.
+The first command after installation writes the conditioning plates, scale study and local road WebP. Decoding writes untrimmed, numbered PNGs under `.work/<action>/frames/` and generates inspection sheets showing every third frame with alternate light/dark mattes. The sheets crop vertical margins for comparison; the packer always reads the full numbered PNGs. The packers write only runtime image data and timing to `public/art/`. The last command checks original metadata, readability, transparency, gutters and tick markers. No provider access, model credentials or video decoding is needed by a future game client.
 
 ### Registration and remaining risks
 
 `source` indexes a decoded frame from zero. `at` is the first 60 Hz tick; `hold` is the number of ticks before the next pose. `x, y, w, h` describe the atlas rectangle in pixels. `px, py` locate the floor pivot **relative to that rectangle**. Use `resolution` for the raster-to-world scale; mirror about the pivot, not the bounding-box center. The handedness in the sources is right-facing for Guan Yu and left-facing for Lü Bu.
 
-The original strike drives the blade beyond the right edge. `pack.py` extends the canvas, reattaches the blade, tassel and shaft from the opening pose, and restores the pommel during the draw. The rush and flinch receive tip and cape edge repairs when the source crosses the camera boundary. Source motion includes blur and variations in cape length, grip and foot spacing. Recheck the attachments, stride loop, reaction, changing ground pivots, tip alignment and recovery transitions during real-time play. In particular, the strike's frame 45 at tick 17 is a **proposed** contact pose, not measured damage timing. Movement, contact and sound must be driven and verified by the game.
+The original strike drives the blade beyond the right edge. `pack.py` extends the canvas, reattaches the blade, tassel and shaft from the opening pose, and restores the pommel during the draw. The rush and flinch receive tip and cape edge repairs when the source crosses the camera boundary. Source motion includes blur and variations in cape length, grip and foot spacing. Recheck the attachments, stride loop, reaction, changing ground pivots, tip alignment and recovery transitions during real-time play. The strike's source frame 45 at tick 17 is the contact pose; compare the [first hit](../verification/g4/contacts/chain-cut-1-t21-row.jpg) at game tick 21 after keyboard buffering and startup. The second pass lengthens the exposed pole at contact and during the moving rush without changing either rooted stride. [Contact index](../verification/g4/contacts/index.json) gives the starting conditions and game ticks for each pose check.
 
 ## Verification record
 

@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const dir = 'verification/g2'
+const dir = process.env.CONTROLS_DIR || '.work/controls'
 await mkdir(dir, { recursive:true })
 const browser = await chromium.launch({channel:'chrome'})
 const viewport = {width:1280,height:720}
@@ -96,6 +96,7 @@ try {
     await until(()=>!document.getElementById('result').hidden)
     assert.equal(await page.evaluate(()=>duel.mode),result)
     assert.equal((await page.textContent('#outcome')).toLowerCase(),result)
+    await page.waitForTimeout(1450) // show settled poses, not just the KO frame
     await capture(result)
     await retry();await keys.up('ArrowDown')
     assert.equal(await page.evaluate(()=>duel.player.y),466)

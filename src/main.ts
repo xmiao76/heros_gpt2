@@ -3,9 +3,9 @@ import { Clock, Duel, Fighter } from './duel.ts'
 import { Controls, Records } from './controls.ts'
 import { Sound } from './sound.ts'
 import { hud } from './hud.ts'
+import { clips, pose } from './poses.ts'
 import './style.css'
 
-const clips = ['guan-step', 'guan-cut', 'lu-hit', 'lu-rush']
 interface Frame {
   x: number; y: number; w: number; h: number
   px: number; py: number; at: number; source: number
@@ -17,24 +17,9 @@ const controls = new Controls()
 const records = new Records()
 const sound = new Sound()
 
-function pose(f: Fighter, player: boolean) {
-  if (player) {
-    if (f.action === 'walk' || f.settling) return ['guan-step', f.strideTick] as const
-    if (f.action === 'dash' || f.action === 'shoulder') return ['guan-step', f.age * 2 % 46] as const
-    if (f.action === 'kick') return ['guan-step', 32] as const
-    if (f.action === 'burst') return ['guan-cut', f.age] as const
-    return ['guan-cut', f.action === 'cut' ? f.age : 0] as const
-  }
-  if (f.action === 'hit') return ['lu-hit', f.age] as const
-  if (f.action === 'idle' && duel.phase > 1) return ['lu-rush', duel.phase === 2 ? 20 : 29] as const
-  if (f.action === 'guard' && f.age < 50) return ['lu-rush', 29] as const
-  if (f.action === 'swing') return ['lu-rush', Math.max(0, 36 - Math.abs(f.age - 38))] as const
-  if (f.action === 'grab' || f.action === 'throw') return ['lu-rush', 36] as const
-  if (f.action === 'spin') return ['lu-hit', Math.min(f.age, 37)] as const
-  return ['lu-rush', f.action === 'rush' ? f.age : 0] as const
-}
-
 class Clearing extends Phaser.Scene {
+  finish = 0
+  dust: { image: Phaser.GameObjects.Image; birth: number; x: number; drift: number }[] = []
   clock = new Clock()
   actors: { image: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Image }[] = []
   startedAt = 0
@@ -75,6 +60,17 @@ class Clearing extends Phaser.Scene {
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, 2, 2)
     shadow.refresh()
+    const dirt = this.textures.createCanvas('dirt', 96, 52)!
+    const brush = dirt.context
+    const light = brush.createRadialGradient(48, 26, 0, 48, 26, 26)
+    light.addColorStop(0, '#edba81')
+    light.addColorStop(1, '#c9926500')
+    brush.fillStyle = light
+    brush.fillRect(0, 0, 96, 52)
+    dirt.refresh()
+    for (let i = 0; i < 8; i++) {
+      this.dust.push({ image: this.add.image(0, 0, 'dirt').setVisible(false), birth: -100, x: 0, drift: 0 })
+    }
     for (let i = 0; i < 2; i++) {
       this.actors.push({ image: this.add.image(0, 0, 'guan-cut', '0'), shadow: this.add.image(0, 0, 'shadow').setDepth(1) })
     }
@@ -105,6 +101,10 @@ class Clearing extends Phaser.Scene {
       if (duel.mode === 'fight' && prior !== 'fight') {
         this.clock.reset()
         this.startedAt = performance.now()
+        if (!duel.tick) {
+          this.finish = 0
+          for (const puff of this.dust) puff.birth = -100
+        }
       }
       if (!records.muted) sound.enable()
       sync()
@@ -118,16 +118,35 @@ class Clearing extends Phaser.Scene {
 
   display(f: Fighter, i: number) {
     const { image, shadow } = this.actors[i]
-    const [name, tick] = pose(f, !i)
+    const [name, tick] = pose(f, !i, duel, Math.floor(this.finish))
     const clip: Clip = this.cache.json.get(name)
     const index = clip.frames.findLastIndex(frame => frame.at <= tick)
     const frame = clip.frames[index]
     const dir = f.face * (i ? -1 : 1)
     const breathing = f.action === 'idle' ? 0.009 * Math.sin(duel.tick * .05 + i * 2) : 0
-    const scale = 1 / clip.resolution
+    const height = f.z * Math.max(0, 1 - this.finish / 16)
+    const top = f.y - height
+    // Fit occasional high peaks beneath the labels without lifting the soles.
+    const scale = Math.min(1 / clip.resolution, (top - 102) / frame.py)
+    const front = f.action === 'cut' || f.action === 'kick' || f.action === 'burst' || f.action === 'shoulder'
+    const reaching = duel.boss.action === 'grab' && Math.abs(duel.player.y - duel.boss.y) < 46
+    const depth = reaching || duel.player.action === 'held' ? duel.boss.y + i : f.y + (front ? 1 : 0)
     image.setTexture(name, String(index)).setOrigin(frame.px / frame.w, frame.py / frame.h)
-      .setScale(dir * scale, (1 + breathing) * scale).setPosition(f.x, f.y - f.z).setDepth(f.y + (f.action === 'cut' ? 1 : 0))
-    shadow.setPosition(f.x + 6, f.y - 3).setAlpha(1 - f.z / 220)
+      .setScale(dir * scale, (1 + breathing) * scale).setPosition(f.x, top).setDepth(depth)
+    shadow.setPosition(f.x + 6, f.y - 3).setAlpha(1 - height / 220)
+  }
+
+  scuff(f: Fighter) {
+    const fall = f.action === 'down' && f.age === (f.landed ? 0 : 20)
+    const ground = f.action === 'walk' && f.age % 22 === 2 || f.action === 'rush' && [40, 58, 83].includes(f.age)
+    if (!fall && !ground && !(f.action === 'dash' && !f.age)) return
+    if (fall && !f.landed) sound.play('land')
+    const puff = this.dust.find(p => duel.tick - p.birth > 26)
+    if (!puff) return
+    puff.birth = duel.tick
+    puff.drift = -f.face * (fall ? .4 : 1.1)
+    puff.x = f.x + puff.drift * 48
+    puff.image.setY(f.y - 4).setDepth(f.y + 2)
   }
 
   update(_time: number, delta: number) {
@@ -140,10 +159,22 @@ class Clearing extends Phaser.Scene {
         records.update(duel)
         sound.score(duel.phase, duel.tick)
         for (const cue of duel.cues) sound.play(cue)
+        this.scuff(duel.player)
+        this.scuff(duel.boss)
       })
+    } else if (duel.mode !== 'opening' && duel.mode !== 'paused') {
+      // Only the result animation advances. Combat and the clock stay frozen.
+      this.finish = Math.min(140, this.finish + delta * .06)
     }
-    this.display(duel.player, 0)
-    this.display(duel.boss, 1)
+    for (const puff of this.dust) {
+      const age = duel.tick + this.finish - puff.birth
+      puff.image.setVisible(age >= 0 && age < 26)
+      if (puff.image.visible) puff.image.setScale(1 + age * .09, .5 + age * .035)
+        .setX(puff.x + age * puff.drift).setAlpha(.29 * (1 - age / 26))
+    }
+    const trade = duel.trade && duel.tick - duel.trade.tick <= 1 && this.finish < 1 ? duel.trade.actors : undefined
+    this.display(trade?.[0] ?? duel.player, 0)
+    this.display(trade?.[1] ?? duel.boss, 1)
     hud(duel, records)
   }
 }

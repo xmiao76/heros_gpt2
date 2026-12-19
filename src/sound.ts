@@ -11,6 +11,7 @@ export class Sound {
   private context?: AudioContext
   private bus?: GainNode
   private grit?: AudioBuffer
+  private lastPhase = 1
 
   // Construction may synchronously open an audio device. Do this while the
   // game loads, but defer resume and playback until a keyboard gesture.
@@ -40,10 +41,12 @@ export class Sound {
   // battle develops. Advance on game beats only: no timers survive a pause.
   score(phase: number, tick: number) {
     const ctx = this.context, bus = this.bus
+    const change = phase > this.lastPhase
+    this.lastPhase = phase
     if (!ctx || !bus?.gain.value || ctx.state !== 'running') return
     const beat = [0, 32, 27, 22][phase]
-    if (tick % beat) return
-    const i = tick / beat
+    if (!change && tick % beat) return
+    const i = Math.floor(tick / beat)
     const phrase = [0, 7, 12, 14, 15, 12, 7, 5, 0, 5, 7, 12, 19, 15, 14, 7]
     const base = 146.83 * 2 ** (phrase[i % phrase.length] / 12)
     const now = ctx.currentTime
@@ -57,6 +60,11 @@ export class Sound {
       voice.connect(env).connect(bus)
       voice.start(now); voice.stop(now + length)
     }
+    if (change) {
+      note(220, .14, 1.8)
+      note(329.63, .1, 1.6)
+      note(phase === 2 ? 440 : 659.26, .11, 1.4)
+    }
     note(base, .055, 1.3)
     note(base * 2.004, .025, .42)
     if (i % 4 === 0 || phase > 1 && i % 2 === 0) note(73.42, .09, .8)
@@ -65,7 +73,7 @@ export class Sound {
 
   play(cue: Cue) {
     const ctx = this.context
-    if (!ctx || !this.bus || !this.bus.gain.value) return
+    if (!ctx || ctx.state !== 'running' || !this.bus || !this.bus.gain.value) return
     const [from, to, duration, volume] = tones[cue]
     const now = ctx.currentTime
     const gain = ctx.createGain()

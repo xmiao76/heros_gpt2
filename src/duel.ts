@@ -37,6 +37,8 @@ export class Fighter {
   settling = 0
   immunity = 0
   air = 0
+  landed = false
+  settleKick = 0
   vx = 0
   vy = 0
 
@@ -50,6 +52,8 @@ export class Fighter {
     this.action = action
     this.age = 0
     this.connected = false
+    this.landed = false
+    this.settleKick = 0
     if (action !== 'idle' && action !== 'cut') this.settling = 0
   }
 
@@ -74,28 +78,38 @@ export class Fighter {
 
 interface Attack {
   start: number; end: number; reach: number; height: number; damage: number
-  allSides?: boolean; knockdown?: boolean; depth?: number
+  rear?: [number, number]; knockdown?: boolean; depth?: number
 }
 const attacks: Partial<Record<Action, Attack>> = {
   cut:      { start: 17, end: 17, reach: 361, height: 80, damage: 12 },
   shoulder: { start: 7, end: 16, reach: 147, height: 55, damage: 19, knockdown: true },
   kick:     { start: 6, end: 16, reach: 170, height: 105, damage: 16 },
-  burst:    { start: 14, end: 22, reach: 285, height: 82, damage: 30, allSides: true, knockdown: true },
+  burst:    { start: 20, end: 22, reach: 285, height: 82, damage: 30, rear: [14, 16], knockdown: true },
   rush:     { start: 39, end: 77, reach: 207, height: 54, damage: 12, knockdown: true },
   swing:    { start: 38, end: 42, reach: 300, height: 78, damage: 10 },
-  spin:     { start: 40, end: 53, reach: 285, height: 100, damage: 15, depth: 68, allSides: true, knockdown: true },
+  spin:     { start: 40, end: 42, reach: 285, height: 100, damage: 15, depth: 68, rear: [51, 53], knockdown: true },
 }
 
 // Sample both fronts before applying either reaction. Ground-lane separation
 // is never cancelled by projected screen height, even during a jump.
 function contact(a: Fighter, target: Fighter) {
   const w = attacks[a.action]
-  if (!w || a.age < w.start || a.age > w.end || a.connected || target.protected) return
+  if (!w || a.connected || target.protected) return
   const gap = (target.x - a.x) * a.face
-  if ((!w.allSides && gap < 0) || Math.abs(gap) > w.reach) return
+  if (Math.abs(gap) > w.reach) return
+  // A spinning weapon sweeps opposite sides at different animation times.
+  if (gap < 0) {
+    if (!w.rear || a.age < w.rear[0] || a.age > w.rear[1]) return
+  } else if (a.age < w.start || a.age > w.end) return
   if (Math.abs(a.y - target.y) >= (w.depth ?? 46) || Math.abs(a.z - target.z) > w.height) return
   return w
 }
+
+// Measured from the restored lu-grab free hand in grip.py, throw ages 0–18.
+// Each point is [forward from pivot, height above ground] in game pixels.
+const grip = [[119,168],[119,167],[119,167],[119,167],[118,167],[116,168],[113,171],
+  [109,176],[103,183],[96,191],[89,202],[79,212],[70,222],[56,233],[42,243],
+  [30,253],[18,261],[6,269],[-3,275]]
 
 export class Duel {
   player = new Fighter(435, 1, 100)
@@ -107,6 +121,9 @@ export class Duel {
   phase = 1
   queued = false
   cues: Cue[] = []
+  // A trade resolves both fighters to reactions immediately. Keep the two
+  // striking poses for the first render following the contact tick.
+  trade?: { tick: number; actors: Fighter[] }
   history: Move[] = []
   transitions: number[] = []
   private turn = 0
@@ -148,7 +165,9 @@ export class Duel {
       p.move(p.vx, p.vy)
       p.z = 96 * p.air * (46 - p.air) / (23 * 23)
       if (p.air >= 46) {
+        const lateKick = p.action === 'kick' && p.age <= 18
         p.enter('idle')
+        if (lateKick) p.settleKick = 8
         p.air = 0
         this.cues.push('land')
       }
@@ -227,12 +246,20 @@ export class Duel {
     }
     const lift = Math.min(1, b.age / 18)
     const flight = Math.max(0, b.age - 18) / 24
-    const hand = clamp(b.x + b.face * 68, 200, 1080)
-    p.x = this.releaseX + (hand - this.releaseX) * lift + (this.landingX - hand) * flight
+    const [forward, up] = grip[Math.min(18, b.age)]
+    // Align the upper breastplate of the held pose to the free hand.
+    const collar = b.x + b.face * forward
+    const hand = clamp(collar, 200, 1080)
+    const catchUp = Math.min(1, (b.age + 1) / 4)
+    // The opening fingers continue to travel for a few frames. The released
+    // body must move clear of the hand, not coast at the speed of the arm.
+    const travel = flight * (1.75 - .75 * flight)
+    p.x = this.releaseX + (hand - this.releaseX) * catchUp + (this.landingX - hand) * travel
     p.y = this.releaseY + (b.y - this.releaseY) * lift
-    p.z = 60 * lift * (1 - flight) + 220 * flight * (1 - flight)
+    p.z = Math.max(0, up - 157) * lift * (1 - flight) + 225 * flight * (1 - flight)
     if (b.age === 42) {
       p.enter('down')
+      p.landed = true
       p.hp = Math.max(0, p.hp - 16)
       this.cues.push('land', 'hit')
     }
@@ -280,6 +307,9 @@ export class Duel {
     const { player: p, boss: b } = this
     const outgoing = contact(p, b)
     const incoming = contact(b, p)
+    if (outgoing && incoming) {
+      this.trade = { tick: this.tick, actors: [p, b].map(f => Object.assign(new Fighter(f.x, f.face, f.max), f)) }
+    }
     if (outgoing) {
       p.connected = true
       if (b.action === 'guard' && b.age < 50) {
