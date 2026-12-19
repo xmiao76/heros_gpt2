@@ -1,0 +1,259 @@
+﻿{
+  "method": "Scripted keyboard, 60 Hz: sidestep warnings, return, chain confirmed J hits. Not human play.",
+  "runs": [
+    {
+      "decisionTicks": 6,
+      "style": "pressure",
+      "outcome": "victory",
+      "ticks": 5955,
+      "seconds": 99.25,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 4,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 2277,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 3993,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 38,
+        "walk": 9,
+        "cut": 104
+      },
+      "bossActions": {
+        "idle": 27,
+        "hit": 75,
+        "down": 25,
+        "walk": 10,
+        "swing": 6,
+        "guard": 5,
+        "rush": 5,
+        "grab": 2,
+        "spin": 1
+      }
+    },
+    {
+      "decisionTicks": 9,
+      "style": "pressure",
+      "outcome": "victory",
+      "ticks": 6060,
+      "seconds": 101,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 4,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 2289,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 4008,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 40,
+        "walk": 11,
+        "cut": 104
+      },
+      "bossActions": {
+        "idle": 27,
+        "hit": 75,
+        "down": 25,
+        "walk": 10,
+        "swing": 6,
+        "guard": 5,
+        "rush": 5,
+        "grab": 2,
+        "spin": 1
+      }
+    },
+    {
+      "decisionTicks": 12,
+      "style": "pressure",
+      "outcome": "victory",
+      "ticks": 6009,
+      "seconds": 100.15,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 4,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 2277,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 3993,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 38,
+        "walk": 9,
+        "cut": 104
+      },
+      "bossActions": {
+        "idle": 29,
+        "hit": 75,
+        "down": 25,
+        "walk": 10,
+        "swing": 6,
+        "guard": 5,
+        "rush": 5,
+        "grab": 2,
+        "spin": 1
+      }
+    },
+    {
+      "decisionTicks": 6,
+      "style": "counter",
+      "outcome": "victory",
+      "ticks": 8073,
+      "seconds": 134.55,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 0,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 3117,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 5751,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 69,
+        "walk": 44,
+        "cut": 100
+      },
+      "bossActions": {
+        "idle": 32,
+        "walk": 15,
+        "swing": 9,
+        "hit": 75,
+        "down": 25,
+        "guard": 8,
+        "rush": 7,
+        "grab": 5,
+        "spin": 1
+      }
+    },
+    {
+      "decisionTicks": 9,
+      "style": "counter",
+      "outcome": "victory",
+      "ticks": 8175,
+      "seconds": 136.25,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 0,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 3153,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 5835,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 69,
+        "walk": 44,
+        "cut": 100
+      },
+      "bossActions": {
+        "idle": 34,
+        "walk": 8,
+        "swing": 9,
+        "hit": 75,
+        "down": 25,
+        "guard": 8,
+        "rush": 7,
+        "grab": 5,
+        "spin": 1
+      }
+    },
+    {
+      "decisionTicks": 12,
+      "style": "counter",
+      "outcome": "victory",
+      "ticks": 8661,
+      "seconds": 144.35,
+      "playerHp": 100,
+      "bossHp": 0,
+      "bestCombo": 4,
+      "fourHitChains": 25,
+      "hitsDealt": 100,
+      "hitsTaken": 0,
+      "blocks": 0,
+      "phases": [
+        {
+          "phase": 2,
+          "tick": 3597,
+          "bossHp": 720
+        },
+        {
+          "phase": 3,
+          "tick": 6441,
+          "bossHp": 360
+        }
+      ],
+      "playerActions": {
+        "idle": 73,
+        "walk": 48,
+        "cut": 100
+      },
+      "bossActions": {
+        "idle": 45,
+        "walk": 7,
+        "swing": 10,
+        "hit": 75,
+        "down": 25,
+        "guard": 9,
+        "rush": 8,
+        "grab": 4,
+        "spin": 2
+      }
+    }
+  ],
+  "fastestTicks": 5955,
+  "longestCombo": 4
+}

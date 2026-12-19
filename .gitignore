@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.work/
+.prior/
+before.zip
+__pycache__/
+*.tsbuildinfo
