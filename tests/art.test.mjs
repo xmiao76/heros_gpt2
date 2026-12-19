@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync, statSync} from 'node:fs'
 import {clips, pose} from '../src/poses.ts'
-import {Duel} from '../src/duel.ts'
+import {Duel, neutral} from '../src/duel.ts'
 
 const timelines = new Map(clips.map(key=>[key, JSON.parse(readFileSync(`public/art/${key}.json`))]))
 test('each playable clip has a complete local timeline, archived video and inspection sheet',()=>{
@@ -43,6 +43,49 @@ test('rotation markers agree with mirrored, one-sided damage arcs and a single c
       victim.enter('idle');victim.x=640+face*(rear?285:-285)
       for(let i=0;i<20;i++)d.step()
       assert.equal(victim.hp,hp)
+    }
+  }
+})
+
+test('jump interrupts retain height until landing and freeze combat on lethal contact',()=>{
+  for(const [move,start,tick,damage,fall] of [['spin',17,40,15,20],['swing',26,38,10,15]]) {
+    for(const lethal of [false,true]) {
+      const d=new Duel();d.restart()
+      const p=d.player, b=d.boss
+      b.hp=360;b.x=p.x+250;b.enter(move)
+      if(lethal)p.hp=damage
+      while(d.tick<tick-1)d.step({...neutral,jump:d.tick+1===start})
+      const z=p.z,hp=p.hp
+      assert(z>65);d.step()
+      assert(Math.abs(p.z-z)<5);assert.equal(p.hp,hp-damage)
+      assert.equal(d.mode,lethal?'defeat':'fight')
+      if(lethal) {
+        const end=structuredClone(d)
+        for(let i=0;i<80;i++)d.step()
+        assert.deepEqual(structuredClone(d),end)
+        assert.deepEqual(pose(p,true,d,24),['guan-down',24])
+        d.restart();assert.equal(d.player.z,0);assert.equal(d.player.fallFrom,0)
+      } else {
+        for(let i=1;i<=fall;i++) {
+          const prev=p.z;d.step();assert.equal(p.hp,hp-damage)
+          assert(prev>p.z && prev-p.z<11);assert.equal(p.z>0,i<fall)
+        }
+        for(let i=fall;i<64;i++)d.step()
+        assert.equal(p.action,'idle');assert.equal(p.protected,move==='spin')
+      }
+    }
+  }
+})
+
+test('jump kick reaches the leading helmet edge but not beyond, in both directions',()=>{
+  for(const dir of [-1,1]) for(const gap of [186,187]) {
+    const d=new Duel();d.restart();const p=d.player,b=d.boss
+    p.face=dir;b.x=p.x+dir*gap;b.face=-dir
+    d.step({...neutral,jump:true})
+    for(let t=0;t<17;t++)d.step()
+    d.step({...neutral,strike:true})
+    for(let i=1;i<=22;i++) {
+      d.step();assert.equal(b.hp,gap===186 && i>=6 ? 1184 : 1200)
     }
   }
 })

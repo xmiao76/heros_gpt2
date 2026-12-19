@@ -11,7 +11,7 @@ The first native video request was rejected before generation. Muse Video then p
 | Source | Muse task | Sampling sheet | Atlas and timing | Selected poses / proposed ticks |
 | --- | --- | --- | --- | --- |
 | [Guan Yu approach](clips/guan-step.mp4) | `muse-mxsro391-z5nlfw` | [walk](sheets/guan-step.jpg) | [WebP](../public/art/guan-step.webp) · [JSON](../public/art/guan-step.json) | 23 / 46 |
-| [Guan Yu strike](clips/guan-cut.mp4) | `muse-mxsrj49w-23ca7c` | [strike](sheets/guan-cut.jpg) | [WebP](../public/art/guan-cut.webp) · [JSON](../public/art/guan-cut.json) | 27 / 36 |
+| [Guan Yu strike](clips/guan-cut.mp4) | `muse-mxsrj49w-23ca7c` | [strike](sheets/guan-cut.jpg) | [WebP](../public/art/guan-cut.webp) · [JSON](../public/art/guan-cut.json) | 22 / 36 |
 | [Lü Bu reaction](clips/lu-hit.mp4) | `muse-mxsrq3pw-hcuhoh` | [recoil](sheets/lu-hit.jpg) | [WebP](../public/art/lu-hit.webp) · [JSON](../public/art/lu-hit.json) | 24 / 38 |
 | [Lü Bu rush](clips/lu-rush.mp4) | `muse-mxsrm47w-ju0s7y` | [rush](sheets/lu-rush.jpg) | [WebP](../public/art/lu-rush.webp) · [JSON](../public/art/lu-rush.json) | 31 / 118 |
 

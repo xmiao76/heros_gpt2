@@ -344,6 +344,52 @@
       "end": 51,
       "events": [
         [
+          34,
+          0,
+          16
+        ]
+      ],
+      "changes": [
+        [
+          34,
+          0,
+          16
+        ]
+      ],
+      "shots": [
+        {
+          "title": "kick-late",
+          "tick": 34,
+          "raw": "kick-late-t34.jpg",
+          "sheet": "kick-late-t34-row.jpg",
+          "crop": {
+            "x": 299,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            29,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick-last",
+      "gap": 340,
+      "keys": {
+        "0": "k",
+        "3": "d",
+        "17": "j"
+      },
+      "end": 51,
+      "events": [
+        [
           37,
           0,
           16
@@ -358,10 +404,10 @@
       ],
       "shots": [
         {
-          "title": "kick-late",
+          "title": "kick-last",
           "tick": 37,
-          "raw": "kick-late-t37.jpg",
-          "sheet": "kick-late-t37-row.jpg",
+          "raw": "kick-last-t37.jpg",
+          "sheet": "kick-last-t37-row.jpg",
           "crop": {
             "x": 306,
             "y": 90,
@@ -375,6 +421,50 @@
             37,
             38,
             39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-cut",
+      "gap": 200,
+      "keys": {
+        "0": "j"
+      },
+      "end": 41,
+      "events": [
+        [
+          21,
+          0,
+          12
+        ]
+      ],
+      "changes": [
+        [
+          21,
+          0,
+          12
+        ]
+      ],
+      "shots": [
+        {
+          "title": "close-cut",
+          "tick": 21,
+          "raw": "close-cut-t21.jpg",
+          "sheet": "close-cut-t21-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            16,
+            19,
+            20,
+            21,
+            22,
+            23
           ]
         }
       ]
@@ -812,6 +902,150 @@
             76,
             77,
             78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-spin",
+      "move": "spin",
+      "gap": 250,
+      "keys": {
+        "13": "k"
+      },
+      "end": 64,
+      "events": [
+        [
+          40,
+          15,
+          0
+        ],
+        [
+          57,
+          0,
+          0,
+          "descent",
+          48
+        ]
+      ],
+      "changes": [
+        [
+          40,
+          15,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "air-spin",
+          "tick": 40,
+          "raw": "air-spin-t40.jpg",
+          "sheet": "air-spin-t40-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            35,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "title": "air-spin / descent",
+          "tick": 57,
+          "raw": "air-spin-descent-t57.jpg",
+          "sheet": "air-spin-descent-t57-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            48,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-swing",
+      "move": "swing",
+      "gap": 250,
+      "keys": {
+        "22": "k"
+      },
+      "end": 64,
+      "events": [
+        [
+          38,
+          10,
+          0
+        ],
+        [
+          53,
+          0,
+          0,
+          "descent",
+          45
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "air-swing",
+          "tick": 38,
+          "raw": "air-swing-t38.jpg",
+          "sheet": "air-swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "title": "air-swing / descent",
+          "tick": 53,
+          "raw": "air-swing-descent-t53.jpg",
+          "sheet": "air-swing-descent-t53-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            45,
+            51,
+            52,
+            53,
+            54,
+            55
           ]
         }
       ]

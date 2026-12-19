@@ -33,7 +33,7 @@ export function pose(f: Fighter, player: boolean, duel: Duel, finish: number): P
       case 'held': return ['guan-down', Math.floor(age / 3)]
       case 'thrown': return ['guan-down', 6 + Math.floor(age * 14 / 24)]
       case 'dash': return ['guan-shoulder', 33 + age]
-      case 'shoulder': return ['guan-shoulder', age]
+      case 'shoulder': return ['guan-shoulder', Math.min(32, age)]
       case 'jump': return ['guan-kick', 32 + f.air]
       case 'kick': {
         const recovery = 46 - (f.air - age) - 17

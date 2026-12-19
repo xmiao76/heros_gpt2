@@ -124,7 +124,7 @@ class Clearing extends Phaser.Scene {
     const frame = clip.frames[index]
     const dir = f.face * (i ? -1 : 1)
     const breathing = f.action === 'idle' ? 0.009 * Math.sin(duel.tick * .05 + i * 2) : 0
-    const height = f.z * Math.max(0, 1 - this.finish / 16)
+    const height = f.z * Math.max(0, 1 - (this.finish / 20) ** 2)
     const top = f.y - height
     // Fit occasional high peaks beneath the labels without lifting the soles.
     const scale = Math.min(1 / clip.resolution, (top - 102) / frame.py)

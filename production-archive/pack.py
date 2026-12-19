@@ -25,7 +25,7 @@ def cut(i, raw):
     out = Image.new('RGBA', (1310, 720))
     out.paste(raw, (110, 0))
     if 22 <= i <= 39:
-        y = {24:452, 28:455, 32:452, 36:454, 38:455, 39:455}[i]
+        y = {24:452, 28:455, 32:452, 36:454, 37:455, 38:455, 39:455}[i]
         tip = source('guan-cut',0).crop((0,425,83,490))
         graft(out, tip, (55,27), (105,y+2), -.012)
     # x/y at socket, measured downward slope and start of contaminated region.
@@ -105,8 +105,10 @@ ACTIONS = {
     'lu-rush': (.49, list(range(0,28,2))+list(range(44,78,2)),
                 [5,5,5,5,5,4,4,3,3,3,3,3,3,3]+[3]*16+[16],
                 {'warning':0,'drive':39,'brake':78,'settle':102}),
-    'guan-cut': (.45, [18,24,28,32,36,38,39,40,41,42,43,44,45,46,48,51,56,59,61,63,65,67,69,71,74,84,93],
-                 [2,2,2,2,2,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,2,2], {'contact':17}),
+    # Keep the head drawn back until the last two ticks. Source 38–42 already
+    # crosses a closing opponent; using every frame there telegraphs a false hit.
+    'guan-cut': (.45, [18,24,28,32,36,37,43,45,46,48,51,56,59,61,63,65,67,69,71,74,84,93],
+                 [3,3,3,3,2,2,1,1,1,2,2,1,1,1,1,1,1,1,1,1,2,2], {'contact':17}),
 }
 
 

@@ -18,7 +18,9 @@ const cases = [
   { id: 'shoulder-late', gap: 330, keys: {0:'d', 1:'d', 3:'j'}, end: 41, events: [[23,0,19]] },
   { id: 'kick', gap: 160, keys: {0:'k', 10:'j'}, end: 51, events: [[20,0,16]] },
   { id: 'kick-apex', gap: 275, keys: {0:'k', 3:'d', 17:'j'}, end: 51, events: [[27,0,16]] },
-  { id: 'kick-late', gap: 324, keys: {0:'k', 3:'d', 17:'j'}, end: 51, events: [[37,0,16]] },
+  { id: 'kick-late', gap: 324, keys: {0:'k', 3:'d', 17:'j'}, end: 51, events: [[34,0,16]] },
+  { id: 'kick-last', gap: 340, keys: {0:'k', 3:'d', 17:'j'}, end: 51, events: [[37,0,16]] },
+  { id: 'close-cut', gap: 200, keys: {0:'j'}, end: 41, events: [[21,0,12]] },
   { id: 'burst-front', gap: 260, keys: {0:'j+k'}, end: 46, events: [[21,5,30]] },
   { id: 'burst-rear', gap: -260, keys: {0:'j+k'}, end: 46, events: [[15,5,30]] },
   { id: 'swing', move: 'swing', gap: 250, end: 84, events: [[38,10,0]] },
@@ -29,6 +31,8 @@ const cases = [
   { id: 'spin-rear', move: 'spin', gap: -250, end: 126, events: [[51,15,0]] },
   { id: 'throw', move: 'grab', gap: 125, end: 126,
     events: [[34,0,0,'catch'], [52,0,0,'release',43], [76,16,0,'landing',61]] },
+  { id: 'air-spin', move: 'spin', gap: 250, keys: {13:'k'}, end: 64, events: [[40,15,0], [57,0,0,'descent',48]] },
+  { id: 'air-swing', move: 'swing', gap: 250, keys: {22:'k'}, end: 64, events: [[38,10,0], [53,0,0,'descent',45]] },
   { id: 'trade-swing', move: 'swing', gap: 250, keys: {17:'j'}, end: 60, events: [[38,10,12]] },
   { id: 'trade-rush', move: 'rush', gap: 260, keys: {18:'j'}, end: 60, events: [[39,12,12]] },
 ]
@@ -92,7 +96,7 @@ async function sheet({ title, tick, crop, frames }) {
 let bytes = 0
 async function save(name, data) {
   bytes += Buffer.byteLength(data)
-  assert(bytes < 30_000_000, 'Contact evidence exceeds 30 MB')
+  assert(bytes < 40_000_000, 'Contact evidence exceeds 40 MB')
   await writeFile(join(dir,name), data)
 }
 await mkdir(dir,{ recursive:true })
@@ -181,6 +185,16 @@ try {
     if (JSON.stringify(expected) !== JSON.stringify(changes)) errors.push(`${id}: expected ${JSON.stringify(expected)}, saw ${JSON.stringify(changes)}`)
     if (id === 'throw' && (rows[34].player.action !== 'held' || rows[52].player.action !== 'thrown' ||
         rows[75].player.z <= 0 || rows[76].player.z !== 0 || rows[76].player.action !== 'down')) errors.push('throw: catch, release or landing mismatch')
+    if (id.startsWith('air-')) {
+      const hit = events[0][0], land = hit + (scenario.move === 'spin' ? 20 : 15)
+      assert(rows[hit].player.z > 70)
+      for (let t = hit; t <= land; t++) {
+        const { player:p } = rows[t]
+        assert.equal(p.z > 0, t < land)
+        assert(Math.abs(p.v[2]) < 11, `${id}: vertical discontinuity at ${t}`)
+        assert.equal(p.draw.y, p.y - p.z)
+      }
+    }
     runs.push({ ...scenario, changes, shots })
     console.log(id, changes)
   }

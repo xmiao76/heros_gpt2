@@ -37,6 +37,7 @@ export class Fighter {
   settling = 0
   immunity = 0
   air = 0
+  fallFrom = 0
   landed = false
   settleKick = 0
   vx = 0
@@ -53,6 +54,7 @@ export class Fighter {
     this.age = 0
     this.connected = false
     this.landed = false
+    this.fallFrom = action === 'down' || action === 'hit' ? this.z : 0
     this.settleKick = 0
     if (action !== 'idle' && action !== 'cut') this.settling = 0
   }
@@ -65,6 +67,12 @@ export class Fighter {
   advance() {
     this.age++
     if (this.immunity > 0) this.immunity--
+    if (this.z > 0 && (this.action === 'down' || this.action === 'hit')) {
+      // Preserve takeoff height on interruption. Accelerate into the ground
+      // on the fall clip's impact frame, or onto the feet for a light hit.
+      const landing = this.action === 'down' ? 20 : 15
+      this.z = this.fallFrom * Math.max(0, 1 - (this.age / landing) ** 2)
+    }
     if (this.action === 'down' && this.age >= 64) {
       this.enter('idle')
       this.immunity = 22
@@ -83,7 +91,8 @@ interface Attack {
 const attacks: Partial<Record<Action, Attack>> = {
   cut:      { start: 17, end: 17, reach: 361, height: 80, damage: 12 },
   shoulder: { start: 7, end: 16, reach: 147, height: 55, damage: 19, knockdown: true },
-  kick:     { start: 6, end: 16, reach: 170, height: 105, damage: 16 },
+  // 166–172 px to the toe plus the leading edge of the target's helmet.
+  kick:     { start: 6, end: 16, reach: 186, height: 105, damage: 16 },
   burst:    { start: 20, end: 22, reach: 285, height: 82, damage: 30, rear: [14, 16], knockdown: true },
   rush:     { start: 39, end: 77, reach: 207, height: 54, damage: 12, knockdown: true },
   swing:    { start: 38, end: 42, reach: 300, height: 78, damage: 10 },
@@ -331,7 +340,7 @@ export class Duel {
       p.hp = Math.max(0, p.hp - incoming.damage)
       this.breakChain()
       p.enter(incoming.knockdown ? 'down' : 'hit')
-      p.z = p.air = 0
+      p.air = 0
       this.cues.push('hit')
     }
     if (!p.hp || !b.hp) this.mode = p.hp ? 'victory' : b.hp ? 'defeat' : 'draw'
