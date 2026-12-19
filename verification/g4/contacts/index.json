@@ -1,0 +1,911 @@
+{
+  "url": "http://127.0.0.1:43816/",
+  "chrome": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "hz": 60,
+  "method": "Scripted initial positions, boss move at age 0 and phase HP. Keyboard at listed tick after render. Real Phaser canvas/HUD, Playwright virtual clock. Inspect pixels for contact; HP and tick checks do not establish visual alignment.",
+  "legend": "events and changes: [tick, Guan HP lost, Lü HP lost]. trace.jsonl: one row per 60 Hz tick, including staged tick 0. v / Δxyz = actual root movement in px per tick (x, lane, height); dhp = signed HP delta. draw = live atlas key, zero-based frame, frame start, source pose and display transform. HUD read back each tick. Raw JPEGs are full screenshots. Rows are fixed 1:1 crops; t+0 is event tick.",
+  "runs": [
+    {
+      "id": "chain",
+      "gap": 350,
+      "keys": {
+        "0": "j",
+        "26": "j",
+        "62": "j",
+        "98": "j"
+      },
+      "end": 149,
+      "events": [
+        [
+          21,
+          0,
+          12,
+          "cut-1"
+        ],
+        [
+          57,
+          0,
+          12,
+          "cut-2"
+        ],
+        [
+          93,
+          0,
+          12,
+          "cut-3"
+        ],
+        [
+          129,
+          0,
+          12,
+          "cut-4"
+        ]
+      ],
+      "changes": [
+        [
+          21,
+          0,
+          12
+        ],
+        [
+          57,
+          0,
+          12
+        ],
+        [
+          93,
+          0,
+          12
+        ],
+        [
+          129,
+          0,
+          12
+        ]
+      ],
+      "shots": [
+        {
+          "title": "chain / cut-1",
+          "tick": 21,
+          "raw": "chain-cut-1-t21.jpg",
+          "sheet": "chain-cut-1-t21-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            16,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "title": "chain / cut-2",
+          "tick": 57,
+          "raw": "chain-cut-2-t57.jpg",
+          "sheet": "chain-cut-2-t57-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            52,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        {
+          "title": "chain / cut-3",
+          "tick": 93,
+          "raw": "chain-cut-3-t93.jpg",
+          "sheet": "chain-cut-3-t93-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            88,
+            91,
+            92,
+            93,
+            94,
+            95
+          ]
+        },
+        {
+          "title": "chain / cut-4",
+          "tick": 129,
+          "raw": "chain-cut-4-t129.jpg",
+          "sheet": "chain-cut-4-t129-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            124,
+            127,
+            128,
+            129,
+            130,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoulder",
+      "gap": 260,
+      "keys": {
+        "0": "d",
+        "1": "d",
+        "3": "j"
+      },
+      "end": 41,
+      "events": [
+        [
+          14,
+          0,
+          19
+        ]
+      ],
+      "changes": [
+        [
+          14,
+          0,
+          19
+        ]
+      ],
+      "shots": [
+        {
+          "title": "shoulder",
+          "tick": 14,
+          "raw": "shoulder-t14.jpg",
+          "sheet": "shoulder-t14-row.jpg",
+          "crop": {
+            "x": 279,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            9,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoulder-late",
+      "gap": 330,
+      "keys": {
+        "0": "d",
+        "1": "d",
+        "3": "j"
+      },
+      "end": 41,
+      "events": [
+        [
+          23,
+          0,
+          19
+        ]
+      ],
+      "changes": [
+        [
+          23,
+          0,
+          19
+        ]
+      ],
+      "shots": [
+        {
+          "title": "shoulder-late",
+          "tick": 23,
+          "raw": "shoulder-late-t23.jpg",
+          "sheet": "shoulder-late-t23-row.jpg",
+          "crop": {
+            "x": 315,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            18,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick",
+      "gap": 160,
+      "keys": {
+        "0": "k",
+        "10": "j"
+      },
+      "end": 51,
+      "events": [
+        [
+          20,
+          0,
+          16
+        ]
+      ],
+      "changes": [
+        [
+          20,
+          0,
+          16
+        ]
+      ],
+      "shots": [
+        {
+          "title": "kick",
+          "tick": 20,
+          "raw": "kick-t20.jpg",
+          "sheet": "kick-t20-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            15,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick-apex",
+      "gap": 275,
+      "keys": {
+        "0": "k",
+        "3": "d",
+        "17": "j"
+      },
+      "end": 51,
+      "events": [
+        [
+          27,
+          0,
+          16
+        ]
+      ],
+      "changes": [
+        [
+          27,
+          0,
+          16
+        ]
+      ],
+      "shots": [
+        {
+          "title": "kick-apex",
+          "tick": 27,
+          "raw": "kick-apex-t27.jpg",
+          "sheet": "kick-apex-t27-row.jpg",
+          "crop": {
+            "x": 282,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            22,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kick-late",
+      "gap": 324,
+      "keys": {
+        "0": "k",
+        "3": "d",
+        "17": "j"
+      },
+      "end": 51,
+      "events": [
+        [
+          37,
+          0,
+          16
+        ]
+      ],
+      "changes": [
+        [
+          37,
+          0,
+          16
+        ]
+      ],
+      "shots": [
+        {
+          "title": "kick-late",
+          "tick": 37,
+          "raw": "kick-late-t37.jpg",
+          "sheet": "kick-late-t37-row.jpg",
+          "crop": {
+            "x": 306,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            32,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burst-front",
+      "gap": 260,
+      "keys": {
+        "0": "j+k"
+      },
+      "end": 46,
+      "events": [
+        [
+          21,
+          5,
+          30
+        ]
+      ],
+      "changes": [
+        [
+          21,
+          5,
+          30
+        ]
+      ],
+      "shots": [
+        {
+          "title": "burst-front",
+          "tick": 21,
+          "raw": "burst-front-t21.jpg",
+          "sheet": "burst-front-t21-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            16,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burst-rear",
+      "gap": -260,
+      "keys": {
+        "0": "j+k"
+      },
+      "end": 46,
+      "events": [
+        [
+          15,
+          5,
+          30
+        ]
+      ],
+      "changes": [
+        [
+          15,
+          5,
+          30
+        ]
+      ],
+      "shots": [
+        {
+          "title": "burst-rear",
+          "tick": 15,
+          "raw": "burst-rear-t15.jpg",
+          "sheet": "burst-rear-t15-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            10,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "move": "swing",
+      "gap": 250,
+      "end": 84,
+      "events": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "swing",
+          "tick": 38,
+          "raw": "swing-t38.jpg",
+          "sheet": "swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rush",
+      "move": "rush",
+      "gap": 260,
+      "end": 118,
+      "events": [
+        [
+          39,
+          12,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          39,
+          12,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "rush",
+          "tick": 39,
+          "raw": "rush-t39.jpg",
+          "sheet": "rush-t39-row.jpg",
+          "crop": {
+            "x": 223,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            34,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rush-middle",
+      "move": "rush",
+      "gap": 400,
+      "end": 118,
+      "events": [
+        [
+          57,
+          12,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          57,
+          12,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "rush-middle",
+          "tick": 57,
+          "raw": "rush-middle-t57.jpg",
+          "sheet": "rush-middle-t57-row.jpg",
+          "crop": {
+            "x": 166,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            52,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rush-late",
+      "move": "rush",
+      "gap": 655,
+      "end": 118,
+      "events": [
+        [
+          77,
+          12,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          77,
+          12,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "rush-late",
+          "tick": 77,
+          "raw": "rush-late-t77.jpg",
+          "sheet": "rush-late-t77-row.jpg",
+          "crop": {
+            "x": 44,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            72,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spin-front",
+      "move": "spin",
+      "gap": 250,
+      "end": 126,
+      "events": [
+        [
+          40,
+          15,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          40,
+          15,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "spin-front",
+          "tick": 40,
+          "raw": "spin-front-t40.jpg",
+          "sheet": "spin-front-t40-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            35,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spin-rear",
+      "move": "spin",
+      "gap": -250,
+      "end": 126,
+      "events": [
+        [
+          51,
+          15,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          51,
+          15,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "spin-rear",
+          "tick": 51,
+          "raw": "spin-rear-t51.jpg",
+          "sheet": "spin-rear-t51-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            46,
+            49,
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "throw",
+      "move": "grab",
+      "gap": 125,
+      "end": 126,
+      "events": [
+        [
+          34,
+          0,
+          0,
+          "catch"
+        ],
+        [
+          52,
+          0,
+          0,
+          "release",
+          43
+        ],
+        [
+          76,
+          16,
+          0,
+          "landing",
+          61
+        ]
+      ],
+      "changes": [
+        [
+          76,
+          16,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "throw / catch",
+          "tick": 34,
+          "raw": "throw-catch-t34.jpg",
+          "sheet": "throw-catch-t34-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            29,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "title": "throw / release",
+          "tick": 52,
+          "raw": "throw-release-t52.jpg",
+          "sheet": "throw-release-t52-row.jpg",
+          "crop": {
+            "x": 255,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            43,
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "title": "throw / landing",
+          "tick": 76,
+          "raw": "throw-landing-t76.jpg",
+          "sheet": "throw-landing-t76-row.jpg",
+          "crop": {
+            "x": 367,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            61,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trade-swing",
+      "move": "swing",
+      "gap": 250,
+      "keys": {
+        "17": "j"
+      },
+      "end": 60,
+      "events": [
+        [
+          38,
+          10,
+          12
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          12
+        ]
+      ],
+      "shots": [
+        {
+          "title": "trade-swing",
+          "tick": 38,
+          "raw": "trade-swing-t38.jpg",
+          "sheet": "trade-swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trade-rush",
+      "move": "rush",
+      "gap": 260,
+      "keys": {
+        "18": "j"
+      },
+      "end": 60,
+      "events": [
+        [
+          39,
+          12,
+          12
+        ]
+      ],
+      "changes": [
+        [
+          39,
+          12,
+          12
+        ]
+      ],
+      "shots": [
+        {
+          "title": "trade-rush",
+          "tick": 39,
+          "raw": "trade-rush-t39.jpg",
+          "sheet": "trade-rush-t39-row.jpg",
+          "crop": {
+            "x": 223,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            34,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
