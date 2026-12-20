@@ -1,8 +1,8 @@
 import { clamp, type Duel, type Fighter } from './duel.ts'
 
 export const clips = [
-  'guan-step', 'guan-cut', 'guan-kick', 'guan-burst', 'guan-shoulder', 'guan-down',
-  'lu-step', 'lu-rush', 'lu-swing', 'lu-grab', 'lu-spin', 'lu-hit', 'lu-down',
+  'guan-step', 'guan-cut', 'guan-kick', 'guan-burst', 'guan-shoulder', 'guan-down', 'guan-hit', 'guan-win',
+  'lu-step', 'lu-rush', 'lu-swing', 'lu-grab', 'lu-spin', 'lu-hit', 'lu-down', 'lu-guard', 'lu-win',
 ] as const
 
 type Pose = [typeof clips[number], number]
@@ -14,19 +14,15 @@ export function pose(f: Fighter, player: boolean, duel: Duel, finish: number): P
   const down = player ? 'guan-down' : 'lu-down'
   if (finish > 0) {
     if (f.hp === 0) return [down, Math.min(24, (f.landed ? 20 : 0) + finish)]
-    // Finish the follow-through rather than freezing the winning strike. Salute
-    // with the raised guandao / upright halberd from the two live takes.
-    if (finish >= 32) {
-      const lift = Math.min(1, (finish - 32) / 36)
-      return player ? ['guan-shoulder', 32 - Math.round(lift * 4)] : ['lu-swing', Math.round(lift * 14)]
-    }
+    // Finish the winning strike before the salute. Use result time, not the
+    // frozen combat age. Both losers of a draw stay down.
+    if (finish >= 32) return [player ? 'guan-win' : 'lu-win', finish - 32]
   }
   if (f.action === 'down') {
     // The thrown fighter already completed the fall before hitting earth.
     return [down, f.landed ? Math.max(age, Math.min(24, age + 20)) : age]
   }
-  // A light hit plays only the first stumble, then regains the footing.
-  if (f.action === 'hit') return player ? ['guan-down', clamp(Math.min(age, Math.floor((24 - age) / 2)), 0, 8)] : ['lu-hit', age]
+  if (f.action === 'hit') return [player ? 'guan-hit' : 'lu-hit', age]
   if (player) {
     if (f.action === 'walk' || f.settling) return ['guan-step', f.strideTick]
     switch (f.action) {
@@ -48,8 +44,7 @@ export function pose(f: Fighter, player: boolean, duel: Duel, finish: number): P
   }
   switch (f.action) {
     case 'walk': return ['lu-step', Math.floor(age * (2.2 + .32 * duel.phase) / 2.52) % 84]
-    // Brace behind the rising pole, then lower it during the punish window.
-    case 'guard': return ['lu-swing', Math.max(0, Math.min(12, age * 2, Math.floor((74 - age) / 2)))]
+    case 'guard': return ['lu-guard', age]
     case 'swing': return ['lu-swing', age]
     case 'grab': return ['lu-grab', age <= 34 ? age : Math.max(0, 68 - age)]
     case 'throw': return ['lu-grab', 34 + age]

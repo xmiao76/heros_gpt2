@@ -25,6 +25,50 @@ test('each playable clip has a complete local timeline, archived video and inspe
   }
 })
 
+test('Guard uses the brace up to the first punishable tick, then lowers it',()=>{
+  const clip=timelines.get('lu-guard')
+  assert.equal(clip.duration,76)
+  assert.equal(clip.events.exposed,50)
+  for(const age of [49,50]) {
+    const d=new Duel(); d.restart()
+    const b=d.boss
+    b.enter('guard'); b.x=d.player.x+200; b.age=age-1
+    d.player.enter('cut'); d.player.age=16
+    assert.deepEqual(pose(b,false,d,0),['lu-guard',age-1])
+    d.step()
+    assert.deepEqual(d.cues,[age<clip.events.exposed ? 'block':'hit'])
+    assert.deepEqual(pose(b,false,d,0), age===49 ? ['lu-guard',49] : ['lu-hit',0])
+  }
+})
+
+test('Broad Swing plays the full standing recoil, not the knockdown track',()=>{
+  const d=new Duel(); d.restart(); d.boss.x=d.player.x+250; d.boss.enter('swing')
+  for(let i=0;i<38;i++)d.step()
+  for(let age=0;age<timelines.get('guan-hit').duration;age++) {
+    assert.equal(d.player.hp,90)
+    assert.deepEqual(pose(d.player,true,d,0),['guan-hit',age]); d.step()
+  }
+  assert.equal(d.tick,62)
+  assert.equal(d.player.action,'idle')
+})
+
+test('only a surviving fighter salutes, after follow-through and through the final hold',()=>{
+  for (const [hp,bossHp] of [[10,12],[100,12],[10,1200]]) {
+    const d=new Duel();d.restart();d.player.hp=hp;d.boss.hp=bossHp
+    d.boss.x=d.player.x+250;d.boss.enter('swing');d.boss.age=37;d.player.enter('cut');d.player.age=16
+    d.step()
+    for (const [f,name] of [[d.player,'guan'],[d.boss,'lu']]) {
+      assert.notEqual(pose(f,f===d.player,d,31)[0],`${name}-win`)
+      for (const finish of [32,140]) {
+        const [key,tick]=pose(f,f===d.player,d,finish)
+        assert.equal(key,`${name}-${f.hp?'win':'down'}`)
+        assert.equal(tick,f.hp ? finish-32 : 24)
+        assert(tick<timelines.get(key).duration)
+      }
+    }
+  }
+})
+
 test('rotation markers agree with mirrored, one-sided damage arcs and a single contact',()=>{
   for(const action of ['burst','spin']) for(const face of [-1,1]) for(const rear of [true,false]) {
     const key=action==='burst'?'guan-burst':'lu-spin'
@@ -101,5 +145,5 @@ test('throw poses follow the grip, release and landing markers, including at KO'
   }
   assert.deepEqual(pose(d.player,true,d,0),['guan-down',20])
   assert.deepEqual(pose(d.player,true,d,48),['guan-down',24])
-  assert.deepEqual(pose(d.boss,false,d,80),['lu-swing',14])
+  assert.deepEqual(pose(d.boss,false,d,80),['lu-win',48])
 })

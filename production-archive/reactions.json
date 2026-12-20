@@ -1,0 +1,26 @@
+{
+  "provider": "Muse Video",
+  "seconds": 2,
+  "actual": "4 s, 24 fps, 720 × 720",
+  "image": "masters/<action prefix>-plate.png",
+  "promptFormat": "Join batch.json direction, batch.json grips.both (except lu-win), then prompt with single spaces. guan-hit reuses the exact stopped prompt from batch.json.",
+  "actions": {
+    "guan-hit": {
+      "taskId": "muse-mxv581mu-uel17r",
+      "retryOf": "muse-mxu81t4z-g1elpc",
+      "promptRef": "batch.json:stopped.prompt"
+    },
+    "lu-guard": {
+      "taskId": "muse-mxv5jj1x-xiyvh2",
+      "prompt": "Facing LEFT in profile, one defensive block. He bends his knees lower, tucks his chin and firmly braces the shaft almost vertically IN FRONT OF his chest as a shield to his left. Keep the point and both crescent side blades intact. He holds the brace for a beat, cape stirring, then smoothly lowers it back to his precise initial ready stance. His boots stay planted; no step, no turn, no attack."
+    },
+    "guan-win": {
+      "taskId": "muse-mxv5l6xh-6fgx54",
+      "prompt": "Facing RIGHT, one dignified victory salute. Keeping his boots planted, he confidently straightens, raising the crescent-bladed guandao diagonally in a salute, his chin high, black beard and green robes fluttering. He holds that victorious final posture. Keep blade and red tassel clearly visible, no attack or spin."
+    },
+    "lu-win": {
+      "taskId": "muse-mxv5mxok-55gkbu",
+      "prompt": "Facing LEFT in profile, one triumphant victory pose. Keeping both boots planted he straightens up proudly, planting his halberd upright at his side and looking down with chin raised. Hold the final proud pose as the red cape settles. Keep the full original spearhead, crescent side blades and red feather plumes visible. No attack or turn."
+    }
+  }
+}

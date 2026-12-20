@@ -1,0 +1,114 @@
+{
+  "stage": "after",
+  "url": "http://127.0.0.1:43816/",
+  "chrome": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "hz": 60,
+  "method": "Staged gap, boss move and HP at tick 0. J after tick j. Damage: tick, Guan loss, Lü loss. Live Phaser atlas key, frame, start tick (at) and source. Finish is elapsed result animation ticks.",
+  "cases": [
+    {
+      "id": "guan-hit",
+      "move": "swing",
+      "gap": 250,
+      "end": 64,
+      "shot": 48,
+      "damage": [
+        38,
+        10,
+        0
+      ],
+      "file": "guan-hit-t48.jpg"
+    },
+    {
+      "id": "lu-guard",
+      "move": "guard",
+      "gap": 300,
+      "j": 0,
+      "end": 76,
+      "shot": 21,
+      "file": "lu-guard-t21.jpg"
+    },
+    {
+      "id": "block",
+      "move": "guard",
+      "gap": 300,
+      "j": 28,
+      "end": 52,
+      "shot": 49,
+      "file": "block-t49.jpg"
+    },
+    {
+      "id": "punish",
+      "move": "guard",
+      "gap": 300,
+      "j": 29,
+      "end": 52,
+      "shot": 50,
+      "damage": [
+        50,
+        0,
+        12
+      ],
+      "file": "punish-t50.jpg"
+    },
+    {
+      "id": "guan-win",
+      "move": "swing",
+      "gap": 300,
+      "j": 0,
+      "boss": 12,
+      "result": "victory",
+      "damage": [
+        21,
+        0,
+        12
+      ],
+      "file": "guan-win-t21-f120.jpg"
+    },
+    {
+      "id": "lu-win",
+      "move": "swing",
+      "gap": 250,
+      "player": 10,
+      "result": "defeat",
+      "damage": [
+        38,
+        10,
+        0
+      ],
+      "file": "lu-win-t38-f120.jpg"
+    },
+    {
+      "id": "throw-loss",
+      "move": "grab",
+      "gap": 125,
+      "player": 16,
+      "boss": 720,
+      "result": "defeat",
+      "damage": [
+        76,
+        16,
+        0
+      ],
+      "file": "throw-loss-t76-f120.jpg"
+    },
+    {
+      "id": "draw",
+      "move": "swing",
+      "gap": 250,
+      "j": 17,
+      "player": 10,
+      "boss": 12,
+      "result": "draw",
+      "damage": [
+        38,
+        10,
+        12
+      ],
+      "file": "draw-t38-f120.jpg"
+    }
+  ]
+}

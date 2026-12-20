@@ -31,7 +31,18 @@ The first native video request was rejected before generation. Muse Video then p
 | [guan-down](clips/guan-down.mp4) | [fall](sheets/guan-down.jpg) | [fall](fall.py) | [55 poses](../public/art/guan-down.json): impact 20, prone 24, rise 34, guard 63; also supplies the two halves of a throw |
 | [lu-down](clips/lu-down.mp4) | [fall](sheets/lu-down.jpg) | [fall](fall.py) | [55 poses](../public/art/lu-down.json): same timing; complete live rise, not reversed descent |
 
-The first eight frames of Guan’s stumble and their return also serve as the light hit reaction. Lü’s Guard uses the early raised blocking position, holding the shaft diagonally before lowering. At KO the loser stays prone and the winner lifts his weapon (the end of the shoulder sequence in reverse for Guan, the rising phase of the swing for Lü). These are excerpts from the above footage, **not** four more original videos. A separate flinch request produced no clip when Muse ran out of weekly video allowance. The three other optional takes were not submitted; no rig fallback or additional provider requests were used. [Web Audio score and effects](../src/sound.ts) are original synthesis; no MP4 soundtrack is played.
+## Dedicated reactions and salutes
+
+At `c33a88b`, Guan’s light hit reused his fall, Guard reused an early swing and the two winners used shoulder and swing excerpts. The [second session record](reactions.json) contains the successful retry of the quota-stopped flinch and three first submissions. The interrupted kick had already been recovered; it was not generated twice. The four new takes use the same original plates and format as the first thirteen. No rig fallback. [Web Audio score and effects](../src/sound.ts) are original synthesis; no MP4 soundtrack is played.
+
+| New source | Numbered original | Processing | In-game timing |
+| --- | --- | --- | --- |
+| [guan-hit](clips/guan-hit.mp4) | [flinch](sheets/guan-hit.jpg) | [recoil](recoil.py) | [24 ticks](../public/art/guan-hit.json) of recoil and recovery after a nonlethal Broad Swing |
+| [lu-guard](clips/lu-guard.mp4) | [brace](sheets/lu-guard.jpg) | [finish](finish.py) | [76 ticks](../public/art/lu-guard.json); braces at 10, begins lowering at 50 when vulnerable |
+| [guan-win](clips/guan-win.mp4) | [salute](sheets/guan-win.jpg) | [finish](finish.py) | [23 poses](../public/art/guan-win.json); lift, close stance, salute and hold |
+| [lu-win](clips/lu-win.mp4) | [plant](sheets/lu-win.jpg) | [finish](finish.py) | [31 poses](../public/art/lu-win.json); upright spear, plant at 63, cape settles |
+
+Guan's blade crosses the source border on the flinch and lift. The salute uses the recovered flinch's frame 42 to restore the head, shaft and tassel at the measured angle. Guard has a flat cutoff near y=98; its complete twin crescents and spear point come from the upright victory at frame 42. The source salutes narrow the stance despite the prompt. The registered pivot keeps the planted foot in place during Guan's closing step. Both winning tracks run from result ticks 32–140 without advancing combat; on a draw neither plays.
 
 ## Reproduction without media services
 
@@ -49,6 +60,9 @@ python production-archive/turns.py
 python production-archive/fall.py
 python production-archive/swing.py
 python production-archive/grip.py
+python production-archive/decode.py guan-hit lu-guard guan-win lu-win
+python production-archive/recoil.py
+python production-archive/finish.py
 python production-archive/verify.py
 ```
 

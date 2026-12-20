@@ -191,7 +191,8 @@ try {
   assert.deepEqual(errors, [])
   const report = { url, chrome: browser.version(), viewport, rate, opening, states, starts, phases, gates, keys, voices, errors,
     method: 'Page ms, game ticks; maxRms per connected envelope and masterRms post-gain over first ~200 ms (rAF samples). First opening native, second restart held suspended until hit. Staged guard and threshold cuts, synthetic blur/focus. No listening or device-output check.' }
-  await mkdir('verification/g4', { recursive: true })
-  await writeFile('verification/g4/audio.json', JSON.stringify(report, null, 2) + '\n')
+  const out = process.env.AUDIO_DIR || '.work/audio'
+  await mkdir(out, { recursive: true })
+  await writeFile(`${out}/audio.json`, JSON.stringify(report, null, 2) + '\n')
   console.log('Verified eight effects, three score periods, both transitions, mute/pause/blur and return.', { starts, phases, gates, errors })
 } finally { await browser.close() }

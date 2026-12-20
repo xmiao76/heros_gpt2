@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import { clips } from '../src/poses.ts'
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 
@@ -20,7 +21,10 @@ export async function identify(root = 'dist') {
     files[relative] = hash(raw)
   }
   const names = Object.keys(files).sort()
-  assert(names.includes('index.html') && names.includes('art/road.webp') && names.length === 31)
+  const art = clips.flatMap(key => [`art/${key}.json`, `art/${key}.webp`])
+  assert.deepEqual(names.filter(n => !n.startsWith('assets/')),
+    ['index.html','crest.svg','art/road.webp',...art].sort())
+  for (const ext of ['.js','.css']) assert.equal(names.filter(n => n.endsWith(ext)).length, 1)
   const manifest = names.map(n => `${files[n]}  ${n}\n`).join('')
   const digest = hash(manifest)
   return { files, bytes, manifest, digest, build: `hr-${digest.slice(0,16)}` }
