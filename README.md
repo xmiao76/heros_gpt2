@@ -2,6 +2,8 @@
 
 Play **Guan Yu** against **Lü Bu** in one untimed, single-player desktop browser duel. Press **Enter** to fight. Reduce Lü Bu’s HP to zero before he defeats you. A knockout on both sides in the same tick is a draw.
 
+[Play the preview](https://31510667.heros-gpt2.pages.dev/) · **`hr-686ca0d4742d42f9`** · [Download this build](verification/g5-retest/hr-686ca0d4742d42f9.zip). The preview does not replace Live.
+
 ## Run locally
 
 Use Node.js 24 or 26 and npm. From the repository root in Windows PowerShell:

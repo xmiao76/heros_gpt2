@@ -6,6 +6,18 @@ Source `d0cbcf0`. All 31 files in the ZIP matched the served output (16,135,518 
 
 After the first preview triggered **G6 REWORK**, independent **G2 PASS** `d0cbcf0` covered the new clock, a paint-suppressed opening hit at 650 ms, a full no-paint draw, held-input retry and both chord boundaries. The G5 retest reran typecheck, all 36 tests, build and the entire static Chrome/Edge matrix using `npm run preview` and `npm run e2e`. All four combinations passed with identical HUD observations to the table below. The new index reuses 49 byte-identical captures and retains three distinct files. Run `node e2e/gap.mjs` and `node e2e/cold.mjs` for the new startup regressions; use `GAME_URL` to target a version-specific preview.
 
+Independent **G5 PASS** `abf1833` · GPT-6.3-Astra xhigh reproduced the build, 31-file comparison, cold exchange, no-paint timing and pause/retry. The corrected build matched all eight interrupted/uninterrupted input pairs, versus none before.
+
+## Repaired preview · G6
+
+[Open the version-specific preview](https://31510667.heros-gpt2.pages.dev/) · [Pages records](g6-retest/pages.json) · [cold launches](g6-retest/cold.json). The direct-upload `heros-gpt2` project recorded `31510667-284a-4b4d-9501-b74911a7b292` in **Preview** on `preview-abf1833-dc6a7737`, source `abf1833`. Wrangler uploaded only the two changed files and reused the 29 unchanged ones. Production remained on `live`, `69883fdf-9066-4656-b0d9-90fab123b4db` / `bc80c36`, with the same production home document hash as before. No Live release or promotion.
+
+All four cold launches on the unique URL accepted the immediate approach and hit, then showed the counter (1188/88 HP). The first callback arrived 587–789 ms after Enter, after all six keyboard events in every run. This is wall-clock browser automation, not a human playtest.
+
+The [remote matrix](g6-retest/matrix.json) matched all 31 SHA-256 entries, all 156 local HUD observations and all 12 retries. [Withheld-frame trials](g6-retest/samples.json) matched the uninterrupted controls. Of 52 preview screenshots, 43 were byte-identical and link to the shared file, seven differ by one intensity level on 22–33 pixels, and two pause overlays differ by at most 12 levels. All distinct files are retained. No page or asset failures.
+
+**G6 PASS** `abf1833` / `hr-686ca0d4742d42f9` · GPT-6.3-Astra xhigh independently confirmed the Preview environment, unchanged production, all 31 HTTP 200 bodies against the ZIP and manifest, both cold-browser exchanges, defeat, full reset and the repeated exchange. The first callbacks came at +827 and +519 ms. No blocking findings. The fixed input clock preserves delivered events; a stalled compositor can still hide frames.
+
 ## First candidate · retained for comparison
 
 **Superseded build `hr-5241c0916db20997`** · [tested ZIP](g5/hr-5241c0916db20997.zip) · [SHA-256 per file](g5/files.sha256) · [matrix and capture index](g5/matrix.json) · [run instructions](../README.md). Game code and assets at `2565648`; G5 adds the harness, packaging, line-ending policy and documentation, not gameplay changes.
