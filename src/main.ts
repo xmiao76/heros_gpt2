@@ -22,6 +22,7 @@ class Clearing extends Phaser.Scene {
   dust: { image: Phaser.GameObjects.Image; birth: number; x: number; drift: number }[] = []
   clock = new Clock()
   actors: { image: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Image }[] = []
+  saluteReach = 0
   advancedAt = 0
 
   preload() {
@@ -37,6 +38,9 @@ class Clearing extends Phaser.Scene {
     this.add.image(640, 360, 'road').setDisplaySize(1280, 720)
     for (const name of clips) {
       const clip: Clip = this.cache.json.get(name)
+      if (name === 'guan-win') {
+        this.saluteReach = Math.ceil(Math.max(...clip.frames.map(f => (f.w - f.px) / clip.resolution))) + 8
+      }
       // Chrome can defer WebP decoding until the first visible draw. Bake the
       // image once during loading, before accepting keyboard input.
       const original = this.textures.get(name).getSourceImage() as HTMLImageElement
@@ -137,9 +141,17 @@ class Clearing extends Phaser.Scene {
     const front = f.action === 'cut' || f.action === 'kick' || f.action === 'burst' || f.action === 'shoulder'
     const reaching = duel.boss.action === 'grab' && Math.abs(duel.player.y - duel.boss.y) < 46
     const depth = reaching || duel.player.action === 'held' ? duel.boss.y + i : f.y + (front ? 1 : 0)
+    // A rear Burst can win while facing out of the arena. Ease back during
+    // follow-through, then keep the same pivot for the entire salute.
+    let x = f.x
+    if (!i && this.finish > 0 && f.hp > 0) {
+      const room = dir > 0 ? this.scale.width - x : x
+      const t = Math.min(1, this.finish / 32)
+      x -= dir * Math.max(0, this.saluteReach - room) * t * t * (3 - 2 * t)
+    }
     image.setTexture(name, String(index)).setOrigin(frame.px / frame.w, frame.py / frame.h)
-      .setScale(dir * scale, (1 + breathing) * scale).setPosition(f.x, top).setDepth(depth)
-    shadow.setPosition(f.x + 6, f.y - 3).setAlpha(1 - height / 220)
+      .setScale(dir * scale, (1 + breathing) * scale).setPosition(x, top).setDepth(depth)
+    shadow.setPosition(x + 6, f.y - 3).setAlpha(1 - height / 220)
   }
 
   scuff(f: Fighter) {
