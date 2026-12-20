@@ -1,0 +1,161 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "runs": [
+    {
+      "channel": "chrome",
+      "version": "159.0.8154.108",
+      "edges": [
+        [
+          "keydown",
+          "Enter",
+          0
+        ],
+        [
+          "keyup",
+          "Enter",
+          2
+        ],
+        [
+          "keydown",
+          "ArrowRight",
+          3
+        ],
+        [
+          "keyup",
+          "ArrowRight",
+          324
+        ],
+        [
+          "keydown",
+          "KeyJ",
+          330
+        ],
+        [
+          "keyup",
+          "KeyJ",
+          331
+        ]
+      ],
+      "firstRenderMs": 35,
+      "hp": "88 / 100",
+      "boss": "1188 / 1200"
+    },
+    {
+      "channel": "chrome",
+      "version": "159.0.8154.108",
+      "edges": [
+        [
+          "keydown",
+          "Enter",
+          0
+        ],
+        [
+          "keyup",
+          "Enter",
+          2
+        ],
+        [
+          "keydown",
+          "ArrowRight",
+          3
+        ],
+        [
+          "keyup",
+          "ArrowRight",
+          326
+        ],
+        [
+          "keydown",
+          "KeyJ",
+          328
+        ],
+        [
+          "keyup",
+          "KeyJ",
+          328
+        ]
+      ],
+      "firstRenderMs": 29,
+      "hp": "88 / 100",
+      "boss": "1188 / 1200"
+    },
+    {
+      "channel": "msedge",
+      "version": "159.0.4402.55",
+      "edges": [
+        [
+          "keydown",
+          "Enter",
+          0
+        ],
+        [
+          "keyup",
+          "Enter",
+          4
+        ],
+        [
+          "keydown",
+          "ArrowRight",
+          12
+        ],
+        [
+          "keyup",
+          "ArrowRight",
+          342
+        ],
+        [
+          "keydown",
+          "KeyJ",
+          349
+        ],
+        [
+          "keyup",
+          "KeyJ",
+          350
+        ]
+      ],
+      "firstRenderMs": 688,
+      "hp": "88 / 100",
+      "boss": "1188 / 1200"
+    },
+    {
+      "channel": "msedge",
+      "version": "159.0.4402.55",
+      "edges": [
+        [
+          "keydown",
+          "Enter",
+          0
+        ],
+        [
+          "keyup",
+          "Enter",
+          26
+        ],
+        [
+          "keydown",
+          "ArrowRight",
+          31
+        ],
+        [
+          "keyup",
+          "ArrowRight",
+          373
+        ],
+        [
+          "keydown",
+          "KeyJ",
+          379
+        ],
+        [
+          "keyup",
+          "KeyJ",
+          380
+        ]
+      ],
+      "firstRenderMs": 907,
+      "hp": "88 / 100",
+      "boss": "1188 / 1200"
+    }
+  ]
+}

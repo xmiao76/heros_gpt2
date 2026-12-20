@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161610" />
+    <title>Duel on Huarong Road</title>
+    <link rel="icon" href="/crest.svg" />
+  </head>
+  <body>
+    <main id="arena" aria-label="Duel on Huarong Road">
+      <div id="stage"></div>
+      <div id="hud" hidden>
+        <header>
+          <section class="health jade">
+            <div><b>Guan Yu</b><span id="player-hp"></span></div>
+            <div class="track"><div id="player-bar"></div></div>
+            <small id="combo"></small>
+          </section>
+          <div class="dial">
+            <time id="time">00:00</time>
+            <small id="mute" role="status" hidden>Muted</small>
+          </div>
+          <section class="health cinnabar">
+            <div><b>Lü Bu</b><span id="boss-hp"></span></div>
+            <div class="track"><div id="boss-bar"></div><i></i><i></i></div>
+            <small><span id="warning"></span><span id="phase"></span></small>
+          </section>
+        </header>
+        <section id="opening">
+          <h1><img src="/crest.svg" alt="" />Duel on Huarong Road</h1>
+          <div class="prompt">Press <kbd>Enter</kbd> to fight</div>
+          <div class="guide">
+            <span><kbd>WASD</kbd> or arrows &nbsp;Move</span><span><kbd>J</kbd> Strike</span><span><kbd>K</kbd> Jump</span>
+            <span><kbd>J</kbd> + <kbd>K</kbd> Burst</span><span><kbd>P</kbd> Pause</span><span><kbd>M</kbd> Sound</span>
+          </div>
+        </section>
+        <section id="paused" aria-labelledby="pause-title" hidden>
+          <h2 id="pause-title"><img src="/crest.svg" alt="" />Paused</h2>
+          <div class="moves">
+            <dl>
+              <dt>Move</dt><dd><kbd>WASD</kbd> or arrows · Left or right to turn</dd>
+              <dt>Dash</dt><dd>Double-tap left or right</dd>
+              <dt>Jump</dt><dd><kbd>K</kbd> in place or on the move</dd>
+            </dl>
+            <dl>
+              <dt>Strike</dt><dd><kbd>J</kbd> · Chain four hits for a knockdown</dd>
+              <dt>Shoulder rush</dt><dd><kbd>J</kbd> during a dash</dd>
+              <dt>Jump kick</dt><dd><kbd>K</kbd> then <kbd>J</kbd> in midair</dd>
+            </dl>
+            <p><strong>Dragon Burst</strong> <kbd>J</kbd> + <kbd>K</kbd> · Brief protection. Costs 5 HP on hit, leaving at least 1 HP.</p>
+          </div>
+          <div class="records">
+            <span>Fastest victory <b id="pause-fastest"></b></span>
+            <span>Longest combo <b id="pause-longest"></b></span>
+          </div>
+          <div class="prompt"><kbd>Enter</kbd> to resume</div>
+          <div class="guide">
+            <span><kbd>P</kbd> or <kbd>Esc</kbd> Pause / resume</span>
+            <span><kbd>R</kbd> Restart</span><span><kbd>M</kbd> Sound</span>
+          </div>
+        </section>
+        <section id="result" aria-labelledby="outcome" hidden>
+          <h2 id="outcome"></h2>
+          <dl class="summary">
+            <div><dt>Elapsed time</dt><dd id="elapsed"></dd></div>
+            <div><dt>Best combo</dt><dd id="best-combo"></dd></div>
+            <div><dt>Fastest victory</dt><dd id="fastest"></dd></div>
+            <div><dt>Longest combo</dt><dd id="longest"></dd></div>
+          </dl>
+          <div class="prompt"><kbd>Enter</kbd> to retry</div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

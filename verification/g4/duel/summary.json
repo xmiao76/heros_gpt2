@@ -1,0 +1,207 @@
+{
+  "scripted": true,
+  "smoke": false,
+  "style": "counter",
+  "cadence": 6,
+  "url": "http://127.0.0.1:43816",
+  "chrome": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "fps": 30,
+  "rawVideo": "page@59de910dfa1f478704c73b80d83296a5.webm",
+  "output": "duel.mp4",
+  "audioDelayMs": 2147,
+  "requestedDurationMs": 139143.567,
+  "timing": {
+    "method": "Opening title disappearance = Enter; video_ms is estimated from performance.now(); frame_nearest is zero-based, not guaranteed visible.",
+    "first": 100,
+    "fight": 162,
+    "enterMs": 2066.6666666666665,
+    "openingDeltaMs": 54.867,
+    "titleError": 0.207,
+    "afterEnterError": 42.816,
+    "observedFrames": 4220,
+    "openingMs": 54.867,
+    "lastMs": 139132.467
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "tick": 0,
+      "firstObservedTick": 0,
+      "videoMs": 2095.467,
+      "bossHp": 1200,
+      "observedFrames": 1569,
+      "soundingFrames": 1553,
+      "peak": 0.33279961347579956
+    },
+    {
+      "phase": 2,
+      "tick": 3099,
+      "firstObservedTick": 3099,
+      "videoMs": 53734.167,
+      "bossHp": 720,
+      "observedFrames": 1348,
+      "soundingFrames": 1348,
+      "peak": 0.4630765914916992
+    },
+    {
+      "phase": 3,
+      "tick": 5764,
+      "firstObservedTick": 5764,
+      "videoMs": 98158.367,
+      "bossHp": 360,
+      "observedFrames": 1172,
+      "soundingFrames": 1172,
+      "peak": 0.4595673382282257
+    }
+  ],
+  "outcome": "victory",
+  "tick": 8079,
+  "seconds": 134.65,
+  "bestCombo": 4,
+  "playerHp": 100,
+  "bossHp": 0,
+  "resultMs": 136756.067,
+  "audio": {
+    "recorderStart": 5921.5,
+    "stopAt": 142998.39999997616,
+    "audioStates": [
+      {
+        "ms": 758.5,
+        "state": "suspended",
+        "seconds": 0
+      },
+      {
+        "ms": 6024.300000011921,
+        "state": "running",
+        "seconds": 0.008707482993197279
+      }
+    ],
+    "rate": 44100,
+    "fftSize": 1024,
+    "mime": "audio/webm;codecs=opus",
+    "timeOrigin": 1797691264698.5,
+    "source": {
+      "decodedMs": 136980,
+      "rms": 0.04199299275084609,
+      "medianOffsetMs": 80,
+      "windows": [
+        {
+          "startMs": 0,
+          "offsetMs": 80,
+          "correlation": 0.988
+        },
+        {
+          "startMs": 15000,
+          "offsetMs": 82,
+          "correlation": 0.982
+        },
+        {
+          "startMs": 30000,
+          "offsetMs": 80,
+          "correlation": 0.99
+        },
+        {
+          "startMs": 45000,
+          "offsetMs": 80,
+          "correlation": 0.992
+        },
+        {
+          "startMs": 60000,
+          "offsetMs": 80,
+          "correlation": 0.99
+        },
+        {
+          "startMs": 75000,
+          "offsetMs": 80,
+          "correlation": 0.995
+        },
+        {
+          "startMs": 90000,
+          "offsetMs": 82,
+          "correlation": 0.992
+        },
+        {
+          "startMs": 105000,
+          "offsetMs": 80,
+          "correlation": 0.995
+        },
+        {
+          "startMs": 120000,
+          "offsetMs": 80,
+          "correlation": 0.993
+        }
+      ]
+    },
+    "merged": {
+      "decodedMs": 139127,
+      "rms": 0.04152782206104569,
+      "medianOffsetMs": 0,
+      "windows": [
+        {
+          "startMs": 0,
+          "offsetMs": 0,
+          "correlation": 0.988
+        },
+        {
+          "startMs": 15000,
+          "offsetMs": 0,
+          "correlation": 0.982
+        },
+        {
+          "startMs": 30000,
+          "offsetMs": 0,
+          "correlation": 0.991
+        },
+        {
+          "startMs": 45000,
+          "offsetMs": 0,
+          "correlation": 0.991
+        },
+        {
+          "startMs": 60000,
+          "offsetMs": 0,
+          "correlation": 0.991
+        },
+        {
+          "startMs": 75000,
+          "offsetMs": 0,
+          "correlation": 0.995
+        },
+        {
+          "startMs": 90000,
+          "offsetMs": 0,
+          "correlation": 0.992
+        },
+        {
+          "startMs": 105000,
+          "offsetMs": 0,
+          "correlation": 0.995
+        },
+        {
+          "startMs": 120000,
+          "offsetMs": 0,
+          "correlation": 0.993
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "replay": {
+    "ticks": 8079,
+    "skippedByRaf": 3990,
+    "maxTickGap": 2,
+    "modelCueCounts": {
+      "step": 53,
+      "swing": 109,
+      "hit": 100,
+      "rush": 7,
+      "burst": 1
+    }
+  },
+  "encodedResultMs": 136766.667,
+  "resultDeltaMs": 10.6
+}

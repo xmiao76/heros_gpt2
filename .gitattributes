@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Files copied byte-for-byte into the static output must not depend on autocrlf.
+public/art/*.json text eol=lf
+public/*.svg text eol=lf
+index.html text eol=lf
+verification/**/*.sha256 text eol=lf

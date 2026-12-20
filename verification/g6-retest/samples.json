@@ -1,0 +1,309 @@
+{
+  "base": "https://31510667.heros-gpt2.pages.dev/",
+  "runs": [
+    {
+      "channel": "chrome",
+      "action": "approach",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "approach",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "chord",
+      "gap": false,
+      "first": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:00",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "chord",
+      "gap": true,
+      "first": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:00",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "kick",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1200 / 1200",
+        "00:01",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "90 / 100",
+        "1200 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "kick",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1200 / 1200",
+        "00:01",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "90 / 100",
+        "1200 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "pause",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "chrome",
+      "action": "pause",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "approach",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "approach",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "chord",
+      "gap": false,
+      "first": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:00",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "chord",
+      "gap": true,
+      "first": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:00",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "95 / 100",
+        "1170 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "kick",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1200 / 1200",
+        "00:01",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "90 / 100",
+        "1200 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "kick",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1200 / 1200",
+        "00:01",
+        "Combo  ·  0",
+        ""
+      ],
+      "later": [
+        "90 / 100",
+        "1200 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        ""
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "pause",
+      "gap": false,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    },
+    {
+      "channel": "msedge",
+      "action": "pause",
+      "gap": true,
+      "first": [
+        "100 / 100",
+        "1188 / 1200",
+        "00:00",
+        "Combo  ·  1",
+        ""
+      ],
+      "later": [
+        "88 / 100",
+        "1188 / 1200",
+        "00:02",
+        "Combo  ·  0",
+        "Rolling Rush"
+      ]
+    }
+  ]
+}

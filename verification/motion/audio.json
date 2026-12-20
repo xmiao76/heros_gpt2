@@ -1,0 +1,989 @@
+{
+  "url": "http://127.0.0.1:43816/",
+  "chrome": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "rate": 44100,
+  "opening": {
+    "ms": 8234,
+    "tick": 0,
+    "mode": "opening",
+    "phase": 1,
+    "action": "idle",
+    "x": 435,
+    "hp": 1200,
+    "state": "suspended",
+    "gain": 1,
+    "rms": 0
+  },
+  "states": [
+    {
+      "ms": 1412,
+      "state": "suspended",
+      "tick": 0
+    },
+    {
+      "ms": 8458,
+      "state": "running",
+      "tick": 0
+    },
+    {
+      "ms": 9473,
+      "state": "suspended",
+      "tick": 66
+    },
+    {
+      "ms": 10209,
+      "state": "running",
+      "tick": 42
+    }
+  ],
+  "starts": [
+    {
+      "delayed": false,
+      "start": {
+        "code": "Enter",
+        "ms": 8282,
+        "tick": 0,
+        "trusted": true
+      },
+      "walk": {
+        "ms": 8882,
+        "tick": 33,
+        "mode": "fight",
+        "phase": 1,
+        "action": "walk",
+        "x": 580.2,
+        "hp": 1200,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0320859
+      },
+      "cut": {
+        "ms": 9045,
+        "tick": 44,
+        "mode": "fight",
+        "phase": 1,
+        "action": "cut",
+        "x": 602.2,
+        "hp": 1200,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0137356
+      },
+      "hit": {
+        "ms": 9345,
+        "tick": 62,
+        "mode": "fight",
+        "phase": 1,
+        "action": "cut",
+        "x": 602.2,
+        "hp": 1188,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.1234669
+      },
+      "moveMs": 588,
+      "cutMs": 96,
+      "impactMs": 1063,
+      "firstSignal": {
+        "ms": 8882,
+        "tick": 33,
+        "mode": "fight",
+        "phase": 1,
+        "action": "walk",
+        "x": 580.2,
+        "hp": 1200,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0320859
+      },
+      "firstSignalMs": 600
+    },
+    {
+      "delayed": true,
+      "start": {
+        "code": "KeyR",
+        "ms": 9478,
+        "tick": 66,
+        "trusted": true
+      },
+      "walk": {
+        "ms": 9789,
+        "tick": 17,
+        "mode": "fight",
+        "phase": 1,
+        "action": "walk",
+        "x": 509.8,
+        "hp": 1200,
+        "state": "suspended",
+        "gain": 1,
+        "rms": 0
+      },
+      "cut": {
+        "ms": 9903,
+        "tick": 24,
+        "mode": "fight",
+        "phase": 1,
+        "action": "cut",
+        "x": 514.2,
+        "hp": 1200,
+        "state": "suspended",
+        "gain": 1,
+        "rms": 0
+      },
+      "hit": {
+        "ms": 10162,
+        "tick": 40,
+        "mode": "fight",
+        "phase": 1,
+        "action": "cut",
+        "x": 514.2,
+        "hp": 1188,
+        "state": "suspended",
+        "gain": 1,
+        "rms": 0
+      },
+      "moveMs": 306,
+      "cutMs": 94,
+      "impactMs": 684,
+      "releaseMs": 10167,
+      "firstSignal": {
+        "ms": 10224,
+        "tick": 44,
+        "mode": "fight",
+        "phase": 1,
+        "action": "cut",
+        "x": 514.2,
+        "hp": 1188,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0183395
+      },
+      "firstSignalMs": 746
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "tick": 0,
+      "beats": [
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ],
+      "chordHz": []
+    },
+    {
+      "phase": 2,
+      "tick": 195,
+      "beats": [
+        216,
+        243
+      ],
+      "chordHz": [
+        220,
+        329.63,
+        440,
+        195.99,
+        392.77
+      ]
+    },
+    {
+      "phase": 3,
+      "tick": 252,
+      "beats": [
+        264,
+        286,
+        308
+      ],
+      "chordHz": [
+        220,
+        329.63,
+        659.26,
+        293.66,
+        588.49,
+        146.83
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "kind": "mute",
+      "off": {
+        "ms": 15749.299999952316,
+        "tick": 328,
+        "count": 58
+      },
+      "quietFrames": 16,
+      "lastQuiet": {
+        "ms": 16337,
+        "tick": 364,
+        "mode": "fight",
+        "phase": 3,
+        "action": "down",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 0,
+        "rms": 0
+      },
+      "maxQuietRms": 0,
+      "back": {
+        "ms": 16568,
+        "tick": 377,
+        "mode": "fight",
+        "phase": 3,
+        "action": "down",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0294454
+      }
+    },
+    {
+      "kind": "pause",
+      "off": {
+        "ms": 16639.100000023842,
+        "tick": 382,
+        "count": 61
+      },
+      "quietFrames": 15,
+      "lastQuiet": {
+        "ms": 17219,
+        "tick": 382,
+        "mode": "paused",
+        "phase": 3,
+        "action": "down",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 0,
+        "rms": 0
+      },
+      "maxQuietRms": 0,
+      "back": {
+        "ms": 17480,
+        "tick": 396,
+        "mode": "fight",
+        "phase": 3,
+        "action": "idle",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0167797
+      }
+    },
+    {
+      "kind": "blur",
+      "off": {
+        "ms": 17499.200000047684,
+        "tick": 397,
+        "count": 65
+      },
+      "quietFrames": 15,
+      "lastQuiet": {
+        "ms": 18075,
+        "tick": 397,
+        "mode": "paused",
+        "phase": 3,
+        "action": "idle",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 0,
+        "rms": 0
+      },
+      "maxQuietRms": 0,
+      "back": {
+        "ms": 18436,
+        "tick": 418,
+        "mode": "fight",
+        "phase": 3,
+        "action": "idle",
+        "x": 518.6,
+        "hp": 360,
+        "state": "running",
+        "gain": 1,
+        "rms": 0.0074219
+      }
+    }
+  ],
+  "keys": [
+    {
+      "code": "Enter",
+      "ms": 8282,
+      "tick": 0,
+      "trusted": true
+    },
+    {
+      "code": "ArrowRight",
+      "ms": 8294,
+      "tick": 0,
+      "trusted": true
+    },
+    {
+      "code": "KeyJ",
+      "ms": 8949,
+      "tick": 38,
+      "trusted": true
+    },
+    {
+      "code": "KeyP",
+      "ms": 9387,
+      "tick": 64,
+      "trusted": true
+    },
+    {
+      "code": "KeyR",
+      "ms": 9478,
+      "tick": 66,
+      "trusted": true
+    },
+    {
+      "code": "ArrowRight",
+      "ms": 9483,
+      "tick": 0,
+      "trusted": true
+    },
+    {
+      "code": "KeyJ",
+      "ms": 9809,
+      "tick": 18,
+      "trusted": true
+    },
+    {
+      "code": "KeyP",
+      "ms": 10230,
+      "tick": 44,
+      "trusted": true
+    },
+    {
+      "code": "KeyR",
+      "ms": 10242,
+      "tick": 45,
+      "trusted": true
+    },
+    {
+      "code": "ArrowRight",
+      "ms": 10262,
+      "tick": 0,
+      "trusted": true
+    },
+    {
+      "code": "KeyJ",
+      "ms": 10591,
+      "tick": 20,
+      "trusted": true
+    },
+    {
+      "code": "KeyK",
+      "ms": 12370,
+      "tick": 126,
+      "trusted": true
+    },
+    {
+      "code": "KeyJ",
+      "ms": 13286,
+      "tick": 180,
+      "trusted": true
+    },
+    {
+      "code": "KeyK",
+      "ms": 13329,
+      "tick": 182,
+      "trusted": true
+    },
+    {
+      "code": "KeyM",
+      "ms": 15527,
+      "tick": 315,
+      "trusted": true
+    },
+    {
+      "code": "KeyM",
+      "ms": 16374,
+      "tick": 366,
+      "trusted": true
+    },
+    {
+      "code": "KeyP",
+      "ms": 16611,
+      "tick": 380,
+      "trusted": true
+    },
+    {
+      "code": "Enter",
+      "ms": 17228,
+      "tick": 382,
+      "trusted": true
+    },
+    {
+      "code": "Enter",
+      "ms": 18085,
+      "tick": 397,
+      "trusted": true
+    }
+  ],
+  "voices": [
+    {
+      "ms": 10575,
+      "tick": 18,
+      "phase": 1,
+      "hp": 1200,
+      "type": "sine",
+      "hz": 110,
+      "cues": "step",
+      "maxRms": 0.0112503,
+      "masterRms": 0.0118932
+    },
+    {
+      "ms": 10806,
+      "tick": 32,
+      "phase": 1,
+      "hp": 1200,
+      "type": "triangle",
+      "hz": 220,
+      "cues": "",
+      "maxRms": 0.0303909,
+      "masterRms": 0.1111339
+    },
+    {
+      "ms": 10807,
+      "tick": 32,
+      "phase": 1,
+      "hp": 1200,
+      "type": "triangle",
+      "hz": 440.87,
+      "cues": "",
+      "maxRms": 0.0126514,
+      "masterRms": 0.1111339
+    },
+    {
+      "ms": 10872,
+      "tick": 37,
+      "phase": 1,
+      "hp": 1200,
+      "type": "sine",
+      "hz": 470,
+      "cues": "swing",
+      "maxRms": 0.0119335,
+      "masterRms": 0.1111339
+    },
+    {
+      "ms": 10941,
+      "tick": 41,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 190,
+      "cues": "hit",
+      "maxRms": 0.1145985,
+      "masterRms": 0.1111339
+    },
+    {
+      "ms": 11334,
+      "tick": 64,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 293.66,
+      "cues": "",
+      "maxRms": 0.0290972,
+      "masterRms": 0.0316828
+    },
+    {
+      "ms": 11335,
+      "tick": 64,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 588.49,
+      "cues": "",
+      "maxRms": 0.0110429,
+      "masterRms": 0.0316828
+    },
+    {
+      "ms": 11861,
+      "tick": 96,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 329.62,
+      "cues": "",
+      "maxRms": 0.0284796,
+      "masterRms": 0.0773951
+    },
+    {
+      "ms": 11861,
+      "tick": 96,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 660.56,
+      "cues": "",
+      "maxRms": 0.0107134,
+      "masterRms": 0.0773951
+    },
+    {
+      "ms": 11993,
+      "tick": 104,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 78,
+      "cues": "rush",
+      "maxRms": 0.0709216,
+      "masterRms": 0.0773951
+    },
+    {
+      "ms": 12026,
+      "tick": 106,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 1380,
+      "cues": "block",
+      "maxRms": 0.039848,
+      "masterRms": 0.0773951
+    },
+    {
+      "ms": 12388,
+      "tick": 128,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 349.22,
+      "cues": "",
+      "maxRms": 0.0301087,
+      "masterRms": 0.0570727
+    },
+    {
+      "ms": 12388,
+      "tick": 128,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 699.84,
+      "cues": "",
+      "maxRms": 0.0125651,
+      "masterRms": 0.0570727
+    },
+    {
+      "ms": 12389,
+      "tick": 128,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 73.42,
+      "cues": "",
+      "maxRms": 0.0467803,
+      "masterRms": 0.0570727
+    },
+    {
+      "ms": 12454,
+      "tick": 131,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 75,
+      "cues": "jump",
+      "maxRms": 0.0235501,
+      "masterRms": 0.0387364
+    },
+    {
+      "ms": 12917,
+      "tick": 160,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 293.66,
+      "cues": "",
+      "maxRms": 0.0286647,
+      "masterRms": 0.0307685
+    },
+    {
+      "ms": 12917,
+      "tick": 160,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 588.49,
+      "cues": "",
+      "maxRms": 0.0107003,
+      "masterRms": 0.0307685
+    },
+    {
+      "ms": 13217,
+      "tick": 177,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 94,
+      "cues": "land",
+      "maxRms": 0.0585088,
+      "masterRms": 0.077279
+    },
+    {
+      "ms": 13363,
+      "tick": 186,
+      "phase": 1,
+      "hp": 1188,
+      "type": "sine",
+      "hz": 310,
+      "cues": "burst",
+      "maxRms": 0.0751494,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13444,
+      "tick": 192,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 220,
+      "cues": "",
+      "maxRms": 0.0273874,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13445,
+      "tick": 192,
+      "phase": 1,
+      "hp": 1188,
+      "type": "triangle",
+      "hz": 440.87,
+      "cues": "",
+      "maxRms": 0.0106662,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13510,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 220,
+      "cues": "hit",
+      "maxRms": 0.0730106,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13511,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 329.63,
+      "cues": "hit",
+      "maxRms": 0.0506777,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13512,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 440,
+      "cues": "hit",
+      "maxRms": 0.0547128,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13512,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 195.99,
+      "cues": "hit",
+      "maxRms": 0.0275954,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13512,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 392.77,
+      "cues": "hit",
+      "maxRms": 0.0117753,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13512,
+      "tick": 195,
+      "phase": 2,
+      "hp": 720,
+      "type": "sine",
+      "hz": 190,
+      "cues": "hit",
+      "maxRms": 0.1228648,
+      "masterRms": 0.1583471
+    },
+    {
+      "ms": 13873,
+      "tick": 216,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 146.83,
+      "cues": "",
+      "maxRms": 0.0305035,
+      "masterRms": 0.0613714
+    },
+    {
+      "ms": 13874,
+      "tick": 216,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 294.25,
+      "cues": "",
+      "maxRms": 0.012647,
+      "masterRms": 0.0613714
+    },
+    {
+      "ms": 13874,
+      "tick": 216,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 73.42,
+      "cues": "",
+      "maxRms": 0.0499674,
+      "masterRms": 0.0613714
+    },
+    {
+      "ms": 14302,
+      "tick": 243,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 195.99,
+      "cues": "",
+      "maxRms": 0.0271039,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14302,
+      "tick": 243,
+      "phase": 2,
+      "hp": 720,
+      "type": "triangle",
+      "hz": 392.77,
+      "cues": "",
+      "maxRms": 0.009438,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14468,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 220,
+      "cues": "hit",
+      "maxRms": 0.0753957,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14468,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 329.63,
+      "cues": "hit",
+      "maxRms": 0.053424,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14468,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 659.26,
+      "cues": "hit",
+      "maxRms": 0.057631,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14469,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 293.66,
+      "cues": "hit",
+      "maxRms": 0.0290972,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14469,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 588.49,
+      "cues": "hit",
+      "maxRms": 0.0116818,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14469,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 146.83,
+      "cues": "hit",
+      "maxRms": 0.0191346,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14470,
+      "tick": 252,
+      "phase": 3,
+      "hp": 360,
+      "type": "sine",
+      "hz": 190,
+      "cues": "hit",
+      "maxRms": 0.1228648,
+      "masterRms": 0.1589827
+    },
+    {
+      "ms": 14666,
+      "tick": 264,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 439.99,
+      "cues": "",
+      "maxRms": 0.030367,
+      "masterRms": 0.071142
+    },
+    {
+      "ms": 14667,
+      "tick": 264,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 881.75,
+      "cues": "",
+      "maxRms": 0.0124887,
+      "masterRms": 0.071142
+    },
+    {
+      "ms": 14668,
+      "tick": 264,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 73.42,
+      "cues": "",
+      "maxRms": 0.0467803,
+      "masterRms": 0.071142
+    },
+    {
+      "ms": 14668,
+      "tick": 264,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 220,
+      "cues": "",
+      "maxRms": 0.0209023,
+      "masterRms": 0.071142
+    },
+    {
+      "ms": 15028,
+      "tick": 286,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 349.22,
+      "cues": "",
+      "maxRms": 0.0274872,
+      "masterRms": 0.0348575
+    },
+    {
+      "ms": 15029,
+      "tick": 286,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 699.84,
+      "cues": "",
+      "maxRms": 0.0094115,
+      "masterRms": 0.0348575
+    },
+    {
+      "ms": 15029,
+      "tick": 286,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 174.61,
+      "cues": "",
+      "maxRms": 0.0176263,
+      "masterRms": 0.0348575
+    },
+    {
+      "ms": 15392,
+      "tick": 308,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 329.62,
+      "cues": "",
+      "maxRms": 0.0302972,
+      "masterRms": 0.0598826
+    },
+    {
+      "ms": 15392,
+      "tick": 308,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 660.56,
+      "cues": "",
+      "maxRms": 0.012532,
+      "masterRms": 0.0598826
+    },
+    {
+      "ms": 15394,
+      "tick": 308,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 73.42,
+      "cues": "",
+      "maxRms": 0.0467803,
+      "masterRms": 0.0598826
+    },
+    {
+      "ms": 15394,
+      "tick": 308,
+      "phase": 3,
+      "hp": 360,
+      "type": "triangle",
+      "hz": 164.81,
+      "cues": "",
+      "maxRms": 0.0206139,
+      "masterRms": 0.0598826
+    }
+  ],
+  "errors": [],
+  "method": "Page ms, game ticks; maxRms per connected envelope and masterRms post-gain over first ~200 ms (rAF samples). First opening native, second restart held suspended until hit. Staged guard and threshold cuts, synthetic blur/focus. No listening or device-output check."
+}

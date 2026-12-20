@@ -1,0 +1,173 @@
+{
+  "url": "http://127.0.0.1:43816/",
+  "chrome": "159.0.8154.108",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "hz": 60,
+  "method": "Scripted initial positions, boss move at age 0 and phase HP. Keyboard at listed tick after render. Real Phaser canvas/HUD, Playwright virtual clock. Inspect pixels for contact; HP and tick checks do not establish visual alignment.",
+  "legend": "events and changes: [tick, Guan HP lost, Lü HP lost]. trace.jsonl: one row per 60 Hz tick, including staged tick 0. v / Δxyz = actual root movement in px per tick (x, lane, height); dhp = signed HP delta. draw = live atlas key, zero-based frame, frame start, source pose and display transform. HUD read back each tick. Raw JPEGs are full screenshots. Rows are fixed 1:1 crops; t+0 is event tick.",
+  "runs": [
+    {
+      "id": "swing",
+      "move": "swing",
+      "gap": 250,
+      "end": 84,
+      "events": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "swing",
+          "tick": 38,
+          "raw": "swing-t38.jpg",
+          "sheet": "swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-swing",
+      "move": "swing",
+      "gap": 250,
+      "keys": {
+        "22": "k"
+      },
+      "end": 64,
+      "events": [
+        [
+          38,
+          10,
+          0
+        ],
+        [
+          53,
+          0,
+          0,
+          "descent",
+          45
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          0
+        ]
+      ],
+      "shots": [
+        {
+          "title": "air-swing",
+          "tick": 38,
+          "raw": "air-swing-t38.jpg",
+          "sheet": "air-swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "title": "air-swing / descent",
+          "tick": 53,
+          "raw": "air-swing-descent-t53.jpg",
+          "sheet": "air-swing-descent-t53-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            45,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trade-swing",
+      "move": "swing",
+      "gap": 250,
+      "keys": {
+        "17": "j"
+      },
+      "end": 60,
+      "events": [
+        [
+          38,
+          10,
+          12
+        ]
+      ],
+      "changes": [
+        [
+          38,
+          10,
+          12
+        ]
+      ],
+      "shots": [
+        {
+          "title": "trade-swing",
+          "tick": 38,
+          "raw": "trade-swing-t38.jpg",
+          "sheet": "trade-swing-t38-row.jpg",
+          "crop": {
+            "x": 240,
+            "y": 90,
+            "width": 800,
+            "height": 440
+          },
+          "ticks": [
+            33,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
