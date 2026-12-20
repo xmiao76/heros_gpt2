@@ -1,6 +1,14 @@
 # Huarong Road · verification
 
-**Candidate `hr-5241c0916db20997`** · [tested ZIP](g5/hr-5241c0916db20997.zip) · [SHA-256 per file](g5/files.sha256) · [matrix and capture index](g5/matrix.json) · [run instructions](../README.md). Game code and assets at `2565648`; G5 adds the harness, packaging, line-ending policy and documentation, not gameplay changes.
+**Repaired build `hr-686ca0d4742d42f9`** · [tested ZIP](g5-retest/hr-686ca0d4742d42f9.zip) · [SHA-256 per file](g5-retest/files.sha256) · [local checks](g5-retest/matrix.json) · [run instructions](../README.md).
+
+Source `d0cbcf0`. All 31 files in the ZIP matched the served output (16,135,518 bytes). Manifest SHA-256 `686ca0d4742d42f9c85c7da96daa5868f017c6280c1b6cb28d62918fda310d9b`; ZIP SHA-256 `9edfc57283c6eda80b47e33a8dced5783e0c428665d9c11f5035777199724140`. The [input repair](#reopening-the-input-check) changes the JS and its reference in the HTML, not the art or combat rules.
+
+After the first preview triggered **G6 REWORK**, independent **G2 PASS** `d0cbcf0` covered the new clock, a paint-suppressed opening hit at 650 ms, a full no-paint draw, held-input retry and both chord boundaries. The G5 retest reran typecheck, all 36 tests, build and the entire static Chrome/Edge matrix using `npm run preview` and `npm run e2e`. All four combinations passed with identical HUD observations to the table below. The new index reuses 49 byte-identical captures and retains three distinct files. Run `node e2e/gap.mjs` and `node e2e/cold.mjs` for the new startup regressions; use `GAME_URL` to target a version-specific preview.
+
+## First candidate · retained for comparison
+
+**Superseded build `hr-5241c0916db20997`** · [tested ZIP](g5/hr-5241c0916db20997.zip) · [SHA-256 per file](g5/files.sha256) · [matrix and capture index](g5/matrix.json) · [run instructions](../README.md). Game code and assets at `2565648`; G5 adds the harness, packaging, line-ending policy and documentation, not gameplay changes.
 
 The ZIP contains only the 31 files served from `dist/` (16,135,358 bytes uncompressed), with no service, source clips or production tools. SHA-256 of the sorted, LF-delimited manifest: `5241c0916db20997e336cc2d8c033373e748102480e3120632d691f4b4a88831`. Its first 16 digits identify this build. ZIP SHA-256: `23d420663fdff37c9c06b0704b791d74ce9a6778d51f6a583dc6d7dfd8c215b8`. All ZIP entries were checked against the manifest. To check an extracted build, run `sha256sum -c /path/to/files.sha256` in its root.
 

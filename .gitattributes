@@ -4,4 +4,4 @@
 public/art/*.json text eol=lf
 public/*.svg text eol=lf
 index.html text eol=lf
-verification/g5/*.sha256 text eol=lf
+verification/**/*.sha256 text eol=lf
