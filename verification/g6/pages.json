@@ -1,0 +1,58 @@
+{
+  "project": "heros-gpt2",
+  "gitProvider": false,
+  "source": "Wrangler 4.176.0 pages project list + pages deployment list --project-name heros-gpt2 --json, selected fields",
+  "before": [
+    {
+      "Id": "68e62d97-3584-4c59-92f8-acc3de9b5e21",
+      "Environment": "Preview",
+      "Branch": "agent/redo-game-from-scratch-06d75851840d",
+      "Source": "0d908c3",
+      "Deployment": "https://68e62d97.heros-gpt2.pages.dev"
+    },
+    {
+      "Id": "69883fdf-9066-4656-b0d9-90fab123b4db",
+      "Environment": "Production",
+      "Branch": "live",
+      "Source": "bc80c36",
+      "Deployment": "https://69883fdf.heros-gpt2.pages.dev"
+    },
+    {
+      "Id": "161e66da-439e-4968-a4fd-4b95ebd840d5",
+      "Environment": "Preview",
+      "Branch": "preview-bc80c36",
+      "Source": "bc80c36",
+      "Deployment": "https://161e66da.heros-gpt2.pages.dev"
+    }
+  ],
+  "after": [
+    {
+      "Id": "96b96b54-a5a1-4fe1-8240-a5b2e69ee6d3",
+      "Environment": "Preview",
+      "Branch": "preview-9e0efe2-bb7ab024",
+      "Source": "9e0efe2",
+      "Deployment": "https://96b96b54.heros-gpt2.pages.dev"
+    },
+    {
+      "Id": "68e62d97-3584-4c59-92f8-acc3de9b5e21",
+      "Environment": "Preview",
+      "Branch": "agent/redo-game-from-scratch-06d75851840d",
+      "Source": "0d908c3",
+      "Deployment": "https://68e62d97.heros-gpt2.pages.dev"
+    },
+    {
+      "Id": "69883fdf-9066-4656-b0d9-90fab123b4db",
+      "Environment": "Production",
+      "Branch": "live",
+      "Source": "bc80c36",
+      "Deployment": "https://69883fdf.heros-gpt2.pages.dev"
+    },
+    {
+      "Id": "161e66da-439e-4968-a4fd-4b95ebd840d5",
+      "Environment": "Preview",
+      "Branch": "preview-bc80c36",
+      "Source": "bc80c36",
+      "Deployment": "https://161e66da.heros-gpt2.pages.dev"
+    }
+  ]
+}

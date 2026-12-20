@@ -22,7 +22,7 @@ class Clearing extends Phaser.Scene {
   dust: { image: Phaser.GameObjects.Image; birth: number; x: number; drift: number }[] = []
   clock = new Clock()
   actors: { image: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Image }[] = []
-  startedAt = 0
+  advancedAt = 0
 
   preload() {
     sound.prepare()
@@ -97,11 +97,14 @@ class Clearing extends Phaser.Scene {
     window.addEventListener('keydown', e => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.hidden) return
       const prior = duel.mode
+      this.advanceFight()
+      // An input arriving at the instant of a KO is not a retry.
+      if (prior === 'fight' && duel.mode !== 'fight') return sync()
       controls.down(e.code, duel, records)
       if (duel.mode === 'fight' && prior !== 'fight') {
-        this.clock.reset()
-        this.startedAt = performance.now()
-        if (!duel.tick) {
+        this.advancedAt = performance.now()
+        if (prior !== 'paused' || e.code === 'KeyR') {
+          this.clock.reset()
           this.finish = 0
           for (const puff of this.dust) puff.birth = -100
         }
@@ -109,8 +112,11 @@ class Clearing extends Phaser.Scene {
       if (!records.muted) sound.enable()
       sync()
     })
-    window.addEventListener('keyup', e => controls.up(e.code))
-    const blur = () => { controls.blur(duel); sync() }
+    window.addEventListener('keyup', e => {
+      this.advanceFight()
+      controls.up(e.code)
+    })
+    const blur = () => { this.advanceFight(); controls.blur(duel); sync() }
     window.addEventListener('blur', blur)
     document.addEventListener('visibilitychange', () => { if (document.hidden) blur() })
     if (import.meta.env.DEV) Object.assign(window, { duel })
@@ -149,19 +155,27 @@ class Clearing extends Phaser.Scene {
     puff.image.setY(f.y - 4).setDepth(f.y + 2)
   }
 
+  // Advance the old held state BEFORE each edge, even when the compositor
+  // has not requested a frame. Use one monotonic time base for both paths.
+  advanceFight() {
+    if (duel.mode !== 'fight') return
+    const now = performance.now()
+    const elapsed = now - this.advancedAt
+    this.advancedAt = now
+    this.clock.advance(elapsed, () => {
+      if (duel.mode !== 'fight') return
+      duel.step(controls.read(duel.tick))
+      records.update(duel)
+      sound.score(duel.phase, duel.tick)
+      for (const cue of duel.cues) sound.play(cue)
+      this.scuff(duel.player)
+      this.scuff(duel.boss)
+    })
+  }
+
   update(_time: number, delta: number) {
     if (duel.mode === 'fight') {
-      const dt = this.startedAt ? Math.min(delta, performance.now() - this.startedAt) : delta
-      this.startedAt = 0
-      this.clock.advance(dt, () => {
-        if (duel.mode !== 'fight') return
-        duel.step(controls.read(duel.tick))
-        records.update(duel)
-        sound.score(duel.phase, duel.tick)
-        for (const cue of duel.cues) sound.play(cue)
-        this.scuff(duel.player)
-        this.scuff(duel.boss)
-      })
+      this.advanceFight()
     } else if (duel.mode !== 'opening' && duel.mode !== 'paused') {
       // Only the result animation advances. Combat and the clock stay frozen.
       this.finish = Math.min(140, this.finish + delta * .06)

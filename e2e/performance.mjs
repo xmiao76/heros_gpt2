@@ -88,6 +88,11 @@ function instrument() {
   window.capture = {
     begin() {
       if (!recorder) throw new Error('No Web Audio master connection')
+      // The game's listener advances to the key edge. Sample the tick after
+      // that listener, not the previous render's tick in capture phase.
+      for (const type of ['keydown', 'keyup']) {
+        addEventListener(type, () => { keys.at(-1).tick = window.duel.tick })
+      }
       // Start after Phaser has registered its own callback so the observation
       // follows the game's render instead of lagging by one animation frame.
       observe()

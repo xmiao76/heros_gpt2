@@ -17,6 +17,21 @@ Windows, Node 26.13.1, npm 11.18.0. `npm run typecheck`, `npm test` (36 passed, 
 
 Each row ran three full keyboard rounds from full health without state injection. Playwright advances time between inputs and observations; these are **scripted**, not human timings or a frame-rate test. All four runs checked the opening exchange (1188/1200, then 88/100), mute and synthetic blur/focus, explicit return, pause/restart, a 33.25 s loss, a 99.25 s victory, a 117.48 s simultaneous knockout and Enter after each result. Phase changes: 732→720 and 372→360. Throw landings: 85→69 and 32→16; last trade 1/12→0/0. Records persisted across retries. No page or network failures. Earlier motion, input and corner checks below supplement the static runs.
 
+## First preview · G6 REWORK
+
+[Superseded preview for comparison](https://96b96b54.heros-gpt2.pages.dev/) · **`hr-5241c0916db20997`** · [deployment records](g6/pages.json) · [remote browser observations](g6/matrix.json). The `heros-gpt2` direct-upload project has no connected Git provider. The [previous release](https://github.com/xmiao76/heros_gpt2/pull/4) and prior preview branch identify this repository. After G5 approval, the executor compared the manifest again and uploaded the unchanged `dist/` on the explicit non-production branch `preview-9e0efe2-bb7ab024`. Wrangler reported environment `Preview`, deployment `96b96b54-a5a1-4fe1-8240-a5b2e69ee6d3`, source `9e0efe2`.
+
+Production stayed on `live`, deployment `69883fdf-9066-4656-b0d9-90fab123b4db`, source `bc80c36`. Before and after, both the production domain and its unique deployment URL served the same home document (SHA-256 `98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109`). No automatic production deployment or preview promotion is configured.
+
+With `GAME_URL=https://96b96b54.heros-gpt2.pages.dev/`, `npm run e2e` verified all 31 remote response hashes and replayed the four browser/size combinations, including exchanges, double KOs and repeated retries. All 156 HUD observations matched G5. The remote index points to the shared G5 file where the remote screenshot was byte-identical (49/52); the other three differed by at most one intensity level on 22–33 pixels each and are retained separately. No branch alias or local server was used for this check.
+
+### Reopening the input check
+
+**G6 REWORK** on `9e0efe2`: the reviewer found a failure outside that virtual-clock matrix. On cold launches Enter, Right for 315 ms, J could all arrive before the first paint. Processing the latest input once per render reduced the held direction to one step and the strike missed. Combat now consumes the previous inputs up to each delivered edge and up to each render on a shared monotonic time base. Pause preserves fractional steps, while restart discards them. There is no extra delay before accepting keys.
+
+- [Gap harness](../e2e/gap.mjs): the same 1280 × 720 start, Right for 320 ms, J and a suppressed frame callback through 464 ms; images at 720 ms [before](g6/before-gap/chrome-gap.jpg) and [after](g6/after-gap/chrome-gap.jpg). In both browsers, 1188 boss HP and the 88 HP counter now agree with the uninterrupted control. Checks include a three-tick chord, a longer K→J interval, restart and pause across the gap. [Failing samples](g6/before-gap/samples.json) · [retest](g6/after-gap/samples.json).
+- [New-process launches](../e2e/cold.mjs) exercise actual wall-clock input without waiting for a warm-up. [All four local cold starts](g6/after-gap/cold.json) landed both blows, even with the first callback 654 ms after Enter. A compositor stall can still hide motion until rendering resumes; the fix preserves input intervals, not frames the browser cannot display.
+
 ## Independent reviews · GPT-6.3-Astra xhigh
 
 - **G0 PASS** `3489d4b`: the [1280](before-1280.png) and [1920](before-1920.png) baseline served only a directory listing. No prior game, tests or art in scope.
@@ -24,5 +39,7 @@ Each row ran three full keyboard rounds from full health without state injection
 - **G2 PASS** `a658643` after REWORK at `59a0679` on first-input audio latency. [Timing, storage denial and input evidence](g2/README.md).
 - **G3 PASS** `dd02cd2` after REWORK at `146142e` on interrupted rush history. [Boss, corner and throw checks](g3/) · [six scripted victories in 99.25–144.35 s](g3/pacing.json).
 - **G4 PASS** `2565648` after REWORK at `8287b68` on close cuts, moving kicks and aerial interruptions. [Full duel with audio, contact sequences and limitations](g4/README.md) · [retimed exchange](g4/exchange/exchange.webm) · [13 original takes and credits](../production-archive/README.md). The reviewer decoded the exchange, checked 1,653 observations and independently probed interruptions, trades and kick windows.
+
+- **G5 PASS** `9e0efe2` for `hr-5241c0916db20997`. Independent typecheck, 36 tests, in-memory build, 31-file ZIP/disk/HTTP comparison and browser retests. Reproduced the three-tick Burst chord, both throw landings, final draw and held-key retry against the static candidate.
 
 Remaining limitations: frame and audio signal analysis, not a subjective listening assessment. Fast turns and trades can blur, the windup-to-thrust transition is sharp, close silhouettes overlap, an outward weapon can leave the arena view at an edge and the result gradient darkens lower-lane falls. Guard, recoil and finishing poses use excerpts from the original takes. No Live release is authorized.
