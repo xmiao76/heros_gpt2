@@ -1,5 +1,17 @@
 # Huarong Road · verification
 
+## Dedicated reactions and salutes · `hr-ed6bd6a2f56cf6a1`
+
+[Static ZIP](motion/local/hr-ed6bd6a2f56cf6a1.zip) · [39 SHA-256 entries](motion/local/files.sha256) · [full duel, comparisons, limitations and retests](motion/README.md) · [run locally](../README.md).
+
+Focused revision: independent **G0 PASS** at `c33a88b`; previous G1–3 evidence valid. **G4 REWORK** `224fea4` → **G4 PASS** `c513c41` (GPT-6.3-Astra xhigh). The reviewer reproduced the corner clipping, verified the correction through all 109 salute ticks on both sides, including mirrored texture alpha, anchored foot, shadow and retry. Some outward Burst follow-through can leave the frame before the salute. At the lowest lane, result text can overlap lower bodies. See the [motion review](motion/README.md) for other visual limitations.
+
+G5 source `c513c41943eec9c8ba490cf8f635b1e1ae581b46`. Typecheck, 39 tests and Vite build passed; large JS chunk warning (1.21 MB including Phaser). `npm run preview` → `npm run e2e`, `node e2e/cold.mjs`, `node e2e/gap.mjs` with `EVIDENCE_DIR` and `GAP_DIR` set to `verification/motion/local`. [Chrome 159 and Edge 159 at both 1280 × 720 and 1920 × 1080](motion/local/matrix.json): 39 keyboard/HUD checkpoints each, zero browser errors. All 156 non-image readings matched the preceding delivery. Includes defeat 33.25 s, victory 99.25 s, draw 117.48 s, two throws, three retries per configuration, using a controlled clock. [All four real-time cold starts](motion/local/cold.json) reached 88:1188 despite first-render delays as high as 907 ms. [All eight paint-gap pairs](motion/local/samples.json) agreed. No human playtest implied.
+
+The ZIP contains only the 39 static files served at root, all verified against `dist/` (19,434,668 bytes extracted). ZIP SHA-256 `2094e0473c0d4e0a2151229ccb53520c75aa410bf83c2dd84a5fb4979a140d96`; manifest SHA-256 `ed6bd6a2f56cf6a1225dea77a7e91fdf20d7f80fdcba6ba4f784a39ed4273c22`.
+
+## Prior version · historical evidence
+
 **Repaired build `hr-686ca0d4742d42f9`** · [tested ZIP](g5-retest/hr-686ca0d4742d42f9.zip) · [SHA-256 per file](g5-retest/files.sha256) · [local checks](g5-retest/matrix.json) · [run instructions](../README.md).
 
 Source `d0cbcf0`. All 31 files in the ZIP matched the served output (16,135,518 bytes). Manifest SHA-256 `686ca0d4742d42f9c85c7da96daa5868f017c6280c1b6cb28d62918fda310d9b`; ZIP SHA-256 `9edfc57283c6eda80b47e33a8dced5783e0c428665d9c11f5035777199724140`. The [input repair](#reopening-the-input-check) changes the JS and its reference in the HTML, not the art or combat rules.
