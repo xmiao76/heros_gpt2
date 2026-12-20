@@ -1,0 +1,36 @@
+{
+  "project": "heros-gpt2",
+  "gitProvider": "No",
+  "method": "Wrangler 4.176.0 project list, deployment list before and after, pages deploy dist; SHA-256 of both production HTTP bodies before and after.",
+  "build": "hr-ed6bd6a2f56cf6a1",
+  "commit": "3957f930fd63e6f42730e84b3bac4159a53254a6",
+  "preview": {
+    "Id": "4f5dbda1-4d89-42bf-948c-b18aa57cfe85",
+    "Environment": "Preview",
+    "Branch": "preview-3957f93-daf41a94",
+    "Source": "3957f93",
+    "Deployment": "https://4f5dbda1.heros-gpt2.pages.dev"
+  },
+  "productionBefore": {
+    "Id": "69883fdf-9066-4656-b0d9-90fab123b4db",
+    "Environment": "Production",
+    "Branch": "live",
+    "Source": "bc80c36",
+    "Deployment": "https://69883fdf.heros-gpt2.pages.dev"
+  },
+  "productionAfter": {
+    "Id": "69883fdf-9066-4656-b0d9-90fab123b4db",
+    "Environment": "Production",
+    "Branch": "live",
+    "Source": "bc80c36",
+    "Deployment": "https://69883fdf.heros-gpt2.pages.dev"
+  },
+  "htmlBefore": {
+    "https://heros-gpt2.pages.dev/": "98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109",
+    "https://69883fdf.heros-gpt2.pages.dev/": "98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109"
+  },
+  "htmlAfter": {
+    "https://heros-gpt2.pages.dev/": "98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109",
+    "https://69883fdf.heros-gpt2.pages.dev/": "98a83f3e1df4e76b3c3944567bc855a983a8768a19834a9792b563cdf6108109"
+  }
+}

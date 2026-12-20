@@ -10,6 +10,16 @@ G5 source `c513c41943eec9c8ba490cf8f635b1e1ae581b46`. Typecheck, 39 tests and Vi
 
 The ZIP contains only the 39 static files served at root, all verified against `dist/` (19,434,668 bytes extracted). ZIP SHA-256 `2094e0473c0d4e0a2151229ccb53520c75aa410bf83c2dd84a5fb4979a140d96`; manifest SHA-256 `ed6bd6a2f56cf6a1225dea77a7e91fdf20d7f80fdcba6ba4f784a39ed4273c22`.
 
+Independent **G5 PASS** `3957f93` · GPT-6.3-Astra xhigh matched all 39 files on disk, in the ZIP and via HTTP. Separate Chrome and Edge cold-start checks and an Edge draw-call trace covered the new victory poses, mirrored Guard, recoil, both throws, a draw and three clean retries.
+
+### Version-specific deployment
+
+[Play `hr-ed6bd6a2f56cf6a1`](https://4f5dbda1.heros-gpt2.pages.dev/) · [`heros-gpt2` deployment evidence](motion/remote/pages.json). Wrangler 4.176.0 directly uploaded the G5 `dist/` without rebuilding. Cloudflare reported **Preview** on the fresh branch `preview-3957f93-daf41a94` at `3957f93`. The branch alias is not the delivery URL. No Git provider, no Live promotion. Production `live` remained `69883fdf-9066-4656-b0d9-90fab123b4db` at `bc80c36`; both its unique and canonical homepages matched the recorded SHA-256 before and after.
+
+On the unique deployment URL, `GAME_URL=https://4f5dbda1.heros-gpt2.pages.dev/` and both evidence directories set to `verification/motion/remote`, the same three browser commands passed. [Remote matrix](motion/remote/matrix.json): 39/39 files matched [local SHA-256](motion/local/files.sha256); the entire report matched locally apart from the base URL. All three outcomes and retries, including both throws, passed in each configuration. Of 52 screenshots, 47 were byte-identical; in the other five, only small background patches differed near the lower left. [Cold tests](motion/remote/cold.json) finished 88:1188 (first render 531–605 ms); [delayed-paint comparisons](motion/remote/samples.json) agreed on every paired action.
+
+Independent **G6 PASS** `3957f93` · GPT-6.3-Astra xhigh verified the Preview classification, unchanged production records, HTTP 200 responses without redirects for all 39 assets, ZIP and manifest match, and fresh real-time Chrome and Edge play. Both browsers accepted input before the first visible update. The strike and counter landed, the game paused on simulated focus loss and Enter reset the duel after defeat. A Python urllib probe received Cloudflare 1010; Node fetch and both target browsers succeeded. No production release.
+
 ## Prior version · historical evidence
 
 **Repaired build `hr-686ca0d4742d42f9`** · [tested ZIP](g5-retest/hr-686ca0d4742d42f9.zip) · [SHA-256 per file](g5-retest/files.sha256) · [local checks](g5-retest/matrix.json) · [run instructions](../README.md).

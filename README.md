@@ -2,7 +2,7 @@
 
 Play **Guan Yu** against **Lü Bu** in one untimed, single-player desktop browser duel. Press **Enter** to fight. Reduce Lü Bu’s HP to zero before he defeats you. A knockout on both sides in the same tick is a draw.
 
-**`hr-ed6bd6a2f56cf6a1`** · [Download the static build](verification/motion/local/hr-ed6bd6a2f56cf6a1.zip) · [See the new reactions and victory poses](verification/motion/README.md). A preview does not replace Live.
+[Play the version-specific preview](https://4f5dbda1.heros-gpt2.pages.dev/) · **`hr-ed6bd6a2f56cf6a1`** · [Download this build](verification/motion/local/hr-ed6bd6a2f56cf6a1.zip) · [See the new reactions and victory poses](verification/motion/README.md). Live is unchanged.
 
 ## Run locally
 
